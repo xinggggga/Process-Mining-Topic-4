@@ -1,0 +1,9 @@
+schema_version: 1
+discovery_timeout_seconds: 120
+max_parallel_workers: 2
+# Failure/timeout/invalid never retry automatically. Use the explicit retry job/CLI flag.
+automatic_retries: 0
+random_seed: 42
+# The pending-experiment sensor is STOPPED by default. Limit initial batches to Sepsis.
+batch_dataset_ids: [sepsis_cases]
+max_batch_size: 2

@@ -1,0 +1,26 @@
+[project]
+name = "process-mining-topic-4"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "dagster>=1.13.31",
+    "dagster-webserver>=1.13.31",
+    "ipykernel==7.4.0",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
+    "pm4py==2.7.23.12",
+    "pyyaml>=6.0.4",
+    "scipy>=1.17.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.dagster]
+module_name = "experiment_planning.definitions"

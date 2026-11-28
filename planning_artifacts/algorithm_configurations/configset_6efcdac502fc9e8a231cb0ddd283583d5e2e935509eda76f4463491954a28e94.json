@@ -1,0 +1,517 @@
+{
+  "algorithms": [
+    {
+      "algorithm_id": "alpha",
+      "configuration_count": 1,
+      "duplicate_count": 0,
+      "enabled": true,
+      "excluded_count": 0,
+      "sampling_budget": 0,
+      "sampling_strategy": "default",
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "heuristics",
+      "configuration_count": 11,
+      "duplicate_count": 1,
+      "enabled": true,
+      "excluded_count": 0,
+      "sampling_budget": 11,
+      "sampling_strategy": "grid",
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "ilp",
+      "configuration_count": 4,
+      "duplicate_count": 1,
+      "enabled": true,
+      "excluded_count": 0,
+      "sampling_budget": 4,
+      "sampling_strategy": "grid",
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "inductive",
+      "configuration_count": 11,
+      "duplicate_count": 1,
+      "enabled": true,
+      "excluded_count": 0,
+      "sampling_budget": 11,
+      "sampling_strategy": "grid",
+      "variant": "auto"
+    },
+    {
+      "algorithm_id": "split",
+      "configuration_count": 1,
+      "duplicate_count": 0,
+      "enabled": true,
+      "excluded_count": 0,
+      "sampling_budget": 0,
+      "sampling_strategy": "default",
+      "variant": "classic"
+    }
+  ],
+  "configuration_version": "configset_6efcdac502fc9e8a231cb0ddd283583d5e2e935509eda76f4463491954a28e94",
+  "configurations": [
+    {
+      "algorithm_id": "heuristics",
+      "configuration_id": "cfg_03b845a3e277ea3b58e5ab94a154fcd0858ba4ce6208868d38c8344c1a14273a",
+      "hyperparameters": {
+        "and_threshold": 0.65,
+        "dependency_threshold": 0.4,
+        "loop_two_threshold": 0.5
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "inductive",
+      "configuration_id": "cfg_13d3d49a7bb17b5c7ed1853df26d1b9aec6b2a2ac1c92adebb323ffa408adbe1",
+      "hyperparameters": {
+        "disable_fallthroughs": false,
+        "noise_threshold": 0
+      },
+      "sources": [
+        "default",
+        "grid"
+      ],
+      "variant": "IM"
+    },
+    {
+      "algorithm_id": "inductive",
+      "configuration_id": "cfg_165fbaf97d4f4efb424f3b80915ddb9bd3508d0def2c08611c7ee61f9438a52f",
+      "hyperparameters": {
+        "disable_fallthroughs": false,
+        "noise_threshold": 0.5
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "IMf"
+    },
+    {
+      "algorithm_id": "heuristics",
+      "configuration_id": "cfg_18c082adb0c3b74ec5a8d804055b7ee2f43ad920bb7761b1d6f2ed7da8203bd1",
+      "hyperparameters": {
+        "and_threshold": 0.65,
+        "dependency_threshold": 0,
+        "loop_two_threshold": 0.5
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "inductive",
+      "configuration_id": "cfg_1919d2b6ad75676864d4a96dad764abed424df1a1a4f3f2497f1ef6dfc55b80c",
+      "hyperparameters": {
+        "disable_fallthroughs": false,
+        "noise_threshold": 1
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "IMf"
+    },
+    {
+      "algorithm_id": "inductive",
+      "configuration_id": "cfg_379b8d202989bb2805b76c6401fe07c72e8d8d6486ac4bb17f8648ddc8475406",
+      "hyperparameters": {
+        "disable_fallthroughs": false,
+        "noise_threshold": 0.2
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "IMf"
+    },
+    {
+      "algorithm_id": "inductive",
+      "configuration_id": "cfg_3f9cce547fbddc96127a467e9cd1fb4cef84c78939bd66732c8448de6eaaed14",
+      "hyperparameters": {
+        "disable_fallthroughs": false,
+        "noise_threshold": 0.8
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "IMf"
+    },
+    {
+      "algorithm_id": "heuristics",
+      "configuration_id": "cfg_4b40f02e55fab0760df490b238de2612036b2bf8185b6c05f4361f18a43c46ab",
+      "hyperparameters": {
+        "and_threshold": 0.65,
+        "dependency_threshold": 0.6,
+        "loop_two_threshold": 0.5
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "ilp",
+      "configuration_id": "cfg_7dcae0df92cc0b1a78da81c1eaa19590d99e5ebf1f3f723976ed1b6662b1268f",
+      "hyperparameters": {
+        "alpha": 0.75
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "ilp",
+      "configuration_id": "cfg_8566fd7febe487435fa04dec150ec9478b93449af514b0b5eb7a50fc85ed3d54",
+      "hyperparameters": {
+        "alpha": 1
+      },
+      "sources": [
+        "default",
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "heuristics",
+      "configuration_id": "cfg_890fb2edec4c2e090d916ba06fd886244ceb8779b1d48981c1ce6e74a49dff00",
+      "hyperparameters": {
+        "and_threshold": 0.65,
+        "dependency_threshold": 0.5,
+        "loop_two_threshold": 0.5
+      },
+      "sources": [
+        "default",
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "inductive",
+      "configuration_id": "cfg_89ad41fb56ec87275883618636584b572175db38b69610f7a38badc804e822bb",
+      "hyperparameters": {
+        "disable_fallthroughs": false,
+        "noise_threshold": 0.9
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "IMf"
+    },
+    {
+      "algorithm_id": "inductive",
+      "configuration_id": "cfg_9a405762cfd4153afd8ccb110a2bd494ac735699c0496fb941c0acda0bc13d15",
+      "hyperparameters": {
+        "disable_fallthroughs": false,
+        "noise_threshold": 0.7
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "IMf"
+    },
+    {
+      "algorithm_id": "ilp",
+      "configuration_id": "cfg_9a5763e29b28e63f930b94e294cc11baa04a9d4c7bd1259017c6f810bb707b57",
+      "hyperparameters": {
+        "alpha": 0.5
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "inductive",
+      "configuration_id": "cfg_9b62c7dd68051f2798c3a4b136d0c72ec3fa750ed212fb632bd1dbdecb8e694e",
+      "hyperparameters": {
+        "disable_fallthroughs": false,
+        "noise_threshold": 0.4
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "IMf"
+    },
+    {
+      "algorithm_id": "ilp",
+      "configuration_id": "cfg_a5a8fd17ec6d46ee46bf284c6577ad5a8963d2839121d39211c5c0126fc59c30",
+      "hyperparameters": {
+        "alpha": 0.25
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "inductive",
+      "configuration_id": "cfg_b4a5cf46527d277ed1ceba45d5a1818816c13ae0d3409c6651a275bedf287565",
+      "hyperparameters": {
+        "disable_fallthroughs": false,
+        "noise_threshold": 0.3
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "IMf"
+    },
+    {
+      "algorithm_id": "heuristics",
+      "configuration_id": "cfg_b6759e0e717bc07f358bfa322ca844759cf461289fb364f60decb677150f10ea",
+      "hyperparameters": {
+        "and_threshold": 0.65,
+        "dependency_threshold": 0.1,
+        "loop_two_threshold": 0.5
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "heuristics",
+      "configuration_id": "cfg_b7614be34be704fe96792cb81e62fe056dfdefd52a8beb1753a8db900898d062",
+      "hyperparameters": {
+        "and_threshold": 0.65,
+        "dependency_threshold": 0.7,
+        "loop_two_threshold": 0.5
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "heuristics",
+      "configuration_id": "cfg_be0b41468221b2a4e69f7f55f33879bcb8f99c013c39fb62fb5323c3435b8c78",
+      "hyperparameters": {
+        "and_threshold": 0.65,
+        "dependency_threshold": 0.9,
+        "loop_two_threshold": 0.5
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "inductive",
+      "configuration_id": "cfg_ca34b5c213232a63b751c22c3cc464d04982a82b3ce49cafaf35d5fcb513f761",
+      "hyperparameters": {
+        "disable_fallthroughs": false,
+        "noise_threshold": 0.6
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "IMf"
+    },
+    {
+      "algorithm_id": "split",
+      "configuration_id": "cfg_cdf8e1ae9a0e97416d6564a2fd34e7c9c69f4d464026f4db9e2142be29c3026f",
+      "hyperparameters": {
+        "epsilon": 0.1,
+        "eta": 0.4,
+        "minimize_or_joins": true
+      },
+      "sources": [
+        "default"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "heuristics",
+      "configuration_id": "cfg_dab8f9e0af4e836b406cdc2a5f058812c293885313273f296e954f34d2494e27",
+      "hyperparameters": {
+        "and_threshold": 0.65,
+        "dependency_threshold": 1,
+        "loop_two_threshold": 0.5
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "heuristics",
+      "configuration_id": "cfg_db44d8348a5c29e0e967d86b307ebc308b305964851f861b36f1e2cb940457e3",
+      "hyperparameters": {
+        "and_threshold": 0.65,
+        "dependency_threshold": 0.8,
+        "loop_two_threshold": 0.5
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "inductive",
+      "configuration_id": "cfg_e315d0c5962ef7963f4c82049f9a90426b146d4fbec2f73467cc2418b08cbfc8",
+      "hyperparameters": {
+        "disable_fallthroughs": false,
+        "noise_threshold": 0.1
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "IMf"
+    },
+    {
+      "algorithm_id": "heuristics",
+      "configuration_id": "cfg_e58c36816128cf9f124ca2fd3481391b34575059f4971c3d964b634009009536",
+      "hyperparameters": {
+        "and_threshold": 0.65,
+        "dependency_threshold": 0.2,
+        "loop_two_threshold": 0.5
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "alpha",
+      "configuration_id": "cfg_e9a8d877a4d38f7a1d724efe8a324b4bb9c052c44cb12437833927e63e381888",
+      "hyperparameters": {},
+      "sources": [
+        "default"
+      ],
+      "variant": "classic"
+    },
+    {
+      "algorithm_id": "heuristics",
+      "configuration_id": "cfg_fea1f644e9a07c8c47787b105778e15a6c1c8f84acf38b0ea8286c256f44ee05",
+      "hyperparameters": {
+        "and_threshold": 0.65,
+        "dependency_threshold": 0.3,
+        "loop_two_threshold": 0.5
+      },
+      "sources": [
+        "grid"
+      ],
+      "variant": "classic"
+    }
+  ],
+  "discovery_implementation_version": "phase1-adapters-v1",
+  "generator_version": "phase1-planner-v1",
+  "numpy_version": "2.4.6",
+  "pm4py_version": "2.7.23.12",
+  "schema_version": 1,
+  "scipy_version": "1.17.1",
+  "source_configuration": {
+    "algorithms": [
+      {
+        "algorithm_id": "inductive",
+        "default_parameters": {
+          "disable_fallthroughs": false,
+          "noise_threshold": 0
+        },
+        "enabled": true,
+        "random_seed": 42,
+        "sampling_budget": 11,
+        "sampling_strategy": "grid",
+        "search_space": {
+          "noise_threshold": {
+            "values": [
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9,
+              1
+            ]
+          }
+        },
+        "variant": "auto"
+      },
+      {
+        "algorithm_id": "heuristics",
+        "default_parameters": {
+          "and_threshold": 0.65,
+          "dependency_threshold": 0.5,
+          "loop_two_threshold": 0.5
+        },
+        "enabled": true,
+        "random_seed": 42,
+        "sampling_budget": 11,
+        "sampling_strategy": "grid",
+        "search_space": {
+          "dependency_threshold": {
+            "values": [
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9,
+              1
+            ]
+          }
+        },
+        "variant": "classic"
+      },
+      {
+        "algorithm_id": "ilp",
+        "default_parameters": {
+          "alpha": 1
+        },
+        "enabled": true,
+        "random_seed": 42,
+        "sampling_budget": 4,
+        "sampling_strategy": "grid",
+        "search_space": {
+          "alpha": {
+            "values": [
+              0.25,
+              0.5,
+              0.75,
+              1
+            ]
+          }
+        },
+        "variant": "classic"
+      },
+      {
+        "algorithm_id": "alpha",
+        "default_parameters": {},
+        "enabled": true,
+        "random_seed": 42,
+        "sampling_budget": 0,
+        "sampling_strategy": "default",
+        "search_space": {},
+        "variant": "classic"
+      },
+      {
+        "algorithm_id": "split",
+        "default_parameters": {
+          "epsilon": 0.1,
+          "eta": 0.4,
+          "minimize_or_joins": true
+        },
+        "enabled": true,
+        "random_seed": 42,
+        "sampling_budget": 0,
+        "sampling_strategy": "default",
+        "search_space": {},
+        "variant": "classic"
+      }
+    ],
+    "schema_version": 1
+  },
+  "validation": "passed"
+}

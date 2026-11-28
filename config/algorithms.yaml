@@ -1,0 +1,64 @@
+# Active settings: Heuristics uses 30 LHS samples plus its default; ILP uses 0..1 by 0.1.
+# Historical settings remain in immutable artifacts and tests/fixtures/historical_algorithms.yaml.
+# Budget counts sampled candidates BEFORE deduplication; the default and explicit
+# configurations are additional. Grid budgets cover the full configured grids.
+schema_version: 1
+algorithms:
+  - algorithm_id: inductive
+    variant: auto  # Resolves to IM at noise=0, IMf above zero, matching existing code.
+    enabled: true
+    default_parameters:
+      noise_threshold: 0.0
+      disable_fallthroughs: false
+    search_space:
+      noise_threshold:
+        values: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+    sampling_strategy: grid
+    sampling_budget: 11
+    random_seed: 42
+  - algorithm_id: heuristics
+    variant: classic
+    enabled: true
+    default_parameters:
+      dependency_threshold: 0.5
+      and_threshold: 0.65
+      loop_two_threshold: 0.5
+    search_space:
+      dependency_threshold:
+        min: 0.0
+        max: 1.0
+      and_threshold:
+        min: 0.0
+        max: 1.0
+      loop_two_threshold:
+        min: 0.0
+        max: 1.0
+    sampling_strategy: lhs
+    sampling_budget: 30
+    random_seed: 42
+  - algorithm_id: ilp
+    variant: classic
+    enabled: true
+    default_parameters: {alpha: 1.0}
+    search_space:
+      alpha:
+        values: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+    sampling_strategy: grid
+    sampling_budget: 11
+    random_seed: 42
+  - algorithm_id: alpha
+    variant: classic
+    enabled: true
+    default_parameters: {}
+    search_space: {}
+    sampling_strategy: default
+    sampling_budget: 0
+    random_seed: 42
+  - algorithm_id: split
+    variant: classic
+    enabled: true
+    default_parameters: {epsilon: 0.1, eta: 0.4, minimize_or_joins: true}
+    search_space: {}
+    sampling_strategy: default
+    sampling_budget: 0
+    random_seed: 42
