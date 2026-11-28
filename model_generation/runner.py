@@ -98,6 +98,38 @@ class Engine:
         self.worker_command = worker_command or [sys.executable, "-m", "model_generation.worker"]
         self.audit = None
 
+    def run_selected(self):
+        """Run all selected experiments without consulting prior state or legacy files."""
+        cancellation = threading.Event()
+        with ThreadPoolExecutor(max_workers=self.policy.max_parallel_workers) as pool:
+            try:
+                return list(pool.map(
+                    lambda key: self._execute_selected(key, cancellation), self.experiments))
+            except BaseException:
+                cancellation.set()
+                raise
+
+    def _execute_selected(self, experiment_id, cancellation):
+        experiment = self.experiments[experiment_id]
+        attempt = uuid.uuid4().hex
+        # Wait for concurrent invocations instead of skipping selected work.
+        while not cancellation.is_set():
+            with lock(self.store.base / "locks" / f"{experiment_id}.lock") as experiment_fd:
+                if experiment_fd is not None:
+                    try:
+                        validate_experiment(experiment, self.root)
+                    except Exception as error:
+                        return self.store.record(experiment, "invalid", attempt_id=attempt,
+                            result_source="newly_generated", error_message=f"{type(error).__name__}: {error}")
+                    while not cancellation.is_set():
+                        for slot in range(self.policy.max_parallel_workers):
+                            with lock(self.store.base / "slots" / f"{slot}.lock") as slot_fd:
+                                if slot_fd is not None:
+                                    return self._launch(experiment, attempt, experiment_fd, slot_fd, cancellation)
+                        cancellation.wait(0.1)
+            cancellation.wait(0.1)
+        return experiment | {"discovery_status": "interrupted", "action": "cancelled_before_start"}
+
     def prepare(self):
         if self.audit is None:
             self.store.snapshot("manifests", self.manifest)

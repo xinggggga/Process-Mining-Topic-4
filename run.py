@@ -6,14 +6,13 @@ from pathlib import Path
 
 from experiment_planning.planner import ROOT, plan
 from experiment_planning.validation import ConfigurationError
-from model_generation.registry import refresh_registry
+from model_generation.registry import save_run_registry
 from model_generation.runner import Engine, Policy
 from model_generation.store import Store
 
 
-def run_from_config(root=ROOT, *, output=None, dry_run=False, policy=None,
-                    retry_failed=False, regenerate_stale=False, force=False, on_plan=None):
-    """Read fresh YAML every time. No manifest selection or dataset allowlist."""
+def run_from_config(root=ROOT, *, output=None, dry_run=False, policy=None, on_plan=None):
+    """Execute every YAML-selected combination on every invocation."""
     root = Path(root).resolve()
     policy = policy or Policy()
     planned = plan(root, persist=not dry_run)
@@ -32,12 +31,9 @@ def run_from_config(root=ROOT, *, output=None, dry_run=False, policy=None,
     store = Store(output or root / "model_artifacts")
     engine = Engine(root, manifest, store, policy=policy)
     before = len(store.files("discovery_calls"))
-    # Include all YAML-selected combinations; the engine validates caches and
-    # reports paused states without performing unnecessary discovery.
-    summary["results"] = engine.run(list(engine.experiments), retry_failed=retry_failed,
-                                    regenerate_stale=regenerate_stale, force=force)
+    summary["results"] = engine.run_selected()
     summary["actual_discovery_calls"] = len(store.files("discovery_calls")) - before
-    _, registry_path = refresh_registry(root, manifest, store, policy=policy)
+    registry_path = save_run_registry(manifest, store, summary["results"])
     summary["registry_path"] = str(registry_path)
     summary["model_directory"] = str(store.base / "models")
     return summary
@@ -50,9 +46,6 @@ def main(argv=None):
     parser.add_argument("--dry-run", action="store_true", help="仅预览两个 YAML 选中的组合，不执行、不写文件")
     parser.add_argument("--workers", type=int, default=2, help="最大并行发现数，默认 2")
     parser.add_argument("--timeout", type=float, default=120, help="单个任务超时秒数，默认 120")
-    parser.add_argument("--retry-failed", action="store_true", help="允许重试选中范围内 failed/timeout/invalid 实验")
-    parser.add_argument("--regenerate-stale", action="store_true", help="允许重新生成缺失或损坏的模型")
-    parser.add_argument("--force", action="store_true", help="强制重算 YAML 选中的所有组合，保留旧模型与记录")
     args = parser.parse_args(argv)
     def show_plan(result):
         print("数据集：" + (", ".join(result["datasets"]) or "无"), flush=True)
@@ -60,11 +53,11 @@ def main(argv=None):
             print(f"算法：{row['algorithm_id']}，采样：{row['sampling_strategy']}，配置数：{row['configuration_count']}", flush=True)
         print(f"实验组合数：{result['experiment_count']}", flush=True)
         if not args.dry_run:
-            print("开始检查缓存并生成待执行模型，任务日志保存在输出目录的 logs/ 中。", flush=True)
+            print("开始生成配置选中的全部模型，任务日志保存在输出目录的 logs/ 中。", flush=True)
     try:
         result = run_from_config(args.root, output=args.output, dry_run=args.dry_run,
             policy=Policy(discovery_timeout_seconds=args.timeout, max_parallel_workers=args.workers),
-            retry_failed=args.retry_failed, regenerate_stale=args.regenerate_stale, force=args.force, on_plan=show_plan)
+            on_plan=show_plan)
     except (ConfigurationError, OSError, ValueError) as error:
         parser.exit(2, f"配置或执行错误：{error}\n")
     except KeyboardInterrupt:

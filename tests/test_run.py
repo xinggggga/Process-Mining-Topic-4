@@ -54,8 +54,9 @@ def test_enabled_dataset_and_algorithm_are_only_selection_controls(project2, mon
     assert first["actual_discovery_calls"] == 1
     assert {(row["dataset_id"], row["algorithm_id"]) for row in first["results"]} == {("billing_log", "alpha")}
     second = run.run_from_config(project2)
-    assert second["actual_discovery_calls"] == 0
-    assert second["results"][0]["action"] == "skipped_completed"
+    assert second["actual_discovery_calls"] == 1
+    assert second["results"][0]["discovery_status"] == "completed"
+    assert second["results"][0]["attempt_id"] != first["results"][0]["attempt_id"]
 
 
 def test_next_run_reads_changed_yaml_without_manual_manifest(project2, monkeypatch):
@@ -81,15 +82,16 @@ def test_empty_selection_is_valid_and_never_calls_discovery(project2):
     assert result["results"] == [] and result["actual_discovery_calls"] == 0
 
 
-def test_entrypoint_real_tiny_xes_generation_then_cache_hit(project2):
+def test_entrypoint_real_tiny_xes_regenerates_on_every_run(project2):
     only_alpha(project2)
     first = run.run_from_config(project2, policy=Policy(discovery_timeout_seconds=30))
     assert first["actual_discovery_calls"] == 1
     assert first["results"][0]["discovery_status"] == "completed"
     assert Path(first["results"][0]["model_path"]).is_file()
     second = run.run_from_config(project2)
-    assert second["actual_discovery_calls"] == 0
-    assert second["results"][0]["action"] == "skipped_completed"
+    assert second["actual_discovery_calls"] == 1
+    assert second["results"][0]["discovery_status"] == "completed"
+    assert second["results"][0]["attempt_id"] != first["results"][0]["attempt_id"]
 
 
 def test_cli_preview_and_invalid_resource_options(project2, capsys):
@@ -109,3 +111,36 @@ def test_module_run_uses_same_yaml_entrypoint(project2, capsys):
     assert "实验组合数：3" in output
     assert not (project2 / "model_artifacts").exists()
     assert not (project2 / "planning_artifacts").exists()
+
+
+def test_history_and_legacy_models_never_filter_config(project2, monkeypatch):
+    from test_model_generation import legacy
+    from model_generation.store import Store
+    from experiment_planning.planner import plan
+
+    controlled_worker(monkeypatch)
+    only_alpha(project2)
+    legacy(project2)
+    store = Store(project2 / "model_artifacts")
+    experiment = plan(project2, persist=False)["experiment_manifest"]["experiments"][0]
+    for status in ("failed", "timeout", "invalid", "stale", "unverified", "interrupted", "running"):
+        store.record(experiment, status, attempt_id="old")
+        result = run.run_from_config(project2)
+        assert result["actual_discovery_calls"] == 1
+        assert result["results"][0]["discovery_status"] == "completed"
+    assert not (store.base / "audits").exists()
+    assert not (store.base / "legacy_inventory").exists()
+    assert not (store.base / "manifests").exists()
+
+
+def test_old_broken_artifacts_do_not_block_generation(project2, monkeypatch):
+    controlled_worker(monkeypatch)
+    only_alpha(project2)
+    root = project2 / "model_artifacts"
+    for kind in ("legacy_inventory", "audits", "attempts/old", "registry"):
+        directory = root / kind
+        directory.mkdir(parents=True)
+        (directory / "broken.json").write_text("not JSON")
+    result = run.run_from_config(project2)
+    assert result["results"][0]["discovery_status"] == "completed"
+    assert result["actual_discovery_calls"] == 1

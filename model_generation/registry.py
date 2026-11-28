@@ -102,3 +102,21 @@ def refresh_registry(root, manifest, store, policy=None):
                "metrics_only": audit["metrics_only"]}
     path = store.snapshot("registry", payload)
     return payload, path
+
+
+def save_run_registry(manifest, store, results):
+    """Index only this invocation; never scan historical records or models."""
+    models = {}
+    for row in results:
+        if row.get("discovery_status") == "completed" and row.get("model_id"):
+            model = models.setdefault(row["model_id"], {
+                key: row[key] for key in ("model_id", "model_path", "model_hash")})
+            model.setdefault("experiment_ids", []).append(row["experiment_id"])
+    payload = {
+        "schema_version": 1,
+        "manifest_version": manifest["manifest_version"],
+        "counts": dict(Counter(row["discovery_status"] for row in results)),
+        "experiments": results,
+        "models": list(models.values()),
+    }
+    return store.snapshot("registry", payload)
