@@ -187,7 +187,7 @@ def test_new_dataset_runs_only_its_experiments(project2):
     path = project2 / "config/datasets.yaml"; value = yaml.safe_load(path.read_text())
     value["datasets"].append(value["datasets"][0] | {"dataset_id": "another"})
     path.write_text(yaml.safe_dump(value))
-    new = engine(project2, policy=Policy(discovery_timeout_seconds=20, batch_dataset_ids=[]))
+    new = engine(project2, policy=Policy(discovery_timeout_seconds=20))
     result = new.run()
     assert len(result) == 3 and {row["dataset_id"] for row in result} == {"another"}
     assert calls(new) == 6

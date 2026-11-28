@@ -1,8 +1,7 @@
 """Incremental discovery with persistent attempts, locks and killable workers."""
 
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
-from importlib.metadata import version
+from dataclasses import dataclass
 import os
 from pathlib import Path
 import signal
@@ -13,15 +12,13 @@ import threading
 import time
 import uuid
 
-import yaml
-
 from experiment_planning import IMPLEMENTATION_VERSION
 from experiment_planning.adapters import check_installed_contracts, effective_parameters, effective_variant
 from experiment_planning.storage import canonical, content_hash, stable_id
-from experiment_planning.validation import ConfigurationError, fields, require
+from experiment_planning.validation import require
 from .legacy import audit_legacy, decision_for, import_legacy
 from .models import valid_record
-from .store import Store, lock, now, publish_json, read_json
+from .store import Store, lock, now, publish_json
 
 
 @dataclass(frozen=True)
@@ -30,8 +27,6 @@ class Policy:
     max_parallel_workers: int = 2
     automatic_retries: int = 0
     random_seed: int = 42
-    batch_dataset_ids: list = field(default_factory=lambda: ["sepsis_cases"])
-    max_batch_size: int = 2
 
     def __post_init__(self):
         require(type(self.discovery_timeout_seconds) in (int, float) and
@@ -39,21 +34,8 @@ class Policy:
         require(type(self.max_parallel_workers) is int and self.max_parallel_workers > 0,
                 "max_parallel_workers must be a positive integer")
         require(type(self.automatic_retries) is int and self.automatic_retries == 0,
-                "Phase 2 requires automatic_retries: 0; use explicit manual retry")
+                "Automatic retries are disabled; use explicit manual retry")
         require(type(self.random_seed) is int and self.random_seed >= 0, "random_seed must be nonnegative")
-        require(type(self.max_batch_size) is int and self.max_batch_size > 0, "max_batch_size must be positive")
-        require(isinstance(self.batch_dataset_ids, list) and all(isinstance(item, str) for item in self.batch_dataset_ids),
-                "batch_dataset_ids must be a list of dataset IDs; [] allows all datasets")
-
-    @classmethod
-    def load(cls, root):
-        path = Path(root) / "config/process_generation.yaml"
-        if not path.is_file():
-            return cls()
-        document = yaml.safe_load(path.read_text())
-        fields(document, ["schema_version"], cls.__dataclass_fields__, where=str(path))
-        require(type(document["schema_version"]) is int and document["schema_version"] == 1, "Invalid generation schema_version")
-        return cls(**{key: value for key, value in document.items() if key != "schema_version"})
 
 
 def validate_experiment(experiment, root):
@@ -111,7 +93,7 @@ class Engine:
         self.root = Path(root).resolve()
         self.manifest = manifest
         self.store = store if isinstance(store, Store) else Store(store)
-        self.policy = policy or Policy.load(self.root)
+        self.policy = policy or Policy()
         self.experiments = {row["experiment_id"]: row for row in manifest["experiments"]}
         self.worker_command = worker_command or [sys.executable, "-m", "model_generation.worker"]
         self.audit = None
@@ -146,12 +128,10 @@ class Engine:
                 "candidate_ids": [row["candidate_id"] for row in unresolved]}
         return self.experiments[experiment_id] | {"discovery_status": "planned"}
 
-    def pending(self, *, batch_filter=False):
+    def pending(self):
         self.prepare()
         result = []
-        for key, experiment in self.experiments.items():
-            if batch_filter and self.policy.batch_dataset_ids and experiment["dataset_id"] not in self.policy.batch_dataset_ids:
-                continue
+        for key in self.experiments:
             state = self.state(key)
             status = state["discovery_status"]
             if status == "running":
@@ -209,7 +189,7 @@ class Engine:
                                          error_message=f"{type(error).__name__}: {error}")
             if cancel_event is not None and cancel_event.is_set():
                 return experiment | {"discovery_status": "interrupted", "action": "cancelled_before_start"}
-            # All CLI threads and Dagster runs use the same local slot locks.
+            # Independent invocations share the same local slot locks.
             while True:
                 for slot in range(self.policy.max_parallel_workers):
                     with lock(self.store.base / "slots" / f"{slot}.lock") as slot_fd:
@@ -275,7 +255,7 @@ class Engine:
 
     def run(self, experiment_ids=None, **options):
         self.prepare()
-        keys = list(experiment_ids) if experiment_ids is not None else self.pending(batch_filter=True)
+        keys = list(experiment_ids) if experiment_ids is not None else self.pending()
         cancellation = options.get("cancel_event") or threading.Event()
         options["cancel_event"] = cancellation
         with ThreadPoolExecutor(max_workers=self.policy.max_parallel_workers) as pool:

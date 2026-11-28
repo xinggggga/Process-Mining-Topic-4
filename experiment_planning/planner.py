@@ -43,12 +43,12 @@ def experiment_manifest(registry, configurations):
 
 
 def verify_dataset_contents(registry, root):
-    """Catch stale upstream asset snapshots before publishing a new manifest."""
+    """Recheck input content before publishing a plan."""
     for dataset in registry["datasets"]:
         if dataset["enabled"]:
             path = Path(root) / dataset["file_path"]
             require(path.is_file() and content_hash(path) == dataset["dataset_content_hash"],
-                    f"{dataset['dataset_id']}: content changed since dataset_registry; regenerate all assets")
+                    f"{dataset['dataset_id']}: content changed during planning; regenerate the plan")
 
 
 def plan(root=ROOT, config_dir=None, artifact_dir=None, persist=True):
