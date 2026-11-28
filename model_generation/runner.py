@@ -18,19 +18,21 @@ from experiment_planning.storage import canonical, content_hash, stable_id
 from experiment_planning.validation import require
 from .legacy import audit_legacy, decision_for, import_legacy
 from .models import valid_record
+from .metadata import THREAD_LIMITS
 from .store import Store, lock, now, publish_json
 
 
 @dataclass(frozen=True)
 class Policy:
-    discovery_timeout_seconds: float = 120
+    discovery_timeout_seconds: float | None = None
     max_parallel_workers: int = 2
     automatic_retries: int = 0
     random_seed: int = 42
 
     def __post_init__(self):
-        require(type(self.discovery_timeout_seconds) in (int, float) and
-                0 < self.discovery_timeout_seconds < float("inf"), "Timeout must be positive and finite")
+        require(self.discovery_timeout_seconds is None or (
+                type(self.discovery_timeout_seconds) in (int, float) and
+                0 < self.discovery_timeout_seconds < float("inf")), "Timeout must be None or positive and finite")
         require(type(self.max_parallel_workers) is int and self.max_parallel_workers > 0,
                 "max_parallel_workers must be a positive integer")
         require(type(self.automatic_retries) is int and self.automatic_retries == 0,
@@ -98,13 +100,17 @@ class Engine:
         self.worker_command = worker_command or [sys.executable, "-m", "model_generation.worker"]
         self.audit = None
 
-    def run_selected(self):
+    def run_selected(self, on_result=None):
         """Run all selected experiments without consulting prior state or legacy files."""
         cancellation = threading.Event()
+        def execute(key):
+            row = self._execute_selected(key, cancellation)
+            if on_result is not None:
+                on_result(row)
+            return row
         with ThreadPoolExecutor(max_workers=self.policy.max_parallel_workers) as pool:
             try:
-                return list(pool.map(
-                    lambda key: self._execute_selected(key, cancellation), self.experiments))
+                return list(pool.map(execute, self.experiments))
             except BaseException:
                 cancellation.set()
                 raise
@@ -236,13 +242,15 @@ class Engine:
         log_path.parent.mkdir(parents=True, exist_ok=True)
         request = {"experiment": experiment, "root": str(self.root), "store": str(self.store.base),
                    "attempt_id": attempt, "random_seed": self.policy.random_seed, "log_path": str(log_path),
-                   "deadline": time.time() + self.policy.discovery_timeout_seconds}
+                   "execution_context": self.store.context}
+        if self.policy.discovery_timeout_seconds is not None:
+            request["deadline"] = time.time() + self.policy.discovery_timeout_seconds
         request_path = self.store.base / "requests" / f"{attempt}.json"
         publish_json(request_path, request)
         self.store.record(experiment, "running", attempt_id=attempt, result_source="newly_generated",
                           log_path=str(log_path), execution_timestamp=now())
         environment = {**os.environ, "PYTHONHASHSEED": str(self.policy.random_seed),
-                       "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
+                       **THREAD_LIMITS}
         environment["PYTHONPATH"] = str(Path(__file__).resolve().parents[1]) + os.pathsep + environment.get("PYTHONPATH", "")
         process = None
         started = time.monotonic()
@@ -255,13 +263,15 @@ class Engine:
             self.store.record(experiment, "running", attempt_id=attempt, result_source="newly_generated",
                               timestamp=launched_at, log_path=str(log_path), worker_identity=process_identity(process.pid))
             while process.poll() is None:
-                if time.monotonic() - started > self.policy.discovery_timeout_seconds:
+                if (self.policy.discovery_timeout_seconds is not None and
+                        time.monotonic() - started > self.policy.discovery_timeout_seconds):
                     stop_group(process)
                     latest = self.store.latest(experiment["experiment_id"])
                     if latest["discovery_status"] == "completed" and valid_record(latest)[0]:
                         return latest
                     return self.store.record(experiment, "timeout", attempt_id=attempt, result_source="newly_generated",
                         log_path=str(log_path), total_runtime=time.monotonic() - started,
+                        worker_process_runtime=time.monotonic() - started,
                         error_message=f"Worker process group exceeded {self.policy.discovery_timeout_seconds}s and was terminated")
                 if cancel_event is not None and cancel_event.is_set():
                     raise KeyboardInterrupt("Discovery cancelled")
@@ -269,9 +279,17 @@ class Engine:
             stop_group(process)  # Reap any solver children remaining after a worker exit.
             latest = self.store.latest(experiment["experiment_id"])
             if latest.get("attempt_id") == attempt and latest["discovery_status"] in ("completed", "failed", "invalid", "timeout", "interrupted"):
-                return latest
+                if not self.store.context:
+                    return latest
+                process_runtime = time.monotonic() - started
+                # Append an enriched terminal record without changing the worker's measured runtime.
+                enriched = {key: value for key, value in latest.items() if key not in (
+                    "record_id", "recorded_at", "discovery_status", "status")}
+                return self.store.record(experiment, latest["discovery_status"],
+                    **(enriched | {"worker_process_runtime": process_runtime}))
             return self.store.record(experiment, "failed", attempt_id=attempt, result_source="newly_generated",
-                log_path=str(log_path), error_message=f"Worker exited with code {process.returncode} without a terminal record")
+                log_path=str(log_path), worker_process_runtime=time.monotonic() - started,
+                error_message=f"Worker exited with code {process.returncode} without a terminal record")
         except BaseException as error:
             if process is not None:
                 stop_group(process)
@@ -280,7 +298,8 @@ class Engine:
             if latest and latest["discovery_status"] == "completed" and valid_record(latest)[0]:
                 return latest
             self.store.record(experiment, status, attempt_id=attempt, result_source="newly_generated",
-                              log_path=str(log_path), error_message=f"{type(error).__name__}: {error}")
+                              log_path=str(log_path), worker_process_runtime=time.monotonic() - started,
+                              error_message=f"{type(error).__name__}: {error}")
             if isinstance(error, (KeyboardInterrupt, SystemExit)):
                 raise
             return self.store.latest(experiment["experiment_id"])

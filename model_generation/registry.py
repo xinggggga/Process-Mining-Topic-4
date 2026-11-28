@@ -1,11 +1,14 @@
 """Separate experiment history and all-model inventory, without discovery."""
 
 from collections import Counter
+import csv
+import io
+import json
 
 from .legacy import decision_for
 from .models import valid_record
 from .runner import Engine
-from .store import read_json
+from .store import publish, read_json
 
 
 def refresh_registry(root, manifest, store, policy=None):
@@ -104,7 +107,7 @@ def refresh_registry(root, manifest, store, policy=None):
     return payload, path
 
 
-def save_run_registry(manifest, store, results):
+def save_run_registry(manifest, store, results, *, run_metadata=None):
     """Index only this invocation; never scan historical records or models."""
     models = {}
     for row in results:
@@ -114,9 +117,28 @@ def save_run_registry(manifest, store, results):
             model.setdefault("experiment_ids", []).append(row["experiment_id"])
     payload = {
         "schema_version": 1,
+        "run": run_metadata,
         "manifest_version": manifest["manifest_version"],
         "counts": dict(Counter(row["discovery_status"] for row in results)),
         "experiments": results,
         "models": list(models.values()),
     }
-    return store.snapshot("registry", payload)
+    path = store.snapshot("registry", payload)
+    fields = ["run_id", "attempt_id", "experiment_id", "dataset_id", "dataset_content_hash",
+        "algorithm_id", "variant", "configuration_id", "hyperparameters", "discovery_status",
+        "discovery_runtime", "conversion_runtime", "log_load_runtime", "total_runtime",
+        "worker_process_runtime", "hostname", "cpu_model", "physical_core_count", "logical_cpu_count",
+        "cpu_affinity", "memory_total_bytes", "memory_available_bytes", "load_average", "slurm",
+        "execution_config", "software", "model_id", "model_path", "error_message"]
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=fields)
+    writer.writeheader()
+    for result in results:
+        values = result | result.get("hardware", {})
+        row = {key: values.get(key) for key in fields}
+        for key, value in row.items():
+            if isinstance(value, (dict, list)):
+                row[key] = json.dumps(value, sort_keys=True, ensure_ascii=False)
+        writer.writerow(row)
+    publish(path.with_suffix(".csv"), stream.getvalue().encode("utf-8"))
+    return path

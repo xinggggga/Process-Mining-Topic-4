@@ -88,6 +88,10 @@ def test_entrypoint_real_tiny_xes_regenerates_on_every_run(project2):
     assert first["actual_discovery_calls"] == 1
     assert first["results"][0]["discovery_status"] == "completed"
     assert Path(first["results"][0]["model_path"]).is_file()
+    assert first["results"][0]["log_load_runtime"] >= 0
+    assert first["results"][0]["total_runtime"] >= first["results"][0]["discovery_runtime"]
+    assert first["results"][0]["software"]["packages"]["pm4py"]
+    assert first["results"][0]["hardware"]["hostname"]
     second = run.run_from_config(project2)
     assert second["actual_discovery_calls"] == 1
     assert second["results"][0]["discovery_status"] == "completed"
@@ -144,3 +148,77 @@ def test_old_broken_artifacts_do_not_block_generation(project2, monkeypatch):
     result = run.run_from_config(project2)
     assert result["results"][0]["discovery_status"] == "completed"
     assert result["actual_discovery_calls"] == 1
+
+
+def test_results_record_runtime_hardware_and_exact_config(project2, monkeypatch):
+    import csv
+    import json
+    controlled_worker(monkeypatch)
+    only_alpha(project2)
+    result = run.run_from_config(project2, policy=Policy(max_parallel_workers=1))
+    row = result["results"][0]
+    assert row["run_id"] == result["run_id"]
+    assert row["discovery_runtime"] == 0.3
+    assert row["worker_process_runtime"] >= row["discovery_runtime"]
+    assert row["hardware"]["hostname"]
+    assert row["hardware"]["logical_cpu_count"] > 0
+    assert row["execution_config"]["max_parallel_workers"] == 1
+    assert row["execution_config"]["thread_limits"]["OMP_NUM_THREADS"] == "1"
+    registry = json.loads(Path(result["registry_path"]).read_text())
+    metadata = registry["run"]
+    assert metadata["batch_runtime_seconds"] > 0
+    assert metadata["config_files"]["algorithms"]["yaml"] == (project2 / "config/algorithms.yaml").read_text()
+    assert metadata["resolved_plan"]["experiment_manifest"]["experiments"]
+    assert json.loads(Path(result["run_metadata_path"]).read_text())["run"]["run_id"] == row["run_id"]
+    with Path(result["csv_path"]).open() as stream:
+        exported = list(csv.DictReader(stream))
+    assert len(exported) == 1
+    assert metadata["hardware"]["hostname"] == row["hardware"]["hostname"]
+    assert json.loads(exported[0]["parameters"]) == row["hyperparameters"]
+    assert exported[0]["algorithm"] == "alpha"
+    base = Path(result["model_directory"]).parent
+    assert (base/exported[0]["model_file"]).is_file()
+    assert {p.name for p in base.iterdir()} == {"models", "records"}
+    assert {p.name for p in (base/"records").iterdir()} == {"results.csv", "run_info.json"}
+
+
+@pytest.mark.parametrize("status", ["failed", "timeout"])
+def test_failed_result_still_has_hardware_config_and_process_runtime(project2, monkeypatch, status):
+    from test_model_generation import controls, manifest
+    controlled_worker(monkeypatch)
+    only_alpha(project2)
+    experiment = manifest(project2)["experiments"][0]
+    controls(project2, {experiment["experiment_id"]: status})
+    result = run.run_from_config(project2, policy=Policy(discovery_timeout_seconds=2))
+    row = result["results"][0]
+    assert row["discovery_status"] == status
+    assert row["hardware"]["hostname"]
+    assert row["execution_config"]["discovery_timeout_seconds"] == 2
+    assert row["worker_process_runtime"] > 0
+    assert row["discovery_runtime"] is None
+
+
+def test_default_generation_has_no_deadline(project2, monkeypatch):
+    import model_generation.runner as runner
+    from model_generation.store import read_json
+    controlled_worker(monkeypatch)
+    only_alpha(project2)
+    original = runner.subprocess.Popen
+    captured = []
+    def launch(command, **kwargs):
+        if str(command[-1]).endswith(".json"):
+            request = read_json(command[-1])
+            assert "deadline" not in request
+            captured.append(request)
+        return original(command, **kwargs)
+    monkeypatch.setattr(runner.subprocess, "Popen", launch)
+    result = run.run_from_config(project2)
+    assert len(captured) == 1
+    assert result["results"][0]["discovery_status"] == "completed"
+    assert result["results"][0]["execution_config"]["discovery_timeout_seconds"] is None
+
+
+def test_cli_does_not_accept_discovery_time_limit(project2):
+    with pytest.raises(SystemExit) as error:
+        run.main(["--root", str(project2), "--timeout", "600"])
+    assert error.value.code == 2

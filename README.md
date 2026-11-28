@@ -1,117 +1,160 @@
-# Process Mining：由两个 YAML 控制模型生成
+# Process Mining：配置驱动的模型生成与评估
 
-编辑配置后，运行一个命令：
+只用两个 YAML 选择执行范围，每次运行重新计算，不根据历史状态跳过。
+
+- `config/datasets.yaml`：数据集路径及 `enabled`。
+- `config/algorithms.yaml`：算法、参数、采样方式及 `enabled`。
+
+## 生成模型
 
 ```bash
 uv sync --locked
-uv run python run.py
-```
-
-- `config/datasets.yaml`：用 `enabled` 选择数据集，`file_path` 指向本地日志。
-- `config/algorithms.yaml`：用 `enabled` 选择算法，设置参数、搜索范围与采样方式。
-
-**每次运行都执行所有启用数据集 × 所有启用算法的参数配置。**
-已经生成过、之前失败或存在历史模型，都不会跳过或暂停本次任务。
-不需要 `--force`、重试参数、实验 ID 或手动指定 Manifest。
-日常运行不扫描 `process_models/` 和 `process_models_BPI/`，也不生成历史审计清单。
-Dagster 配置、资产和依赖已移除。
-
-## 选择数据集
-
-在 `config/datasets.yaml` 中设置：
-
-```yaml
-- dataset_id: sepsis_cases
-  file_path: datasets/Sepsis Cases - Event Log_1_all/Sepsis Cases - Event Log.xes
-  dataset_family: sepsis
-  domain: healthcare
-  split: train
-  enabled: true
-```
-
-`enabled: false` 表示不运行。路径相对于项目根目录，也支持绝对路径。
-新增数据集只需增加一项；启用的数据文件必须存在。
-`split: train/test` 是说明字段，不影响执行选择。
-
-## 选择算法和参数
-
-在 `config/algorithms.yaml` 中启用需要的算法，其余设为 `enabled: false`。
-
-| 算法 ID | 当前参数配置 | 数量 |
-| --- | --- | ---: |
-| `inductive` | `noise_threshold` 为 0.0～1.0，步长 0.1 | 11 |
-| `heuristics` | 三参数 LHS 采样 30 组，加默认组合 | 31 |
-| `ilp` | `alpha` 为 0.0～1.0，步长 0.1 | 11 |
-| `alpha` | classic 默认参数 | 1 |
-| `split` | classic 默认参数 | 1 |
-
-共 5 种算法、55 个具体参数配置。当前启用 Sepsis 和 BPI 2012，共 110 个任务。
-
-只需要默认参数时，保留条目的算法 ID、版本和启用设置，将采样部分设为：
-
-```yaml
-sampling_strategy: default
-search_space: {}
-sampling_budget: 0
-random_seed: 42
-```
-
-`default_parameters` 控制具体默认参数。网格使用 `sampling_strategy: grid`，
-搜索空间示例为 `alpha: {values: [0.0, 0.5, 1.0]}`，预算应覆盖网格。
-LHS 使用 `sampling_strategy: lhs`，搜索空间用 `{min: 0.0, max: 1.0}`；
-`sampling_budget` 控制采样数量，默认组合额外加入，重复参数组合去重。
-相同配置和随机种子可复现采样。
-
-## 预览和运行参数
-
-```bash
 uv run python run.py --dry-run
-uv run python run.py --workers 2 --timeout 120
-uv run python run.py --output model_artifacts
+uv run python run.py --workers 2
 ```
 
-| 参数 | 用途 |
-| --- | --- |
-| `--dry-run` | 预览启用的数据集、算法及组合数，不执行、不写文件 |
-| `--workers N` | 最大并行任务数，默认 2 |
-| `--timeout 秒` | 单任务超时，默认 120 秒，超时后终止工作进程组 |
-| `--output 路径` | 输出目录，默认项目下 `model_artifacts/` |
-| `--root 路径` | 指定包含 `config/` 的项目目录 |
+执行范围为所有启用数据集 × 所有启用算法的具体参数配置。
+`split: train/test` 是说明字段，不控制是否执行。
+默认生成独立目录 `model_artifacts/run_<ID>/`，也可用 `--output 路径` 指定。
+不同运行使用独立目录，避免相同可读文件名覆盖以前的实验。
+显式复用同一个输出目录时，同名模型和记录将更新，不按旧结果跳过。
 
-`uv run python -m model_generation run` 使用同一个配置驱动入口。
-并发启动多个命令时，同一实验会等待锁再执行，不会因为其他进程在运行而跳过。
-配置错误会停止运行；单任务失败或超时会记录结果，其他任务继续执行。
-退出码：0 为全部完成或空计划，1 为存在未完成任务，2 为配置或文件错误，130 为用户中断。
-
-## 输出文件
+每个实验目录只保留：
 
 ```text
-model_artifacts/
-├── models/           # 实际流程模型：PNML，含 Petri Net 和初始、终止标识
-├── registry/         # 每次运行的结果索引，包含数据集、算法、参数与模型路径
-├── attempts/         # 每次任务的状态、耗时和错误记录
-├── logs/             # 算法输出和报错
-├── discovery_calls/  # 实际调用算法的记录
-├── requests/         # 工作进程的请求参数
-├── locks/、slots/    # 并发控制
-└── staging/          # 写入模型时的临时目录
-
-planning_artifacts/   # 自动保存的配置与任务快照
+一次实验/
+├── models/
+│   ├── sepsis_cases/
+│   │   ├── inductive__IMf__fallthroughs-false__noise-0.1.pnml
+│   │   ├── ilp__classic__alpha-0.5.pnml
+│   │   └── heuristics__classic__and-0.65__dependency-0.5__loop2-0.5.pnml
+│   └── road_traffic_fines/
+│       └── ...
+└── records/
+    ├── results.csv
+    └── run_info.json
 ```
 
-重复运行会重新调用发现算法，并保存新执行记录。
-内容完全相同的 PNML 共用模型文件，但不会因此省略算法执行。
-旧输出不会决定本次是否执行。停止所有运行后，可以删除整个 `model_artifacts/` 从空目录开始；
-它会在下次运行时自动创建，无需清理原始数据或旧模型目录。
+PNML 包含 Petri Net 及初始、终止 marking。
+文件名由算法、variant、参数组成，按数据集分目录。
+参数保留完整数值；很长的文件名才会缩短并添加区别后缀，完整参数始终在记录中。
+同一个模型即使由不同配置生成，也分别使用对应配置的可读名称。
 
-原始数据、研究脚本和 notebook 保留。`docs/history/` 是旧阶段说明，
-其中的缓存、人工确认和 Dagster 操作不适用于当前日常入口。
-历史模型审计工具仍可独立调用，但不参与 `run.py` 的执行流程。
+`results.csv` 按数据集、算法、参数排序，每行一个组合：
 
-## 测试
+| 字段 | 内容 |
+| --- | --- |
+| `dataset`、`algorithm`、`variant`、`parameters` | 数据集、算法和完整参数 |
+| `model_file` | 相对本次实验目录的模型路径 |
+| `discovery_runtime_seconds` | 算法发现耗时；Split Miner 不含后续转换 |
+| `conversion_runtime_seconds` | Split Miner 的 BPMN 转 Petri Net，其余为 0 |
+| `total_runtime_seconds` | 工作进程内部总耗时，包括初始化、校验、加载及保存 |
+| `worker_process_runtime_seconds` | 父进程观察的进程执行及清理耗时，不含并发排队 |
+| `status`、`error` | 成功、失败、超时等状态及错误 |
+| `dataset_hash`、`model_hash` | 输入和模型内容 SHA-256 |
+
+`run_info.json` 保存一次公共信息：运行日期、节点、CPU、内存、CPU 亲和性、负载、
+Slurm/cgroup 资源、并发数、线程限制、随机种子、Python/PM4Py 等版本和两个 YAML 快照。
+生成任务的 `discovery_timeout_seconds` 记录为 `null`，工作进程请求不包含 deadline。
+同时保存每行的精确机器可读信息，供后续评估自动匹配。
+主机总核心和内存不是独占配额，应结合 Slurm、亲和性和 cgroup 判断。
+所有 runtime 单位为秒，均为经过时间；并行任务耗时之和不等于整批耗时。
+
+运行时 `records/.work-*` 是临时进程文件，正常结束后自动清理。
+模型和公开记录随任务完成更新；强制杀死进程时可能留下临时目录。
+日常运行不扫描旧模型，不生成历史审计，也不再额外写 `planning_artifacts/`。
+
+## 在 Krater 上提交
 
 ```bash
+# 仅检查配置和 Slurm 调度资格
+bash scripts/submit_krater.sh --test-only
+
+# 正式生成模型
+bash scripts/submit_krater.sh
+
+# 指定节点和并发数
+bash scripts/submit_krater.sh --node krater32 --workers 8
+```
+
+默认申请 `krater35`、14 个 Slurm CPU、独占 Slurm 节点分配、整节点内存；
+最多同时执行 14 个发现任务；不设置单任务处理时间上限，Slurm 整批作业使用 `UNLIMITED`。
+独占 Slurm 分配不保证没有交互用户或系统后台进程。
+模型生成结果在 `model_artifacts/slurm-<JOBID>/models/` 与 `records/`。
+作业级日志在 `slurm_logs/model-generation-<JOBID>.out` 和 `.err`。
+
+脚本提交前校验两个 YAML，作业启动时重新读取它们；排队期间修改配置会影响执行。
+使用共享目录中的 `.venv/bin/python`，不在计算节点安装依赖。
+
+## 四项 fitness / precision 评估
+
+```bash
+# 指定已有模型生成目录，先预览
+uv run python evaluate.py --models model_artifacts/slurm-234748 --dry-run
+
+# 本地计算
+uv run python evaluate.py --models model_artifacts/slurm-234748 --workers 2
+
+# 在 Krater 上计算
+bash scripts/submit_krater.sh --evaluate model_artifacts/slurm-234748 --test-only
+bash scripts/submit_krater.sh --evaluate model_artifacts/slurm-234748
+```
+
+**评估直接更新同一实验目录中的 `records/results.csv` 和 `records/run_info.json`。**
+不另建评估结果文件夹；模型保持原来的可读路径。
+如需保留上一轮评估，可以用 `--output 新目录`，会复制对应模型并写新的两目录结果。
+
+CSV 增加以下四组列，每组包含指标值、`_runtime_seconds`、`_status`、`_error`：
+
+| 指标 | 定义 |
+| --- | --- |
+| `alignment_fitness` | State-equation A* alignments 的 `log_fitness` |
+| `alignment_precision` | PM4Py Align-ETConformance |
+| `token_fitness` | token replay 的 `log_fitness` |
+| `token_precision` | token-based ETConformance |
+
+四项分别在独立子进程计算；`--workers` 控制同时执行的指标任务数。
+**不设置评估处理超时**。Krater 评估模式使用 `--time=UNLIMITED`，拒绝 `--timeout` 和 `--time`，
+模型生成同样不设置处理时间限制；外部集群管理策略仍由管理员控制。
+PM4Py 内部额外线程并行关闭，BLAS/OMP 线程上限为 1。
+
+每项完成后更新公开记录，临时工作文件自动清理。
+单项原始聚合、加载时间、总耗时、硬件及错误详情保留在 `run_info.json` 的对应行中。
+指标 runtime 包含指标函数和适用性检查，不含日志/模型加载、哈希校验和写文件。
+每项计算前后验证输入和模型哈希。部分 trace 缺失时不生成完整 fitness 标签。
+某项失败时保留空值、错误及已耗时间，其他项继续。
+
+评估仍按当前两个 YAML 选择组合，再匹配指定目录里的生成记录。
+缺失或生成失败的模型明确记录为 `model_unavailable`；不静默删除该行。
+请等生成作业结束后再评估，不要同时向同一个实验目录运行多个生成/评估命令。
+重复评估会重新计算全部选中项并更新同一张表，不根据旧分数跳过。
+
+fitness 的 `log_fitness`、平均 trace fitness、拟合 trace 比例是不同定义。
+JSON 同时保留库的原始聚合。token 计数聚合对模型未覆盖的活动可能仍得到 `log_fitness=1`，
+即使 trace 被标为不拟合；本项目保留 PM4Py 指标原定义，不人为修改标签。
+
+评估 Slurm 日志在 `slurm_logs/model-evaluation-<JOBID>.out` 和 `.err`。
+
+## 整理旧结果
+
+对已经结束且尚未评估的旧格式生成结果：
+
+```bash
+uv run python scripts/simplify_results.py model_artifacts/slurm-234748
+```
+
+迁移会先复制可读模型、校验哈希并保存记录，再删除旧的散落 JSON 和进程目录。
+模型字节、runtime、硬件及失败记录保留，不重新计算。
+脚本拒绝迁移仍有运行/计划任务的结果；已有旧格式评估目录时保留原状并明确报错。
+
+## 状态与测试
+
+```bash
+squeue -u "$USER"
+tail -f slurm_logs/model-generation-JOBID.out
+scancel JOBID
 uv run pytest -q
 ```
 
-PM4Py 固定为 2.7.23.12。目前生成流程模型，不在此入口中执行模型评估或特征提取。
+Dagster 代码、配置与依赖已移除。旧研究脚本保留，`docs/history/` 不代表当前入口。
+PM4Py 固定为 2.7.23.12。ML 特征提取与模型训练尚未包含在这些入口中。

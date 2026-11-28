@@ -39,8 +39,14 @@ def valid_record(row):
         return False, f"{type(error).__name__}: {error}"
 
 
-def import_model(store, source):
+def import_model(store, source, experiment=None):
     before = inspect_model(source)
+    if experiment is not None and store.context.get("readable_model_root"):
+        from .reporting import model_relative_path
+        from model_evaluation.io import atomic_write
+        path = Path(store.context["readable_model_root"]).parent/model_relative_path(experiment)
+        atomic_write(path, Path(source).read_bytes())
+        return inspect_model(path)
     path = store.base / "models" / f"{before['model_id']}.pnml"
     if path.exists() and content_hash(path) != before["model_hash"]:
         # Keep tampered bytes for investigation; publish recovery at a new path.

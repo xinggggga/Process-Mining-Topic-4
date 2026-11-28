@@ -61,8 +61,9 @@ def lock(path):
 
 
 class Store:
-    def __init__(self, directory):
+    def __init__(self, directory, context=None):
         self.base = Path(directory).resolve()
+        self.context = context or {}
 
     def files(self, kind):
         return sorted((self.base / kind).rglob("*.json"))
@@ -81,7 +82,7 @@ class Store:
         return max(self.records(experiment_id), key=lambda row: (row["recorded_at"], row["record_id"]), default=None)
 
     def record(self, experiment, status, *, record_id=None, timestamp=None, **extra):
-        row = experiment | {
+        row = self.context | experiment | {
             "record_id": record_id or uuid.uuid4().hex, "recorded_at": timestamp or now(),
             "execution_timestamp": extra.get("execution_timestamp", now()),
             "dataset_hash": experiment["dataset_content_hash"], "algorithm": experiment["algorithm_id"],

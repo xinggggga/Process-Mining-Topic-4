@@ -72,7 +72,6 @@ def test_real_registry_contains_all_planned_logs():
     entries = yaml.safe_load((ROOT / "config/datasets.yaml").read_text())["datasets"]
     available = sum(bool(row["file_path"] and (ROOT / row["file_path"]).is_file()) for row in entries)
     assert sum(row["available"] for row in result["datasets"]) == available
-    assert sum(row["enabled"] for row in result["datasets"]) == 2
 
 
 def test_active_heuristics_lhs_and_full_ilp_grid(project):

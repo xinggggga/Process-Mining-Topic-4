@@ -11,17 +11,19 @@ import traceback
 
 from experiment_planning.validation import ConfigurationError
 from .models import import_model
+from .metadata import hardware_snapshot, software_snapshot
 from .runner import validate_experiment
 from .store import Store, now, publish_json, read_json
 
 
 def run_request(request, discover=None):
-    store = Store(request["store"])
+    store = Store(request["store"], context=request.get("execution_context"))
     experiment = request["experiment"]
     attempt = request["attempt_id"]
     started = time.monotonic()
     base = {"attempt_id": attempt, "result_source": "newly_generated", "log_path": request["log_path"],
             "verification_status": "verified", "execution_timestamp": now(), "random_seed": request["random_seed"]}
+    base.update(hardware=hardware_snapshot(), software=software_snapshot())
     # A second deadline guard survives an abrupt death of the supervising parent.
     # Enabled only in the dedicated worker process, not when tested in-process.
     if "deadline" in request and os.getpid() == os.getpgrp():
@@ -29,7 +31,7 @@ def run_request(request, discover=None):
             latest = store.latest(experiment["experiment_id"])
             if not latest or latest["discovery_status"] != "completed" or latest.get("attempt_id") != attempt:
                 store.record(experiment, "timeout", **(base | {"verification_status": "unverified"}),
-                             error_message="Worker deadline expired; terminating its entire process group")
+                             total_runtime=time.monotonic() - started, error_message="Worker deadline expired; terminating its entire process group")
             os.killpg(os.getpgrp(), signal.SIGKILL)
         signal.signal(signal.SIGALRM, expire)
         signal.setitimer(signal.ITIMER_REAL, max(0.01, request["deadline"] - time.time()))
@@ -40,7 +42,9 @@ def run_request(request, discover=None):
         validate_experiment(experiment, request["root"])
         random.seed(request["random_seed"])
         np.random.seed(request["random_seed"])
+        load_started = time.perf_counter()
         log = pm4py.read_xes(str(Path(request["root"]) / experiment["file_path"]), show_progress_bar=False)
+        base["log_load_runtime"] = time.perf_counter() - load_started
         # Durable invocation evidence is written only immediately before calling discovery.
         publish_json(store.base / "discovery_calls" / f"{attempt}.json", {
             "attempt_id": attempt, "experiment_id": experiment["experiment_id"],
@@ -52,7 +56,7 @@ def run_request(request, discover=None):
         try:
             pm4py.write_pnml(net, initial, final, str(staging))
             try:
-                model = import_model(store, staging)
+                model = import_model(store, staging, experiment)
             except Exception as error:
                 raise ConfigurationError(f"Generated PNML failed validation: {error}") from error
         finally:

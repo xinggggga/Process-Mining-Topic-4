@@ -2,20 +2,27 @@
 
 import argparse
 from collections import Counter
+from dataclasses import asdict
+import hashlib
+import tempfile
+import threading
+import time
+import uuid
 from pathlib import Path
 
 from experiment_planning.planner import ROOT, plan
 from experiment_planning.validation import ConfigurationError
-from model_generation.registry import save_run_registry
+from model_generation.reporting import write_report
 from model_generation.runner import Engine, Policy
-from model_generation.store import Store
+from model_generation.store import Store, now
+from model_generation.metadata import THREAD_LIMITS, hardware_snapshot, software_snapshot
 
 
 def run_from_config(root=ROOT, *, output=None, dry_run=False, policy=None, on_plan=None):
     """Execute every YAML-selected combination on every invocation."""
     root = Path(root).resolve()
     policy = policy or Policy()
-    planned = plan(root, persist=not dry_run)
+    planned = plan(root, persist=False)
     manifest = planned["experiment_manifest"]
     summary = {
         "datasets": [row["dataset_id"] for row in planned["dataset_registry"]["datasets"] if row["enabled"]],
@@ -28,14 +35,44 @@ def run_from_config(root=ROOT, *, output=None, dry_run=False, policy=None, on_pl
         on_plan(summary)
     if dry_run:
         return summary
-    store = Store(output or root / "model_artifacts")
-    engine = Engine(root, manifest, store, policy=policy)
-    before = len(store.files("discovery_calls"))
-    summary["results"] = engine.run_selected()
-    summary["actual_discovery_calls"] = len(store.files("discovery_calls")) - before
-    registry_path = save_run_registry(manifest, store, summary["results"])
-    summary["registry_path"] = str(registry_path)
-    summary["model_directory"] = str(store.base / "models")
+    context = {
+        "run_id": "run_" + uuid.uuid4().hex,
+        "hardware": hardware_snapshot(), "software": software_snapshot(),
+        "execution_config": asdict(policy) | {"thread_limits": THREAD_LIMITS},
+    }
+    base = Path(output or root / "model_artifacts" / context["run_id"]).resolve()
+    context["readable_model_root"] = str(base/"models")
+    configs = {}
+    for name in ("datasets", "algorithms"):
+        data = (root / "config" / f"{name}.yaml").read_bytes()
+        configs[name] = {"yaml": data.decode("utf-8"), "sha256": hashlib.sha256(data).hexdigest()}
+    metadata = {key: value for key, value in context.items() if key != "readable_model_root"}
+    metadata.update(started_at=now(), config_files=configs, resolved_plan=planned, output_directory=str(base))
+    rows = {row["experiment_id"]: row | {"discovery_status": "planned"} for row in manifest["experiments"]}
+    report_path = write_report(base, metadata, list(rows.values()))
+    batch_started = time.perf_counter()
+    report_lock = threading.Lock()
+    with tempfile.TemporaryDirectory(prefix=".work-", dir=base/"records") as temporary:
+        store = Store(temporary, context=context)
+        engine = Engine(root, manifest, store, policy=policy)
+        def record_result(row):
+            with report_lock:
+                rows[row["experiment_id"]] = row
+                write_report(base, metadata, list(rows.values()))
+        try:
+            summary["results"] = engine.run_selected(on_result=record_result)
+        finally:
+            for key in rows:
+                latest = store.latest(key)
+                if latest:
+                    rows[key] = latest
+            metadata.update(finished_at=now(), batch_runtime_seconds=time.perf_counter()-batch_started,
+                actual_discovery_calls=len(store.files("discovery_calls")))
+            report_path = write_report(base, metadata, list(rows.values()))
+    summary.update(run_id=context["run_id"], run_metadata_path=str(report_path), registry_path=str(report_path),
+        csv_path=str(base/"records/results.csv"), model_directory=str(base/"models"),
+        batch_runtime_seconds=metadata["batch_runtime_seconds"], actual_discovery_calls=metadata["actual_discovery_calls"])
+
     return summary
 
 
@@ -45,7 +82,6 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, help="模型与执行记录目录，默认 model_artifacts/")
     parser.add_argument("--dry-run", action="store_true", help="仅预览两个 YAML 选中的组合，不执行、不写文件")
     parser.add_argument("--workers", type=int, default=2, help="最大并行发现数，默认 2")
-    parser.add_argument("--timeout", type=float, default=120, help="单个任务超时秒数，默认 120")
     args = parser.parse_args(argv)
     def show_plan(result):
         print("数据集：" + (", ".join(result["datasets"]) or "无"), flush=True)
@@ -53,10 +89,10 @@ def main(argv=None):
             print(f"算法：{row['algorithm_id']}，采样：{row['sampling_strategy']}，配置数：{row['configuration_count']}", flush=True)
         print(f"实验组合数：{result['experiment_count']}", flush=True)
         if not args.dry_run:
-            print("开始生成配置选中的全部模型，任务日志保存在输出目录的 logs/ 中。", flush=True)
+            print("开始生成配置选中的全部模型，结果保存在 models/ 和 records/ 中。", flush=True)
     try:
         result = run_from_config(args.root, output=args.output, dry_run=args.dry_run,
-            policy=Policy(discovery_timeout_seconds=args.timeout, max_parallel_workers=args.workers),
+            policy=Policy(max_parallel_workers=args.workers),
             on_plan=show_plan)
     except (ConfigurationError, OSError, ValueError) as error:
         parser.exit(2, f"配置或执行错误：{error}\n")
@@ -67,11 +103,15 @@ def main(argv=None):
         return 0
     for row in result["results"]:
         detail = row.get("action") or row.get("error_message") or row.get("model_path") or ""
-        print(f"{row['dataset_id']} / {row['algorithm_id']}: {row['discovery_status']} {detail}")
+        seconds = row.get("discovery_runtime")
+        runtime = f" discovery={seconds:.3f}s" if seconds is not None else ""
+        print(f"{row['dataset_id']} / {row['algorithm_id']}: {row['discovery_status']}{runtime} {detail}")
     print("状态统计：" + str(dict(Counter(row["discovery_status"] for row in result["results"]))))
     print(f"本次实际 Discovery 调用：{result['actual_discovery_calls']}")
     print(f"模型目录：{result['model_directory']}")
+    print(f"批量执行耗时：{result['batch_runtime_seconds']:.3f} 秒")
     print(f"结果索引：{result['registry_path']}")
+    print(f"结果 CSV：{result['csv_path']}")
     blocked = {"failed", "timeout", "invalid", "stale", "unverified", "interrupted"}
     return 1 if any(row["discovery_status"] in blocked for row in result["results"]) else 0
 

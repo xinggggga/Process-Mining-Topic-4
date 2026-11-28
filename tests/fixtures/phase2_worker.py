@@ -11,7 +11,7 @@ from model_generation.store import Store, now, publish_json, read_json
 
 
 request = read_json(sys.argv[1])
-store = Store(request["store"])
+store = Store(request["store"], context=request.get("execution_context"))
 experiment = request["experiment"]
 key = experiment["experiment_id"]
 controls = Path(request["root"]) / "controls.json"
@@ -30,5 +30,5 @@ elif mode == "crash":
     os._exit(9)
 else:
     time.sleep(2 if mode == "slow_success" else 0.3)
-    model = import_model(store, Path(request["root"]) / "template.pnml")
+    model = import_model(store, Path(request["root"]) / "template.pnml", experiment)
     store.record(experiment, "completed", **base, **model, verification_status="verified", discovery_runtime=0.3)
