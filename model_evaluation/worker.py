@@ -1,4 +1,4 @@
-"""One independent metric per process. No alarm, deadline or timeout."""
+"""One independent metric per process; its parent may enforce a process deadline."""
 
 import os
 from pathlib import Path
@@ -45,6 +45,8 @@ def evaluate_request(request, compute=compute_metric):
         net, initial, final = pm4py.read_pnml(str(model_path))
         row["model_load_runtime"] = time.perf_counter() - load_started
         metric_started = time.perf_counter()
+        row.update(stage="computing", metric_started_monotonic=metric_started)
+        atomic_json(output, row)
         value, details = compute(request["metric"], log, net, initial, final)
         row.update(value=value, details=details, runtime=time.perf_counter()-metric_started)
         # Never associate a label with content modified while evaluation ran.
@@ -56,6 +58,7 @@ def evaluate_request(request, compute=compute_metric):
             row["runtime"] = time.perf_counter() - metric_started
         row.update(status="error", value=None, error=f"{type(error).__name__}: {error}")
         traceback.print_exc()
+    row.pop("metric_started_monotonic", None)
     row.update(finished_at=now(), total_runtime=time.perf_counter()-started)
     atomic_json(output, row)
     return row

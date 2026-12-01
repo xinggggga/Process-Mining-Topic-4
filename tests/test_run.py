@@ -163,6 +163,8 @@ def test_results_record_runtime_hardware_and_exact_config(project2, monkeypatch)
     assert row["hardware"]["hostname"]
     assert row["hardware"]["logical_cpu_count"] > 0
     assert row["execution_config"]["max_parallel_workers"] == 1
+    assert row["execution_config"]["max_ilp_workers"] == 1
+    assert row["execution_config"]["worker_limits"] == {"ilp": 1, "other_algorithms": 1, "total": 2}
     assert row["execution_config"]["thread_limits"]["OMP_NUM_THREADS"] == "1"
     registry = json.loads(Path(result["registry_path"]).read_text())
     metadata = registry["run"]

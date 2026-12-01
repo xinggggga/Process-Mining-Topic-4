@@ -16,6 +16,7 @@ from experiment_planning.validation import ConfigurationError, require
 from model_generation.metadata import THREAD_LIMITS, hardware_snapshot, software_snapshot
 from model_generation.runner import stop_group
 from model_generation.reporting import materialize_models
+from model_generation.recovery import load_info, metric_rows, METRIC_TERMINAL
 from model_generation.store import Store, now, read_json
 from model_evaluation import METRICS
 from model_evaluation.io import atomic_json, save_summary
@@ -40,34 +41,63 @@ def select_models(root, source):
     return selected, planned
 
 
-def run_evaluation(root=ROOT, *, models, output=None, workers=2, dry_run=False, on_progress=None):
+def run_evaluation(root=ROOT, *, models, output=None, workers=2, dry_run=False, on_progress=None, available_only=False, resume=False, metric_timeout_seconds=None):
     require(type(workers) is int and workers > 0, "workers must be a positive integer")
+    require(metric_timeout_seconds is None or (type(metric_timeout_seconds) in (int, float)
+            and 0 < metric_timeout_seconds < float("inf")), "metric timeout must be positive and finite")
     root = Path(root).resolve()
     source = Path(models).resolve()
-    experiments, planned = select_models(root, source)
-    evaluation_id = "evaluation_" + uuid.uuid4().hex
     output = Path(output).resolve() if output else source
+    previous = load_info(output) if resume else {}
+    if resume:
+        require(bool(previous.get("run", {}).get("evaluation")), "恢复需要已有的评估结果目录")
+        experiments = [dict(row) for row in previous["experiments"]]
+        for row in experiments:
+            if row.get("model_file"):
+                row["model_path"] = str(output/row["model_file"])
+        planned = previous["run"]["evaluation"]["resolved_plan"]
+    else:
+        experiments, planned = select_models(root, source)
+    configured_count = len(experiments)
+    if available_only:
+        experiments = [row for row in experiments if row.get("discovery_status") == "completed"]
+    evaluation_id = "evaluation_" + uuid.uuid4().hex
     metadata = {"evaluation_id": evaluation_id, "started_at": now(), "models_directory": str(source),
         "hardware": hardware_snapshot(), "software": software_snapshot(), "resolved_plan": planned,
-        "settings": {"workers": workers, "time_limit_seconds": None, "thread_limits": THREAD_LIMITS,
+        "settings": {"workers": workers, "time_limit_seconds": metric_timeout_seconds,
+            "time_limit_scope": "worker_process_including_loading",
+            "available_only": available_only, "configured_experiment_count": configured_count, "thread_limits": THREAD_LIMITS,
             "pm4py_internal_threading": False, "fitness_aggregation": "log_fitness",
             "alignment_fitness_variant": "VERSION_STATE_EQUATION_A_STAR",
             "alignment_precision_variant": "ALIGN_ETCONFORMANCE", "token_precision_variant": "ETCONFORMANCE_TOKEN",
             "token_fitness_consider_remaining": True, "token_fitness_consider_unknown_activities": True}}
+    recovered_metrics = metric_rows(output, previous) if resume else {}
+    selected_ids = {row["experiment_id"] for row in experiments}
+    finished_metrics = {key: row for key, row in recovered_metrics.items()
+                        if key[0] in selected_ids and key[1] in METRICS and row.get("status") in METRIC_TERMINAL}
+    if resume:
+        history = list(previous["run"]["evaluation"].get("resume_history", []))
+        history.append({key: previous["run"]["evaluation"].get(key) for key in (
+            "evaluation_id", "started_at", "finished_at", "hardware", "settings", "batch_runtime_seconds")})
+        metadata["resume_history"] = history
     if dry_run:
         return {"experiment_count": len(experiments), "metric_count": len(experiments)*len(METRICS),
-                "available_models": sum(row.get("discovery_status")=="completed" for row in experiments), "dry_run": True}
+                "available_models": sum(row.get("discovery_status")=="completed" for row in experiments), "dry_run": True,
+                "remaining_metric_count": len(experiments)*len(METRICS)-len(finished_metrics)}
     source_info = source/"records/run_info.json"
-    metadata["discovery_run"] = read_json(source_info).get("run", {}) if source_info.exists() else {}
+    metadata["discovery_run"] = (previous["run"] if resume else
+        read_json(source_info).get("run", {}) if source_info.exists() else {})
     experiments = materialize_models(output, experiments)
     (output/"records").mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".work-evaluation-", dir=output/"records") as temporary:
         work = Path(temporary)
-        metrics = {}
+        metrics = dict(finished_metrics)
         jobs = []
         for experiment in experiments:
             for metric in METRICS:
                 key = (experiment["experiment_id"], metric)
+                if key in finished_metrics:
+                    continue
                 if experiment.get("discovery_status") != "completed":
                     result = {"evaluation_id": evaluation_id, "experiment_id": key[0], "metric": metric,
                         "status": "model_unavailable", "value": None, "runtime": None,
@@ -92,6 +122,7 @@ def run_evaluation(root=ROOT, *, models, output=None, workers=2, dry_run=False, 
             log_path = work/"logs"/experiment["experiment_id"]/f"{metric}.log"
             log_path.parent.mkdir(parents=True, exist_ok=True)
             process = None
+            worker_started = time.perf_counter()
             try:
                 if cancelled.is_set():
                     raise InterruptedError("Evaluation cancelled")
@@ -99,6 +130,22 @@ def run_evaluation(root=ROOT, *, models, output=None, workers=2, dry_run=False, 
                     process = subprocess.Popen([sys.executable, "-m", "model_evaluation.worker", str(request_path)],
                         cwd=root, env=environment, stdout=logfile, stderr=subprocess.STDOUT, start_new_session=True)
                 while process.poll() is None:
+                    if metric_timeout_seconds is not None and time.perf_counter()-worker_started >= metric_timeout_seconds:
+                        stopped_at = time.perf_counter()
+                        stop_group(process)
+                        result = read_json(result_path) if result_path.exists() else {}
+                        # Completion may have been committed immediately before exit.
+                        if result.get("status") != "completed":
+                            metric_started = result.pop("metric_started_monotonic", None)
+                            result.update(evaluation_id=evaluation_id, experiment_id=experiment["experiment_id"], metric=metric,
+                                status="timeout", value=None,
+                                runtime=max(0, stopped_at-metric_started) if metric_started is not None else None,
+                                total_runtime=time.perf_counter()-worker_started,
+                                time_limit_seconds=metric_timeout_seconds, finished_at=now(),
+                                settings=metadata["settings"],
+                                error=f"Metric worker exceeded {metric_timeout_seconds}s including initialization/loading; process group terminated")
+                            atomic_json(result_path, result)
+                        return (experiment["experiment_id"], metric), result
                     if cancelled.wait(0.1):
                         raise InterruptedError("Evaluation cancelled")
                 stop_group(process)
@@ -146,18 +193,23 @@ def run_evaluation(root=ROOT, *, models, output=None, workers=2, dry_run=False, 
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="四项 conformance 指标及 runtime；不设置评估超时")
+    parser = argparse.ArgumentParser(description="四项 conformance 指标及 runtime，可选逐项处理超时")
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--models", type=Path, required=True, help="生成结果目录，如 model_artifacts/slurm-234748")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--metric-timeout", type=float, help="每项指标工作进程的最大秒数，含加载；超时跳过，默认不限时")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--resume", action="store_true", help="仅恢复原评估中未完成的指标，保留已完成和明确报错的结果")
+    parser.add_argument("--available-only", action="store_true", help="仅评估当前配置中已有完成记录的模型")
     args = parser.parse_args(argv)
     try:
         def progress(key, result):
             print(f"{key[0]} / {key[1]}: {result['status']} value={result.get('value')} runtime={result.get('runtime')}s", flush=True)
         result = run_evaluation(args.root, models=args.models, output=args.output, workers=args.workers,
-                                dry_run=args.dry_run, on_progress=progress)
+                                dry_run=args.dry_run, on_progress=progress, available_only=args.available_only,
+                                resume=args.resume or int(os.environ.get("SLURM_RESTART_COUNT", "0")) > 0,
+                                metric_timeout_seconds=args.metric_timeout)
     except (ConfigurationError, OSError, ValueError) as error:
         parser.exit(2, f"评估错误：{error}\n")
     except KeyboardInterrupt:

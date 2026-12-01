@@ -155,3 +155,44 @@ def test_subset_evaluation_keeps_unselected_model_associations(evaluation_source
     path.write_text(yaml.safe_dump(value))
     preview = evaluate.run_evaluation(root, models=store.base, dry_run=True)
     assert preview["available_models"] == 1
+
+
+def test_available_only_excludes_missing_models_explicitly(evaluation_source):
+    root, store, row = evaluation_source
+    path = root/"config/algorithms.yaml"
+    value = yaml.safe_load(path.read_text())
+    value["algorithms"][0]["enabled"] = True
+    path.write_text(yaml.safe_dump(value))
+    full = evaluate.run_evaluation(root, models=store.base, dry_run=True)
+    selected = evaluate.run_evaluation(root, models=store.base, dry_run=True, available_only=True)
+    assert full["experiment_count"] == 3
+    assert selected["experiment_count"] == selected["available_models"] == 1
+    assert selected["metric_count"] == 4
+
+
+def test_metric_timeout_kills_process_tree_and_is_not_retried(evaluation_source,monkeypatch):
+    import sys
+    from experiment_planning.planner import ROOT
+    root,store,_=evaluation_source
+    original=evaluate.subprocess.Popen
+    calls=[]
+    def slow(command,**kwargs):
+        if 'model_evaluation.worker' in command:
+            calls.append(command)
+            command=[sys.executable,str(ROOT/'tests/fixtures/slow_evaluation_worker.py'),command[-1]]
+        return original(command,**kwargs)
+    monkeypatch.setattr(evaluate.subprocess,'Popen',slow)
+    result=evaluate.run_evaluation(root,models=store.base,workers=2,metric_timeout_seconds=0.5)
+    data=json.loads((Path(result['output'])/'records/run_info.json').read_text())
+    assert len(calls)==4
+    for name in METRICS:
+        metric=data['experiments'][0]['metrics'][name]
+        assert metric['status']=='timeout' and metric['value'] is None
+        assert metric['runtime'] is not None and metric['runtime']>=0
+        pids=json.loads((root/f'timeout-{name}.json').read_text())
+        for pid in pids.values():
+            path=Path(f'/proc/{pid}/stat')
+            assert not path.exists() or path.read_text().split()[2]=='Z'
+    calls.clear()
+    evaluate.run_evaluation(root,models=store.base,resume=True,workers=2,metric_timeout_seconds=0.5)
+    assert calls==[]

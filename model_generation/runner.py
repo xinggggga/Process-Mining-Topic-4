@@ -25,7 +25,8 @@ from .store import Store, lock, now, publish_json
 @dataclass(frozen=True)
 class Policy:
     discovery_timeout_seconds: float | None = None
-    max_parallel_workers: int = 2
+    max_parallel_workers: int = 8
+    max_ilp_workers: int = 1
     automatic_retries: int = 0
     random_seed: int = 42
 
@@ -35,6 +36,8 @@ class Policy:
                 0 < self.discovery_timeout_seconds < float("inf")), "Timeout must be None or positive and finite")
         require(type(self.max_parallel_workers) is int and self.max_parallel_workers > 0,
                 "max_parallel_workers must be a positive integer")
+        require(type(self.max_ilp_workers) is int and self.max_ilp_workers == 1,
+                "ILP concurrency is fixed at one worker")
         require(type(self.automatic_retries) is int and self.automatic_retries == 0,
                 "Automatic retries are disabled; use explicit manual retry")
         require(type(self.random_seed) is int and self.random_seed >= 0, "random_seed must be nonnegative")
@@ -108,12 +111,24 @@ class Engine:
             if on_result is not None:
                 on_result(row)
             return row
-        with ThreadPoolExecutor(max_workers=self.policy.max_parallel_workers) as pool:
+        # Separate queues: long ILP jobs must not occupy the other algorithms' workers.
+        with ThreadPoolExecutor(max_workers=self.policy.max_ilp_workers) as ilp_pool, \
+                ThreadPoolExecutor(max_workers=self.policy.max_parallel_workers) as other_pool:
             try:
-                return list(pool.map(execute, self.experiments))
+                futures = []
+                for key, experiment in self.experiments.items():
+                    pool = ilp_pool if experiment["algorithm_id"] == "ilp" else other_pool
+                    futures.append(pool.submit(execute, key))
+                return [future.result() for future in futures]
             except BaseException:
                 cancellation.set()
                 raise
+
+    def _slot_paths(self, experiment):
+        ilp = experiment["algorithm_id"] == "ilp"
+        count = self.policy.max_ilp_workers if ilp else self.policy.max_parallel_workers
+        prefix = "ilp" if ilp else "other"
+        return [self.store.base / "slots" / f"{prefix}-{slot}.lock" for slot in range(count)]
 
     def _execute_selected(self, experiment_id, cancellation):
         experiment = self.experiments[experiment_id]
@@ -128,8 +143,8 @@ class Engine:
                         return self.store.record(experiment, "invalid", attempt_id=attempt,
                             result_source="newly_generated", error_message=f"{type(error).__name__}: {error}")
                     while not cancellation.is_set():
-                        for slot in range(self.policy.max_parallel_workers):
-                            with lock(self.store.base / "slots" / f"{slot}.lock") as slot_fd:
+                        for slot_path in self._slot_paths(experiment):
+                            with lock(slot_path) as slot_fd:
                                 if slot_fd is not None:
                                     return self._launch(experiment, attempt, experiment_fd, slot_fd, cancellation)
                         cancellation.wait(0.1)
@@ -229,8 +244,8 @@ class Engine:
                 return experiment | {"discovery_status": "interrupted", "action": "cancelled_before_start"}
             # Independent invocations share the same local slot locks.
             while True:
-                for slot in range(self.policy.max_parallel_workers):
-                    with lock(self.store.base / "slots" / f"{slot}.lock") as slot_fd:
+                for slot_path in self._slot_paths(experiment):
+                    with lock(slot_path) as slot_fd:
                         if slot_fd is not None:
                             return self._launch(experiment, attempt, experiment_fd, slot_fd, cancel_event)
                 if cancel_event is not None and cancel_event.wait(0.1):

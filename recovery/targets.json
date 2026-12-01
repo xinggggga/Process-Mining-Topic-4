@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-28T22:12:55.423806+00:00",
+  "schedule": "0 * * * *",
+  "monitor_host": "datolith.cip.ifi.lmu.de",
+  "targets": [
+    {
+      "id": "generation-234947",
+      "job_id": "234947",
+      "kind": "generation",
+      "node": "krater35",
+      "workers": 8,
+      "cpus": 14,
+      "output": "/home/l/lixin/process_mining_topic_4/model_artifacts/slurm-234947",
+      "tag": "pm-recovery:generation-234947",
+      "enabled": false,
+      "status": "stopped_by_user",
+      "last_checked_at": "2026-12-01T17:00:01.959753+00:00",
+      "stopped_at": "2026-11-29T09:13:39.897524+00:00"
+    },
+    {
+      "id": "evaluation-234950",
+      "job_id": "234950",
+      "kind": "evaluation",
+      "node": "krater03",
+      "workers": 4,
+      "cpus": 14,
+      "models": "/home/l/lixin/process_mining_topic_4/model_artifacts/slurm-234854",
+      "output": "/home/l/lixin/process_mining_topic_4/model_artifacts/evaluation-234854-krater03",
+      "available_only": true,
+      "tag": "pm-recovery:evaluation-234950",
+      "enabled": false,
+      "status": "stopped_by_user",
+      "last_checked_at": "2026-12-01T17:00:01.959779+00:00",
+      "stopped_at": "2026-11-29T09:13:39.897536+00:00"
+    },
+    {
+      "id": "evaluation-existing-10min-20261129",
+      "job_id": "235303",
+      "kind": "evaluation",
+      "node": "krater03",
+      "workers": 4,
+      "cpus": 14,
+      "models": "/home/l/lixin/process_mining_topic_4/model_artifacts/slurm-234947",
+      "output": "/home/l/lixin/process_mining_topic_4/model_artifacts/evaluation-existing-10min-20261129",
+      "available_only": true,
+      "metric_timeout_seconds": 600,
+      "tag": "pm-recovery:evaluation-existing-10min-20261129",
+      "enabled": false,
+      "registered_at": "2026-11-29T09:24:46.287189+00:00",
+      "status": "finished",
+      "last_checked_at": "2026-12-01T17:00:01.959788+00:00",
+      "last_slurm_state": "FAILED",
+      "remaining": 0,
+      "total": 1732
+    }
+  ],
+  "last_checked_at": "2026-12-01T17:00:01.956798+00:00"
+}
