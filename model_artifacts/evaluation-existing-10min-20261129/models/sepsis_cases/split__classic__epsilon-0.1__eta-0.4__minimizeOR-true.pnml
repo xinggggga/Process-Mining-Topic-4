@@ -1,0 +1,347 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text></text>
+    </name>
+    <page id="n0">
+      <place id="ent_Admission IC__loop_join">
+        <name>
+          <text>ent_Admission IC__loop_join</text>
+        </name>
+      </place>
+      <place id="exi_CRP__loop_split">
+        <name>
+          <text>exi_CRP__loop_split</text>
+        </name>
+      </place>
+      <place id="exi_Admission NC__loop_split">
+        <name>
+          <text>exi_Admission NC__loop_split</text>
+        </name>
+      </place>
+      <place id="exi_Leucocytes__loop_split">
+        <name>
+          <text>exi_Leucocytes__loop_split</text>
+        </name>
+      </place>
+      <place id="ent_IV Liquid">
+        <name>
+          <text>ent_IV Liquid</text>
+        </name>
+      </place>
+      <place id="ent_xor_6">
+        <name>
+          <text>ent_xor_6</text>
+        </name>
+      </place>
+      <place id="exi_xor_4">
+        <name>
+          <text>exi_xor_4</text>
+        </name>
+      </place>
+      <place id="ent_ER Triage">
+        <name>
+          <text>ent_ER Triage</text>
+        </name>
+      </place>
+      <place id="exi_xor_1">
+        <name>
+          <text>exi_xor_1</text>
+        </name>
+      </place>
+      <place id="exi_LacticAcid__loop_split">
+        <name>
+          <text>exi_LacticAcid__loop_split</text>
+        </name>
+      </place>
+      <place id="sink">
+        <name>
+          <text>sink</text>
+        </name>
+      </place>
+      <place id="ent_Admission NC__loop_join">
+        <name>
+          <text>ent_Admission NC__loop_join</text>
+        </name>
+      </place>
+      <place id="ent_ER Sepsis Triage">
+        <name>
+          <text>ent_ER Sepsis Triage</text>
+        </name>
+      </place>
+      <place id="ent_Leucocytes__loop_join">
+        <name>
+          <text>ent_Leucocytes__loop_join</text>
+        </name>
+      </place>
+      <place id="ent_LacticAcid__loop_join">
+        <name>
+          <text>ent_LacticAcid__loop_join</text>
+        </name>
+      </place>
+      <place id="ent_CRP__loop_join">
+        <name>
+          <text>ent_CRP__loop_join</text>
+        </name>
+      </place>
+      <place id="exi_Admission IC__loop_split">
+        <name>
+          <text>exi_Admission IC__loop_split</text>
+        </name>
+      </place>
+      <place id="source">
+        <name>
+          <text>source</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="ent_IV Antibiotics">
+        <name>
+          <text>ent_IV Antibiotics</text>
+        </name>
+      </place>
+      <transition id="IV Antibiotics">
+        <name>
+          <text>IV Antibiotics</text>
+        </name>
+      </transition>
+      <transition id="sfl_52f5b0b9-c693-4953-88fe-07d34b1a958f">
+        <name>
+          <text>sfl_52f5b0b9-c693-4953-88fe-07d34b1a958f</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="22366c2d-3456-48ff-a044-189637503088"/>
+      </transition>
+      <transition id="Release B">
+        <name>
+          <text>Release B</text>
+        </name>
+      </transition>
+      <transition id="IV Liquid">
+        <name>
+          <text>IV Liquid</text>
+        </name>
+      </transition>
+      <transition id="Release E">
+        <name>
+          <text>Release E</text>
+        </name>
+      </transition>
+      <transition id="xor_6">
+        <name>
+          <text>xor_6</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3e9347cf-54f1-411c-a8fd-9f0542154115"/>
+      </transition>
+      <transition id="Admission NC">
+        <name>
+          <text>Admission NC</text>
+        </name>
+      </transition>
+      <transition id="sfl_f6f5aabe-4252-42e3-99d5-fd3961b87f76">
+        <name>
+          <text>sfl_f6f5aabe-4252-42e3-99d5-fd3961b87f76</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1d211a30-ea05-4c7d-8e71-69abd913fc60"/>
+      </transition>
+      <transition id="sfl_00d451ee-7a32-41ef-b074-f7ea53b808b5">
+        <name>
+          <text>sfl_00d451ee-7a32-41ef-b074-f7ea53b808b5</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5a9975d7-4b69-4aba-aa8d-2cbce3643ebc"/>
+      </transition>
+      <transition id="sfl_5643e605-f89a-4c4b-acb0-df83956ebab9">
+        <name>
+          <text>sfl_5643e605-f89a-4c4b-acb0-df83956ebab9</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d5da66f0-00f6-4921-bec9-da09d5111b12"/>
+      </transition>
+      <transition id="ER Registration">
+        <name>
+          <text>ER Registration</text>
+        </name>
+      </transition>
+      <transition id="CRP">
+        <name>
+          <text>CRP</text>
+        </name>
+      </transition>
+      <transition id="Release D">
+        <name>
+          <text>Release D</text>
+        </name>
+      </transition>
+      <transition id="sfl_06f29e71-d8f8-4fff-9394-b270ea445d40">
+        <name>
+          <text>sfl_06f29e71-d8f8-4fff-9394-b270ea445d40</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e251714e-6f7a-4b4f-917a-fb692e6b999d"/>
+      </transition>
+      <transition id="sfl_3574f5b4-d79e-41f7-9e5f-51608f6de181">
+        <name>
+          <text>sfl_3574f5b4-d79e-41f7-9e5f-51608f6de181</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="2ed361d2-b49b-4a1c-a1b5-f0ec28915369"/>
+      </transition>
+      <transition id="ER Sepsis Triage">
+        <name>
+          <text>ER Sepsis Triage</text>
+        </name>
+      </transition>
+      <transition id="Release A">
+        <name>
+          <text>Release A</text>
+        </name>
+      </transition>
+      <transition id="Release C">
+        <name>
+          <text>Release C</text>
+        </name>
+      </transition>
+      <transition id="sfl_a36813b4-2581-4db7-9880-b0cd88895560">
+        <name>
+          <text>sfl_a36813b4-2581-4db7-9880-b0cd88895560</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e99b2d32-a42a-43fa-82be-136c31df89a9"/>
+      </transition>
+      <transition id="sfl_52d873c1-b440-42e2-9457-d98b0800d4cd">
+        <name>
+          <text>sfl_52d873c1-b440-42e2-9457-d98b0800d4cd</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="07467762-f4c7-440f-b7e4-33928b4c4c22"/>
+      </transition>
+      <transition id="sfl_09863e03-9b0f-4293-a67e-303b5c582aa8">
+        <name>
+          <text>sfl_09863e03-9b0f-4293-a67e-303b5c582aa8</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="621dd0eb-75fa-4ac6-9e41-ac2ee3517dca"/>
+      </transition>
+      <transition id="Return ER">
+        <name>
+          <text>Return ER</text>
+        </name>
+      </transition>
+      <transition id="sfl_cc19daad-e942-4115-b8cf-f187279df93f">
+        <name>
+          <text>sfl_cc19daad-e942-4115-b8cf-f187279df93f</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1bab3521-6fd8-4d35-afdc-3b3cedbf48c9"/>
+      </transition>
+      <transition id="Admission IC">
+        <name>
+          <text>Admission IC</text>
+        </name>
+      </transition>
+      <transition id="ER Triage">
+        <name>
+          <text>ER Triage</text>
+        </name>
+      </transition>
+      <transition id="LacticAcid">
+        <name>
+          <text>LacticAcid</text>
+        </name>
+      </transition>
+      <transition id="Leucocytes">
+        <name>
+          <text>Leucocytes</text>
+        </name>
+      </transition>
+      <transition id="sfl_dc4a94ba-e040-4e25-bf20-327d3dd822b3">
+        <name>
+          <text>sfl_dc4a94ba-e040-4e25-bf20-327d3dd822b3</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="cdf376fb-522f-47a0-91b3-0a1a8a783515"/>
+      </transition>
+      <transition id="sfl_d7f6f34d-ea4c-4065-81a4-52e86cea733b">
+        <name>
+          <text>sfl_d7f6f34d-ea4c-4065-81a4-52e86cea733b</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a2a15175-5e5d-433b-9a40-bee4fc7b2d8c"/>
+      </transition>
+      <transition id="sfl_2a336944-d326-44d8-883b-1607c73558dc">
+        <name>
+          <text>sfl_2a336944-d326-44d8-883b-1607c73558dc</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7a62b9e3-1966-4d87-9694-bb902ae00ee8"/>
+      </transition>
+      <transition id="sfl_9d7e8fbb-abd2-4425-be57-931a0f639073">
+        <name>
+          <text>sfl_9d7e8fbb-abd2-4425-be57-931a0f639073</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7691cfde-09b0-4d00-acb1-d2b19a0b769c"/>
+      </transition>
+      <arc id="132313913237456" source="exi_Leucocytes__loop_split" target="sfl_cc19daad-e942-4115-b8cf-f187279df93f"/>
+      <arc id="132313913206288" source="LacticAcid" target="exi_LacticAcid__loop_split"/>
+      <arc id="132313913229520" source="exi_xor_4" target="sfl_2a336944-d326-44d8-883b-1607c73558dc"/>
+      <arc id="132313913211408" source="ent_Admission NC__loop_join" target="Admission NC"/>
+      <arc id="132313913203472" source="Admission NC" target="exi_Admission NC__loop_split"/>
+      <arc id="132313913218128" source="sfl_00d451ee-7a32-41ef-b074-f7ea53b808b5" target="ent_LacticAcid__loop_join"/>
+      <arc id="132313913211984" source="Admission IC" target="exi_Admission IC__loop_split"/>
+      <arc id="132313911315152" source="exi_xor_1" target="sfl_52f5b0b9-c693-4953-88fe-07d34b1a958f"/>
+      <arc id="132313913222416" source="exi_LacticAcid__loop_split" target="sfl_52d873c1-b440-42e2-9457-d98b0800d4cd"/>
+      <arc id="132313913210512" source="source" target="ER Registration"/>
+      <arc id="132313913212752" source="Release D" target="ent_xor_6"/>
+      <arc id="132313913202576" source="Release C" target="ent_xor_6"/>
+      <arc id="132313915159696" source="ent_ER Sepsis Triage" target="ER Sepsis Triage"/>
+      <arc id="132313914899600" source="ent_IV Liquid" target="IV Liquid"/>
+      <arc id="132313913197712" source="sfl_5643e605-f89a-4c4b-acb0-df83956ebab9" target="ent_LacticAcid__loop_join"/>
+      <arc id="132313913207952" source="exi_CRP__loop_split" target="Release E"/>
+      <arc id="132313913200592" source="ent_LacticAcid__loop_join" target="LacticAcid"/>
+      <arc id="132313913208592" source="exi_CRP__loop_split" target="Release C"/>
+      <arc id="132313913198416" source="sfl_f6f5aabe-4252-42e3-99d5-fd3961b87f76" target="ent_Admission NC__loop_join"/>
+      <arc id="132313913200656" source="sfl_06f29e71-d8f8-4fff-9394-b270ea445d40" target="ent_CRP__loop_join"/>
+      <arc id="132313913211600" source="Release E" target="ent_xor_6"/>
+      <arc id="132313913201360" source="CRP" target="exi_CRP__loop_split"/>
+      <arc id="132313913205136" source="ent_Leucocytes__loop_join" target="Leucocytes"/>
+      <arc id="132313913204624" source="ER Sepsis Triage" target="ent_IV Liquid"/>
+      <arc id="132313913232208" source="exi_Admission IC__loop_split" target="sfl_d7f6f34d-ea4c-4065-81a4-52e86cea733b"/>
+      <arc id="132313913244624" source="exi_Admission NC__loop_split" target="sfl_9d7e8fbb-abd2-4425-be57-931a0f639073"/>
+      <arc id="132313913218064" source="exi_Admission NC__loop_split" target="sfl_f6f5aabe-4252-42e3-99d5-fd3961b87f76"/>
+      <arc id="132313913208400" source="sfl_09863e03-9b0f-4293-a67e-303b5c582aa8" target="ent_CRP__loop_join"/>
+      <arc id="132313913196688" source="exi_CRP__loop_split" target="Release B"/>
+      <arc id="132313913200976" source="sfl_3574f5b4-d79e-41f7-9e5f-51608f6de181" target="ent_LacticAcid__loop_join"/>
+      <arc id="132313913207696" source="exi_xor_4" target="Return ER"/>
+      <arc id="132313913210448" source="Leucocytes" target="exi_Leucocytes__loop_split"/>
+      <arc id="132313913201488" source="IV Antibiotics" target="exi_xor_1"/>
+      <arc id="132313913197392" source="exi_CRP__loop_split" target="Release A"/>
+      <arc id="132313913207120" source="Return ER" target="ent_xor_6"/>
+      <arc id="132313913203024" source="ER Triage" target="ent_ER Sepsis Triage"/>
+      <arc id="132313917043600" source="exi_CRP__loop_split" target="sfl_06f29e71-d8f8-4fff-9394-b270ea445d40"/>
+      <arc id="132313913208016" source="sfl_52d873c1-b440-42e2-9457-d98b0800d4cd" target="ent_Leucocytes__loop_join"/>
+      <arc id="132313913138512" source="exi_Leucocytes__loop_split" target="sfl_dc4a94ba-e040-4e25-bf20-327d3dd822b3"/>
+      <arc id="132313913226640" source="sfl_dc4a94ba-e040-4e25-bf20-327d3dd822b3" target="ent_Leucocytes__loop_join"/>
+      <arc id="132313913212496" source="ent_Admission IC__loop_join" target="Admission IC"/>
+      <arc id="132313914898320" source="ent_ER Triage" target="ER Triage"/>
+      <arc id="132313913205648" source="sfl_d7f6f34d-ea4c-4065-81a4-52e86cea733b" target="ent_Admission IC__loop_join"/>
+      <arc id="132313915155856" source="ent_xor_6" target="xor_6"/>
+      <arc id="132313913198480" source="sfl_2a336944-d326-44d8-883b-1607c73558dc" target="ent_xor_6"/>
+      <arc id="132313913209744" source="exi_CRP__loop_split" target="Release D"/>
+      <arc id="132313913201040" source="ER Registration" target="ent_ER Triage"/>
+      <arc id="132313913206800" source="ent_CRP__loop_join" target="CRP"/>
+      <arc id="132313913198864" source="Release B" target="ent_xor_6"/>
+      <arc id="132313913240080" source="exi_CRP__loop_split" target="sfl_3574f5b4-d79e-41f7-9e5f-51608f6de181"/>
+      <arc id="132313913203856" source="sfl_9d7e8fbb-abd2-4425-be57-931a0f639073" target="ent_Leucocytes__loop_join"/>
+      <arc id="132313913140560" source="exi_xor_1" target="sfl_a36813b4-2581-4db7-9880-b0cd88895560"/>
+      <arc id="132313913224720" source="exi_Admission IC__loop_split" target="sfl_00d451ee-7a32-41ef-b074-f7ea53b808b5"/>
+      <arc id="132313913200400" source="Release A" target="exi_xor_4"/>
+      <arc id="132313913229200" source="exi_LacticAcid__loop_split" target="sfl_5643e605-f89a-4c4b-acb0-df83956ebab9"/>
+      <arc id="132313913219024" source="sfl_cc19daad-e942-4115-b8cf-f187279df93f" target="ent_CRP__loop_join"/>
+      <arc id="132313913207248" source="xor_6" target="sink"/>
+      <arc id="132313914885584" source="ent_IV Antibiotics" target="IV Antibiotics"/>
+      <arc id="132313913205200" source="sfl_52f5b0b9-c693-4953-88fe-07d34b1a958f" target="ent_Admission NC__loop_join"/>
+      <arc id="132313913204880" source="sfl_a36813b4-2581-4db7-9880-b0cd88895560" target="ent_Admission IC__loop_join"/>
+      <arc id="132313913207632" source="IV Liquid" target="ent_IV Antibiotics"/>
+      <arc id="132313913216080" source="exi_Admission NC__loop_split" target="sfl_09863e03-9b0f-4293-a67e-303b5c582aa8"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="sink">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>

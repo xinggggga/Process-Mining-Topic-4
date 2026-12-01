@@ -1,0 +1,810 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text></text>
+    </name>
+    <page id="n0">
+      <place id="sink0">
+        <name>
+          <text>sink0</text>
+        </name>
+      </place>
+      <place id="pre_W_Afhandelen leads">
+        <name>
+          <text>pre_W_Afhandelen leads</text>
+        </name>
+      </place>
+      <place id="intplace_W_Completeren aanvraag">
+        <name>
+          <text>intplace_W_Completeren aanvraag</text>
+        </name>
+      </place>
+      <place id="splace_in_W_Afhandelen leads_A_PARTLYSUBMITTED">
+        <name>
+          <text>splace_in_W_Afhandelen leads_A_PARTLYSUBMITTED</text>
+        </name>
+      </place>
+      <place id="intplace_O_SENT">
+        <name>
+          <text>intplace_O_SENT</text>
+        </name>
+      </place>
+      <place id="pre_O_SELECTED">
+        <name>
+          <text>pre_O_SELECTED</text>
+        </name>
+      </place>
+      <place id="pre_A_FINALIZED">
+        <name>
+          <text>pre_A_FINALIZED</text>
+        </name>
+      </place>
+      <place id="pre_W_Nabellen incomplete dossiers">
+        <name>
+          <text>pre_W_Nabellen incomplete dossiers</text>
+        </name>
+      </place>
+      <place id="pre_W_Beoordelen fraude">
+        <name>
+          <text>pre_W_Beoordelen fraude</text>
+        </name>
+      </place>
+      <place id="intplace_A_CANCELLED">
+        <name>
+          <text>intplace_A_CANCELLED</text>
+        </name>
+      </place>
+      <place id="intplace_A_REGISTERED">
+        <name>
+          <text>intplace_A_REGISTERED</text>
+        </name>
+      </place>
+      <place id="pre_O_SENT_BACK">
+        <name>
+          <text>pre_O_SENT_BACK</text>
+        </name>
+      </place>
+      <place id="pre_A_DECLINED">
+        <name>
+          <text>pre_A_DECLINED</text>
+        </name>
+      </place>
+      <place id="pre_O_CANCELLED">
+        <name>
+          <text>pre_O_CANCELLED</text>
+        </name>
+      </place>
+      <place id="splace_in_W_Nabellen incomplete dossiers_A_ACTIVATED">
+        <name>
+          <text>splace_in_W_Nabellen incomplete dossiers_A_ACTIVATED</text>
+        </name>
+      </place>
+      <place id="pre_A_PARTLYSUBMITTED">
+        <name>
+          <text>pre_A_PARTLYSUBMITTED</text>
+        </name>
+      </place>
+      <place id="pre_A_APPROVED">
+        <name>
+          <text>pre_A_APPROVED</text>
+        </name>
+      </place>
+      <place id="intplace_O_ACCEPTED">
+        <name>
+          <text>intplace_O_ACCEPTED</text>
+        </name>
+      </place>
+      <place id="intplace_W_Beoordelen fraude">
+        <name>
+          <text>intplace_W_Beoordelen fraude</text>
+        </name>
+      </place>
+      <place id="intplace_W_Nabellen offertes">
+        <name>
+          <text>intplace_W_Nabellen offertes</text>
+        </name>
+      </place>
+      <place id="pre_W_Valideren aanvraag">
+        <name>
+          <text>pre_W_Valideren aanvraag</text>
+        </name>
+      </place>
+      <place id="splace_in_O_CREATED_A_FINALIZED">
+        <name>
+          <text>splace_in_O_CREATED_A_FINALIZED</text>
+        </name>
+      </place>
+      <place id="pre_W_Nabellen offertes">
+        <name>
+          <text>pre_W_Nabellen offertes</text>
+        </name>
+      </place>
+      <place id="intplace_W_Valideren aanvraag">
+        <name>
+          <text>intplace_W_Valideren aanvraag</text>
+        </name>
+      </place>
+      <place id="pre_W_Completeren aanvraag">
+        <name>
+          <text>pre_W_Completeren aanvraag</text>
+        </name>
+      </place>
+      <place id="intplace_A_DECLINED">
+        <name>
+          <text>intplace_A_DECLINED</text>
+        </name>
+      </place>
+      <place id="intplace_O_CANCELLED">
+        <name>
+          <text>intplace_O_CANCELLED</text>
+        </name>
+      </place>
+      <place id="pre_O_CREATED">
+        <name>
+          <text>pre_O_CREATED</text>
+        </name>
+      </place>
+      <place id="pre_O_SENT">
+        <name>
+          <text>pre_O_SENT</text>
+        </name>
+      </place>
+      <place id="splace_in_W_Valideren aanvraag_O_SENT_BACK">
+        <name>
+          <text>splace_in_W_Valideren aanvraag_O_SENT_BACK</text>
+        </name>
+      </place>
+      <place id="intplace_A_APPROVED">
+        <name>
+          <text>intplace_A_APPROVED</text>
+        </name>
+      </place>
+      <place id="source0">
+        <name>
+          <text>source0</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="intplace_W_Wijzigen contractgegevens">
+        <name>
+          <text>intplace_W_Wijzigen contractgegevens</text>
+        </name>
+      </place>
+      <place id="intplace_A_PARTLYSUBMITTED">
+        <name>
+          <text>intplace_A_PARTLYSUBMITTED</text>
+        </name>
+      </place>
+      <place id="intplace_W_Nabellen incomplete dossiers">
+        <name>
+          <text>intplace_W_Nabellen incomplete dossiers</text>
+        </name>
+      </place>
+      <place id="splace_in_O_ACCEPTED_W_Nabellen incomplete dossiers">
+        <name>
+          <text>splace_in_O_ACCEPTED_W_Nabellen incomplete dossiers</text>
+        </name>
+      </place>
+      <place id="splace_in_O_CREATED_O_SELECTED">
+        <name>
+          <text>splace_in_O_CREATED_O_SELECTED</text>
+        </name>
+      </place>
+      <place id="pre_A_CANCELLED">
+        <name>
+          <text>pre_A_CANCELLED</text>
+        </name>
+      </place>
+      <place id="intplace_W_Afhandelen leads">
+        <name>
+          <text>intplace_W_Afhandelen leads</text>
+        </name>
+      </place>
+      <transition id="hid_65">
+        <name>
+          <text>hid_65</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="63b61eb9-fd90-4296-ac1a-b1c2d5898d04"/>
+      </transition>
+      <transition id="hid_3">
+        <name>
+          <text>hid_3</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5491704c-3c85-41b8-a238-f0601a5de452"/>
+      </transition>
+      <transition id="hid_94">
+        <name>
+          <text>hid_94</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ab9ee86a-5153-43f8-ac11-e3f750488995"/>
+      </transition>
+      <transition id="hid_91">
+        <name>
+          <text>hid_91</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0bf62dbd-0e84-4777-900e-7a96aceb51e8"/>
+      </transition>
+      <transition id="W_Afhandelen leads">
+        <name>
+          <text>W_Afhandelen leads</text>
+        </name>
+      </transition>
+      <transition id="W_Valideren aanvraag">
+        <name>
+          <text>W_Valideren aanvraag</text>
+        </name>
+      </transition>
+      <transition id="hid_100">
+        <name>
+          <text>hid_100</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5338485a-af29-4d7c-bb76-aa0174205ab4"/>
+      </transition>
+      <transition id="O_ACCEPTED">
+        <name>
+          <text>O_ACCEPTED</text>
+        </name>
+      </transition>
+      <transition id="hid_76">
+        <name>
+          <text>hid_76</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="8f90ef57-7769-4368-a28a-788cf3b49256"/>
+      </transition>
+      <transition id="A_REGISTERED">
+        <name>
+          <text>A_REGISTERED</text>
+        </name>
+      </transition>
+      <transition id="hid_5">
+        <name>
+          <text>hid_5</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="12839ddb-8df7-4355-888b-31e269b09f37"/>
+      </transition>
+      <transition id="hid_64">
+        <name>
+          <text>hid_64</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c6d115f4-a2ca-4269-b588-45b6db615a06"/>
+      </transition>
+      <transition id="hid_69">
+        <name>
+          <text>hid_69</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="76736f1f-c3f4-4e35-a489-467efa13fcae"/>
+      </transition>
+      <transition id="hid_72">
+        <name>
+          <text>hid_72</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="78fd1592-1c85-444e-98c7-c2eb95685d35"/>
+      </transition>
+      <transition id="hid_73">
+        <name>
+          <text>hid_73</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d01e2653-34a5-4450-b5c5-cc5c6640b747"/>
+      </transition>
+      <transition id="hid_86">
+        <name>
+          <text>hid_86</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="138106eb-1360-4d8e-ad5e-042a6af10e9b"/>
+      </transition>
+      <transition id="hid_102">
+        <name>
+          <text>hid_102</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e4b1896c-11db-4874-aedd-df26cab620a7"/>
+      </transition>
+      <transition id="hid_101">
+        <name>
+          <text>hid_101</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a7196765-7412-4de7-a08e-4f397ae790e2"/>
+      </transition>
+      <transition id="A_SUBMITTED">
+        <name>
+          <text>A_SUBMITTED</text>
+        </name>
+      </transition>
+      <transition id="W_Beoordelen fraude">
+        <name>
+          <text>W_Beoordelen fraude</text>
+        </name>
+      </transition>
+      <transition id="A_ACCEPTED">
+        <name>
+          <text>A_ACCEPTED</text>
+        </name>
+      </transition>
+      <transition id="A_ACTIVATED">
+        <name>
+          <text>A_ACTIVATED</text>
+        </name>
+      </transition>
+      <transition id="hid_9">
+        <name>
+          <text>hid_9</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c193a8e4-4558-4428-9d12-e049d14cc3e3"/>
+      </transition>
+      <transition id="hid_58">
+        <name>
+          <text>hid_58</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="cc51d443-26b4-4570-b625-a16ccc2d754f"/>
+      </transition>
+      <transition id="hid_59">
+        <name>
+          <text>hid_59</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5258b1cb-aca2-42f6-91fa-f84e213f1104"/>
+      </transition>
+      <transition id="hid_61">
+        <name>
+          <text>hid_61</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="b6e5efe3-fb2f-4caf-8414-7d7b82320426"/>
+      </transition>
+      <transition id="hid_80">
+        <name>
+          <text>hid_80</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="bc196311-17b9-4a0f-b5a3-d7657738de33"/>
+      </transition>
+      <transition id="hid_63">
+        <name>
+          <text>hid_63</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="bd3e3d7a-ed5e-4286-87fa-9437047a290f"/>
+      </transition>
+      <transition id="O_SENT_BACK">
+        <name>
+          <text>O_SENT_BACK</text>
+        </name>
+      </transition>
+      <transition id="A_PARTLYSUBMITTED">
+        <name>
+          <text>A_PARTLYSUBMITTED</text>
+        </name>
+      </transition>
+      <transition id="A_PREACCEPTED">
+        <name>
+          <text>A_PREACCEPTED</text>
+        </name>
+      </transition>
+      <transition id="hid_49">
+        <name>
+          <text>hid_49</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9859ae72-8f6e-4e6e-a3ae-e76a9d9e6342"/>
+      </transition>
+      <transition id="hid_51">
+        <name>
+          <text>hid_51</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="2a1a10d6-c42e-4e28-9300-d9857daa0004"/>
+      </transition>
+      <transition id="hid_75">
+        <name>
+          <text>hid_75</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d5467f62-e153-463a-9ff3-c3a703f71d85"/>
+      </transition>
+      <transition id="hid_90">
+        <name>
+          <text>hid_90</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3f5d6a58-fb48-40b4-b0c6-626bd5dd0385"/>
+      </transition>
+      <transition id="hid_98">
+        <name>
+          <text>hid_98</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4b19b650-e221-4f64-beb8-6502d345d51c"/>
+      </transition>
+      <transition id="hid_15">
+        <name>
+          <text>hid_15</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="82f4cc9b-9448-4e32-905e-29803569aa18"/>
+      </transition>
+      <transition id="hid_53">
+        <name>
+          <text>hid_53</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ba84ddee-4d61-4541-bdc7-d6ae6de5fe12"/>
+      </transition>
+      <transition id="W_Completeren aanvraag">
+        <name>
+          <text>W_Completeren aanvraag</text>
+        </name>
+      </transition>
+      <transition id="W_Nabellen offertes">
+        <name>
+          <text>W_Nabellen offertes</text>
+        </name>
+      </transition>
+      <transition id="O_SELECTED">
+        <name>
+          <text>O_SELECTED</text>
+        </name>
+      </transition>
+      <transition id="hid_78">
+        <name>
+          <text>hid_78</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="93e7a79c-96f6-4d48-b689-c741c59cfc07"/>
+      </transition>
+      <transition id="hid_99">
+        <name>
+          <text>hid_99</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3d3bda60-9193-4bb4-b04f-ef56f26f99b2"/>
+      </transition>
+      <transition id="hid_66">
+        <name>
+          <text>hid_66</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e35ce787-caf0-44a6-ae90-2a0f0dbaeb6b"/>
+      </transition>
+      <transition id="W_Nabellen incomplete dossiers">
+        <name>
+          <text>W_Nabellen incomplete dossiers</text>
+        </name>
+      </transition>
+      <transition id="hid_54">
+        <name>
+          <text>hid_54</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="103ca871-aaf2-4a60-a7a4-be15f3b2473e"/>
+      </transition>
+      <transition id="hid_92">
+        <name>
+          <text>hid_92</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="585a2b0c-222c-4f78-ad28-5e5ba72bd19e"/>
+      </transition>
+      <transition id="hid_77">
+        <name>
+          <text>hid_77</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="8343b265-8d5b-4d59-bf93-859c5784572d"/>
+      </transition>
+      <transition id="hid_95">
+        <name>
+          <text>hid_95</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="47d115d6-c9e8-4b44-be40-1f2c46dd671d"/>
+      </transition>
+      <transition id="hid_79">
+        <name>
+          <text>hid_79</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="fb9b5dbb-9bac-460d-93b4-b263187cfddb"/>
+      </transition>
+      <transition id="hid_97">
+        <name>
+          <text>hid_97</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="63bbc74e-161d-4713-a33d-6d4ba12cdb3f"/>
+      </transition>
+      <transition id="hid_67">
+        <name>
+          <text>hid_67</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a830abda-9b42-46b8-a078-293108835af2"/>
+      </transition>
+      <transition id="O_CANCELLED">
+        <name>
+          <text>O_CANCELLED</text>
+        </name>
+      </transition>
+      <transition id="hid_71">
+        <name>
+          <text>hid_71</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a71390e6-3c64-4c96-88aa-29b713f964c7"/>
+      </transition>
+      <transition id="hid_74">
+        <name>
+          <text>hid_74</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7b63066c-8797-46ba-8348-97d10ca1fc65"/>
+      </transition>
+      <transition id="A_CANCELLED">
+        <name>
+          <text>A_CANCELLED</text>
+        </name>
+      </transition>
+      <transition id="hid_35">
+        <name>
+          <text>hid_35</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="69200a90-d41a-4e66-b3d0-e5cfce1f4dbf"/>
+      </transition>
+      <transition id="hid_68">
+        <name>
+          <text>hid_68</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="316ab5bc-582b-4f7d-896e-e947a9e09e64"/>
+      </transition>
+      <transition id="hid_70">
+        <name>
+          <text>hid_70</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4ccb054f-3bf3-4589-8688-510f6f96c564"/>
+      </transition>
+      <transition id="hid_83">
+        <name>
+          <text>hid_83</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5b6e78a4-ecab-4eb9-acd6-1b91980f830f"/>
+      </transition>
+      <transition id="hid_84">
+        <name>
+          <text>hid_84</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6e9320cf-39e9-4574-abc0-813ffac4cfcd"/>
+      </transition>
+      <transition id="hid_85">
+        <name>
+          <text>hid_85</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3a63bfb2-6455-470c-96f7-69ea76946a6a"/>
+      </transition>
+      <transition id="hid_87">
+        <name>
+          <text>hid_87</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1284131b-edfb-45d0-b094-b350d42f9b48"/>
+      </transition>
+      <transition id="hid_104">
+        <name>
+          <text>hid_104</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="8aa1400c-e5a6-4227-82ad-dde0f0eca744"/>
+      </transition>
+      <transition id="hid_57">
+        <name>
+          <text>hid_57</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="32aa59a7-dad7-4297-a92d-879183ca6bb9"/>
+      </transition>
+      <transition id="hid_82">
+        <name>
+          <text>hid_82</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0fda03ba-5fd0-484c-8081-dee90e89aa17"/>
+      </transition>
+      <transition id="hid_4">
+        <name>
+          <text>hid_4</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5b114c68-74db-4090-a610-91ac528a978b"/>
+      </transition>
+      <transition id="W_Wijzigen contractgegevens">
+        <name>
+          <text>W_Wijzigen contractgegevens</text>
+        </name>
+      </transition>
+      <transition id="A_DECLINED">
+        <name>
+          <text>A_DECLINED</text>
+        </name>
+      </transition>
+      <transition id="O_SENT">
+        <name>
+          <text>O_SENT</text>
+        </name>
+      </transition>
+      <transition id="O_CREATED">
+        <name>
+          <text>O_CREATED</text>
+        </name>
+      </transition>
+      <transition id="A_FINALIZED">
+        <name>
+          <text>A_FINALIZED</text>
+        </name>
+      </transition>
+      <transition id="A_APPROVED">
+        <name>
+          <text>A_APPROVED</text>
+        </name>
+      </transition>
+      <transition id="hid_96">
+        <name>
+          <text>hid_96</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c7989cca-2775-48b2-bedb-951b90e2186a"/>
+      </transition>
+      <transition id="hid_106">
+        <name>
+          <text>hid_106</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7787a2c3-e07a-4f90-a9cc-250962a9a76b"/>
+      </transition>
+      <transition id="hid_52">
+        <name>
+          <text>hid_52</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5c4d0784-09c7-4c3e-b413-fe5a7e6d60a5"/>
+      </transition>
+      <arc id="133425247676048" source="intplace_W_Beoordelen fraude" target="hid_67"/>
+      <arc id="133425247518416" source="source0" target="A_SUBMITTED"/>
+      <arc id="133425247678288" source="intplace_W_Nabellen offertes" target="hid_74"/>
+      <arc id="133425247500816" source="pre_W_Nabellen incomplete dossiers" target="W_Nabellen incomplete dossiers"/>
+      <arc id="133425247493648" source="pre_O_SELECTED" target="O_SELECTED"/>
+      <arc id="133425247449104" source="hid_9" target="pre_W_Valideren aanvraag"/>
+      <arc id="133425247714832" source="hid_52" target="pre_W_Nabellen incomplete dossiers"/>
+      <arc id="133425247588880" source="splace_in_O_ACCEPTED_W_Nabellen incomplete dossiers" target="O_ACCEPTED"/>
+      <arc id="133425247585808" source="hid_58" target="pre_W_Nabellen incomplete dossiers"/>
+      <arc id="133425247705360" source="intplace_A_CANCELLED" target="hid_101"/>
+      <arc id="133425247584464" source="hid_66" target="pre_W_Afhandelen leads"/>
+      <arc id="133425247690768" source="A_FINALIZED" target="splace_in_O_CREATED_A_FINALIZED"/>
+      <arc id="133425247700944" source="A_ACTIVATED" target="pre_W_Valideren aanvraag"/>
+      <arc id="133425247588560" source="intplace_A_REGISTERED" target="hid_5"/>
+      <arc id="133425247693456" source="W_Nabellen incomplete dossiers" target="intplace_W_Nabellen incomplete dossiers"/>
+      <arc id="133425247708112" source="intplace_A_REGISTERED" target="hid_104"/>
+      <arc id="133425247697936" source="intplace_W_Nabellen incomplete dossiers" target="hid_54"/>
+      <arc id="133425247786064" source="hid_80" target="splace_in_W_Afhandelen leads_A_PARTLYSUBMITTED"/>
+      <arc id="133425247796240" source="intplace_W_Afhandelen leads" target="hid_92"/>
+      <arc id="133425247704144" source="A_CANCELLED" target="intplace_A_CANCELLED"/>
+      <arc id="133425247788304" source="intplace_A_DECLINED" target="hid_83"/>
+      <arc id="133425247706384" source="hid_102" target="sink0"/>
+      <arc id="133425247712592" source="A_ACTIVATED" target="splace_in_W_Nabellen incomplete dossiers_A_ACTIVATED"/>
+      <arc id="133425247696208" source="intplace_W_Nabellen incomplete dossiers" target="hid_52"/>
+      <arc id="133425247790544" source="hid_86" target="sink0"/>
+      <arc id="133425247708624" source="W_Wijzigen contractgegevens" target="intplace_W_Wijzigen contractgegevens"/>
+      <arc id="133425247694480" source="hid_49" target="pre_A_APPROVED"/>
+      <arc id="133425247713872" source="hid_72" target="pre_O_SELECTED"/>
+      <arc id="133425247557200" source="pre_O_SENT" target="O_SENT"/>
+      <arc id="133425247437392" source="splace_in_W_Nabellen incomplete dossiers_A_ACTIVATED" target="hid_5"/>
+      <arc id="133425247497808" source="hid_3" target="pre_O_CREATED"/>
+      <arc id="133425247499344" source="hid_4" target="pre_O_CREATED"/>
+      <arc id="133425247443024" source="pre_O_CANCELLED" target="O_CANCELLED"/>
+      <arc id="133425247711824" source="A_ACCEPTED" target="pre_A_FINALIZED"/>
+      <arc id="133425247447632" source="pre_W_Valideren aanvraag" target="W_Valideren aanvraag"/>
+      <arc id="133425247674448" source="intplace_W_Beoordelen fraude" target="hid_65"/>
+      <arc id="133425247713616" source="hid_70" target="pre_A_CANCELLED"/>
+      <arc id="133425247584784" source="hid_68" target="pre_W_Valideren aanvraag"/>
+      <arc id="133425247787600" source="A_DECLINED" target="intplace_A_DECLINED"/>
+      <arc id="133425247710160" source="intplace_W_Wijzigen contractgegevens" target="hid_106"/>
+      <arc id="133425247685840" source="pre_A_CANCELLED" target="A_CANCELLED"/>
+      <arc id="133425247669456" source="A_APPROVED" target="intplace_A_APPROVED"/>
+      <arc id="133425247789072" source="intplace_A_DECLINED" target="hid_84"/>
+      <arc id="133425247790864" source="intplace_A_DECLINED" target="hid_86"/>
+      <arc id="133425247797072" source="W_Completeren aanvraag" target="intplace_W_Completeren aanvraag"/>
+      <arc id="133425247492752" source="pre_A_FINALIZED" target="A_FINALIZED"/>
+      <arc id="133425247439504" source="pre_A_APPROVED" target="A_APPROVED"/>
+      <arc id="133425247562896" source="pre_W_Beoordelen fraude" target="W_Beoordelen fraude"/>
+      <arc id="133425247587984" source="intplace_W_Wijzigen contractgegevens" target="W_Wijzigen contractgegevens"/>
+      <arc id="133425247585936" source="hid_67" target="pre_W_Beoordelen fraude"/>
+      <arc id="133425247449744" source="splace_in_W_Valideren aanvraag_O_SENT_BACK" target="hid_9"/>
+      <arc id="133425247585424" source="hid_78" target="pre_W_Nabellen incomplete dossiers"/>
+      <arc id="133425247714448" source="hid_63" target="pre_W_Nabellen offertes"/>
+      <arc id="133425247586320" source="hid_79" target="pre_W_Nabellen offertes"/>
+      <arc id="133425247672720" source="hid_64" target="sink0"/>
+      <arc id="133425247678928" source="intplace_W_Beoordelen fraude" target="hid_69"/>
+      <arc id="133425247785168" source="A_PARTLYSUBMITTED" target="intplace_A_PARTLYSUBMITTED"/>
+      <arc id="133425247787408" source="intplace_A_PARTLYSUBMITTED" target="hid_82"/>
+      <arc id="133425247691344" source="O_CREATED" target="pre_O_SENT"/>
+      <arc id="133425247791888" source="W_Afhandelen leads" target="intplace_W_Afhandelen leads"/>
+      <arc id="133425247585104" source="hid_94" target="pre_A_CANCELLED"/>
+      <arc id="133425247689616" source="hid_49" target="splace_in_O_ACCEPTED_W_Nabellen incomplete dossiers"/>
+      <arc id="133425247587344" source="intplace_A_PARTLYSUBMITTED" target="A_PREACCEPTED"/>
+      <arc id="133425247782928" source="O_SENT" target="intplace_O_SENT"/>
+      <arc id="133425247677712" source="intplace_W_Nabellen offertes" target="hid_73"/>
+      <arc id="133425247667536" source="intplace_W_Valideren aanvraag" target="hid_59"/>
+      <arc id="133425247782224" source="intplace_W_Nabellen offertes" target="hid_77"/>
+      <arc id="133425247673744" source="intplace_W_Nabellen offertes" target="hid_75"/>
+      <arc id="133425247712720" source="hid_80" target="pre_A_DECLINED"/>
+      <arc id="133425247702544" source="intplace_W_Completeren aanvraag" target="hid_97"/>
+      <arc id="133425247518352" source="hid_35" target="pre_W_Afhandelen leads"/>
+      <arc id="133425247672336" source="intplace_O_CANCELLED" target="hid_64"/>
+      <arc id="133425247707024" source="A_REGISTERED" target="intplace_A_REGISTERED"/>
+      <arc id="133425247680464" source="W_Nabellen offertes" target="intplace_W_Nabellen offertes"/>
+      <arc id="133425247712976" source="hid_71" target="pre_O_CANCELLED"/>
+      <arc id="133425247714000" source="hid_75" target="pre_W_Nabellen offertes"/>
+      <arc id="133425247714512" source="hid_85" target="pre_W_Completeren aanvraag"/>
+      <arc id="133425247499472" source="splace_in_O_CREATED_O_SELECTED" target="hid_4"/>
+      <arc id="133425247498960" source="splace_in_O_CREATED_A_FINALIZED" target="hid_3"/>
+      <arc id="133425247498448" source="splace_in_O_CREATED_O_SELECTED" target="hid_3"/>
+      <arc id="133425247588368" source="intplace_W_Afhandelen leads" target="hid_35"/>
+      <arc id="133425247706576" source="A_SUBMITTED" target="pre_A_PARTLYSUBMITTED"/>
+      <arc id="133425247795664" source="intplace_W_Afhandelen leads" target="hid_91"/>
+      <arc id="133425247699600" source="intplace_W_Completeren aanvraag" target="hid_94"/>
+      <arc id="133425247669072" source="hid_61" target="sink0"/>
+      <arc id="133425247675280" source="intplace_W_Beoordelen fraude" target="hid_66"/>
+      <arc id="133425247710288" source="hid_106" target="sink0"/>
+      <arc id="133425247784272" source="intplace_O_SENT" target="hid_79"/>
+      <arc id="133425247714768" source="hid_65" target="pre_A_DECLINED"/>
+      <arc id="133425247796688" source="hid_92" target="sink0"/>
+      <arc id="133425247671824" source="intplace_O_CANCELLED" target="hid_63"/>
+      <arc id="133425247782992" source="intplace_O_SENT" target="hid_78"/>
+      <arc id="133425247670096" source="O_CANCELLED" target="intplace_O_CANCELLED"/>
+      <arc id="133425247588112" source="intplace_W_Nabellen incomplete dossiers" target="hid_15"/>
+      <arc id="133425247711504" source="hid_95" target="pre_A_DECLINED"/>
+      <arc id="133425247700752" source="hid_84" target="pre_W_Beoordelen fraude"/>
+      <arc id="133425247587088" source="intplace_O_CANCELLED" target="hid_4"/>
+      <arc id="133425247585040" source="hid_87" target="pre_A_DECLINED"/>
+      <arc id="133425247715088" source="hid_53" target="pre_W_Valideren aanvraag"/>
+      <arc id="133425247559440" source="pre_O_SENT_BACK" target="O_SENT_BACK"/>
+      <arc id="133425247587600" source="intplace_W_Valideren aanvraag" target="hid_9"/>
+      <arc id="133425247586448" source="intplace_W_Valideren aanvraag" target="hid_15"/>
+      <arc id="133425247697168" source="intplace_W_Nabellen incomplete dossiers" target="hid_53"/>
+      <arc id="133425247697680" source="hid_54" target="sink0"/>
+      <arc id="133425247703888" source="intplace_W_Completeren aanvraag" target="hid_99"/>
+      <arc id="133425247513488" source="pre_W_Completeren aanvraag" target="W_Completeren aanvraag"/>
+      <arc id="133425247683536" source="intplace_W_Valideren aanvraag" target="hid_57"/>
+      <arc id="133425247706128" source="intplace_A_CANCELLED" target="hid_102"/>
+      <arc id="133425247712336" source="hid_98" target="pre_W_Nabellen offertes"/>
+      <arc id="133425247505552" source="pre_A_DECLINED" target="A_DECLINED"/>
+      <arc id="133425247708368" source="hid_104" target="sink0"/>
+      <arc id="133425247517968" source="pre_W_Afhandelen leads" target="W_Afhandelen leads"/>
+      <arc id="133425247704400" source="intplace_A_CANCELLED" target="hid_100"/>
+      <arc id="133425247700432" source="intplace_W_Completeren aanvraag" target="hid_95"/>
+      <arc id="133425247714128" source="hid_91" target="pre_W_Completeren aanvraag"/>
+      <arc id="133425247712080" source="hid_76" target="pre_W_Valideren aanvraag"/>
+      <arc id="133425247713104" source="hid_83" target="pre_W_Afhandelen leads"/>
+      <arc id="133425247502160" source="hid_5" target="pre_W_Nabellen incomplete dossiers"/>
+      <arc id="133425247711056" source="hid_90" target="pre_W_Beoordelen fraude"/>
+      <arc id="133425247711568" source="A_ACCEPTED" target="pre_O_SELECTED"/>
+      <arc id="133425247715152" source="hid_57" target="pre_W_Beoordelen fraude"/>
+      <arc id="133425247555920" source="pre_A_PARTLYSUBMITTED" target="A_PARTLYSUBMITTED"/>
+      <arc id="133425247668688" source="intplace_W_Valideren aanvraag" target="hid_61"/>
+      <arc id="133425247789584" source="intplace_A_DECLINED" target="hid_85"/>
+      <arc id="133425247681104" source="intplace_W_Nabellen offertes" target="hid_70"/>
+      <arc id="133425247589008" source="intplace_W_Valideren aanvraag" target="O_ACCEPTED"/>
+      <arc id="133425247785616" source="intplace_A_PARTLYSUBMITTED" target="hid_80"/>
+      <arc id="133425247710416" source="hid_73" target="pre_O_SENT_BACK"/>
+      <arc id="133425247585552" source="hid_74" target="pre_W_Completeren aanvraag"/>
+      <arc id="133425247562128" source="pre_W_Nabellen offertes" target="W_Nabellen offertes"/>
+      <arc id="133425247587728" source="intplace_W_Afhandelen leads" target="A_PREACCEPTED"/>
+      <arc id="133425247586192" source="hid_97" target="pre_W_Completeren aanvraag"/>
+      <arc id="133425247701264" source="intplace_W_Completeren aanvraag" target="hid_96"/>
+      <arc id="133425247676944" source="intplace_W_Beoordelen fraude" target="hid_68"/>
+      <arc id="133425247666768" source="intplace_W_Valideren aanvraag" target="hid_58"/>
+      <arc id="133425247695568" source="intplace_W_Nabellen incomplete dossiers" target="hid_51"/>
+      <arc id="133425247679184" source="intplace_W_Nabellen offertes" target="hid_71"/>
+      <arc id="133425247703056" source="intplace_W_Completeren aanvraag" target="hid_98"/>
+      <arc id="133425247713232" source="hid_82" target="pre_W_Beoordelen fraude"/>
+      <arc id="133425247681424" source="intplace_W_Nabellen offertes" target="hid_72"/>
+      <arc id="133425247704016" source="hid_99" target="sink0"/>
+      <arc id="133425247781968" source="hid_77" target="sink0"/>
+      <arc id="133425247585360" source="A_PREACCEPTED" target="pre_W_Completeren aanvraag"/>
+      <arc id="133425247679696" source="hid_69" target="sink0"/>
+      <arc id="133425247794384" source="intplace_W_Afhandelen leads" target="hid_90"/>
+      <arc id="133425247669520" source="O_ACCEPTED" target="intplace_O_ACCEPTED"/>
+      <arc id="133425247780944" source="intplace_W_Nabellen offertes" target="hid_76"/>
+      <arc id="133425247694352" source="intplace_W_Nabellen incomplete dossiers" target="hid_49"/>
+      <arc id="133425247710736" source="hid_96" target="pre_W_Afhandelen leads"/>
+      <arc id="133425247674000" source="W_Beoordelen fraude" target="intplace_W_Beoordelen fraude"/>
+      <arc id="133425247444432" source="hid_15" target="pre_O_CANCELLED"/>
+      <arc id="133425247584720" source="hid_100" target="pre_W_Completeren aanvraag"/>
+      <arc id="133425247711248" source="hid_59" target="pre_W_Nabellen offertes"/>
+      <arc id="133425247791056" source="intplace_W_Completeren aanvraag" target="A_ACCEPTED"/>
+      <arc id="133425247496144" source="pre_O_CREATED" target="O_CREATED"/>
+      <arc id="133425247715280" source="hid_101" target="pre_W_Nabellen offertes"/>
+      <arc id="133425247690896" source="O_SELECTED" target="splace_in_O_CREATED_O_SELECTED"/>
+      <arc id="133425247713488" source="hid_51" target="pre_O_SENT_BACK"/>
+      <arc id="133425247672784" source="O_SENT_BACK" target="splace_in_W_Valideren aanvraag_O_SENT_BACK"/>
+      <arc id="133425247698128" source="W_Valideren aanvraag" target="intplace_W_Valideren aanvraag"/>
+      <arc id="133425247792464" source="intplace_W_Afhandelen leads" target="hid_87"/>
+      <arc id="133425247509968" source="splace_in_W_Afhandelen leads_A_PARTLYSUBMITTED" target="hid_35"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="sink0">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>

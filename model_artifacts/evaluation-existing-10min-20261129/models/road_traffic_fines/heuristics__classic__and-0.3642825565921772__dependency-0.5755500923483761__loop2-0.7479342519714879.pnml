@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text></text>
+    </name>
+    <page id="n0">
+      <place id="intplace_Appeal to Judge">
+        <name>
+          <text>intplace_Appeal to Judge</text>
+        </name>
+      </place>
+      <place id="pre_Add penalty">
+        <name>
+          <text>pre_Add penalty</text>
+        </name>
+      </place>
+      <place id="splace_in_Notify Result Appeal to Offender_Add penalty">
+        <name>
+          <text>splace_in_Notify Result Appeal to Offender_Add penalty</text>
+        </name>
+      </place>
+      <place id="pre_Payment">
+        <name>
+          <text>pre_Payment</text>
+        </name>
+      </place>
+      <place id="splace_in_Payment_Payment">
+        <name>
+          <text>splace_in_Payment_Payment</text>
+        </name>
+      </place>
+      <place id="pre_Appeal to Judge">
+        <name>
+          <text>pre_Appeal to Judge</text>
+        </name>
+      </place>
+      <place id="pre_Insert Date Appeal to Prefecture">
+        <name>
+          <text>pre_Insert Date Appeal to Prefecture</text>
+        </name>
+      </place>
+      <place id="intplace_Add penalty">
+        <name>
+          <text>intplace_Add penalty</text>
+        </name>
+      </place>
+      <place id="intplace_Payment">
+        <name>
+          <text>intplace_Payment</text>
+        </name>
+      </place>
+      <place id="intplace_Notify Result Appeal to Offender">
+        <name>
+          <text>intplace_Notify Result Appeal to Offender</text>
+        </name>
+      </place>
+      <place id="intplace_Send Fine">
+        <name>
+          <text>intplace_Send Fine</text>
+        </name>
+      </place>
+      <place id="pre_Send for Credit Collection">
+        <name>
+          <text>pre_Send for Credit Collection</text>
+        </name>
+      </place>
+      <place id="intplace_Receive Result Appeal from Prefecture">
+        <name>
+          <text>intplace_Receive Result Appeal from Prefecture</text>
+        </name>
+      </place>
+      <place id="intplace_Send Appeal to Prefecture">
+        <name>
+          <text>intplace_Send Appeal to Prefecture</text>
+        </name>
+      </place>
+      <place id="splace_in_Payment_Send Fine">
+        <name>
+          <text>splace_in_Payment_Send Fine</text>
+        </name>
+      </place>
+      <place id="source0">
+        <name>
+          <text>source0</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="sink0">
+        <name>
+          <text>sink0</text>
+        </name>
+      </place>
+      <place id="splace_in_Receive Result Appeal from Prefecture_Add penalty">
+        <name>
+          <text>splace_in_Receive Result Appeal from Prefecture_Add penalty</text>
+        </name>
+      </place>
+      <place id="splace_in_Payment_Insert Fine Notification">
+        <name>
+          <text>splace_in_Payment_Insert Fine Notification</text>
+        </name>
+      </place>
+      <place id="splace_in_Send Appeal to Prefecture_Insert Date Appeal to Prefecture">
+        <name>
+          <text>splace_in_Send Appeal to Prefecture_Insert Date Appeal to Prefecture</text>
+        </name>
+      </place>
+      <place id="intplace_Insert Fine Notification">
+        <name>
+          <text>intplace_Insert Fine Notification</text>
+        </name>
+      </place>
+      <place id="intplace_Create Fine">
+        <name>
+          <text>intplace_Create Fine</text>
+        </name>
+      </place>
+      <transition id="hid_20">
+        <name>
+          <text>hid_20</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1d3e0c87-7f5b-4e58-a31e-31990c5a83e1"/>
+      </transition>
+      <transition id="hid_30">
+        <name>
+          <text>hid_30</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d610acae-5cee-42c5-9ada-50df568b009d"/>
+      </transition>
+      <transition id="hid_17">
+        <name>
+          <text>hid_17</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="74d754b2-5b5f-47cb-80a1-208252375aab"/>
+      </transition>
+      <transition id="hid_4">
+        <name>
+          <text>hid_4</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ee8b5b5c-8105-4efd-8b9c-3fa9bb7af7e9"/>
+      </transition>
+      <transition id="Add penalty">
+        <name>
+          <text>Add penalty</text>
+        </name>
+      </transition>
+      <transition id="Payment">
+        <name>
+          <text>Payment</text>
+        </name>
+      </transition>
+      <transition id="Notify Result Appeal to Offender">
+        <name>
+          <text>Notify Result Appeal to Offender</text>
+        </name>
+      </transition>
+      <transition id="Send for Credit Collection">
+        <name>
+          <text>Send for Credit Collection</text>
+        </name>
+      </transition>
+      <transition id="Appeal to Judge">
+        <name>
+          <text>Appeal to Judge</text>
+        </name>
+      </transition>
+      <transition id="Create Fine">
+        <name>
+          <text>Create Fine</text>
+        </name>
+      </transition>
+      <transition id="hid_22">
+        <name>
+          <text>hid_22</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5e410317-d8c7-49d8-bca1-f9c52cd53ec5"/>
+      </transition>
+      <transition id="hid_24">
+        <name>
+          <text>hid_24</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="385ee28a-e1b2-4687-bcea-4e92f5155041"/>
+      </transition>
+      <transition id="hid_42">
+        <name>
+          <text>hid_42</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4fce1bf3-961b-448e-870b-6504a793afd3"/>
+      </transition>
+      <transition id="hid_28">
+        <name>
+          <text>hid_28</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="50d1e48a-e643-47d1-88a4-4f5bdcfefcd3"/>
+      </transition>
+      <transition id="hid_34">
+        <name>
+          <text>hid_34</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="738d8f5d-3c6f-422c-91c2-cb8011bd1606"/>
+      </transition>
+      <transition id="hid_32">
+        <name>
+          <text>hid_32</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="421258ac-e8b3-4935-a803-d043453f3869"/>
+      </transition>
+      <transition id="hid_43">
+        <name>
+          <text>hid_43</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="dacfdc15-c179-4704-8560-89e26be57a19"/>
+      </transition>
+      <transition id="hid_25">
+        <name>
+          <text>hid_25</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="baa23682-9260-4fe5-9dd6-a786c50ed715"/>
+      </transition>
+      <transition id="hid_39">
+        <name>
+          <text>hid_39</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0917b67f-7341-49b1-8932-ba3f7acdf87b"/>
+      </transition>
+      <transition id="hid_5">
+        <name>
+          <text>hid_5</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="432db476-c87a-4cd4-8b0f-6e951906408b"/>
+      </transition>
+      <transition id="Receive Result Appeal from Prefecture">
+        <name>
+          <text>Receive Result Appeal from Prefecture</text>
+        </name>
+      </transition>
+      <transition id="Send Appeal to Prefecture">
+        <name>
+          <text>Send Appeal to Prefecture</text>
+        </name>
+      </transition>
+      <transition id="Insert Date Appeal to Prefecture">
+        <name>
+          <text>Insert Date Appeal to Prefecture</text>
+        </name>
+      </transition>
+      <transition id="Send Fine">
+        <name>
+          <text>Send Fine</text>
+        </name>
+      </transition>
+      <transition id="Insert Fine Notification">
+        <name>
+          <text>Insert Fine Notification</text>
+        </name>
+      </transition>
+      <transition id="hid_6">
+        <name>
+          <text>hid_6</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="b57eb1b0-0ae3-48dc-9249-12289db748fd"/>
+      </transition>
+      <transition id="hid_40">
+        <name>
+          <text>hid_40</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="28b5fe3d-e3b6-49fc-9759-bc79812b5e3e"/>
+      </transition>
+      <transition id="hid_41">
+        <name>
+          <text>hid_41</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="34573dbc-aa82-4f63-be40-50d9798c93f7"/>
+      </transition>
+      <transition id="hid_26">
+        <name>
+          <text>hid_26</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="bf7c33c9-9024-470c-9b57-dfc0ba923114"/>
+      </transition>
+      <transition id="hid_44">
+        <name>
+          <text>hid_44</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ca4a5782-6d0f-44b4-b1c9-5f020ed1ce3f"/>
+      </transition>
+      <transition id="hid_11">
+        <name>
+          <text>hid_11</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="762b8198-6dbe-4353-ace7-91aa8af47931"/>
+      </transition>
+      <transition id="hid_31">
+        <name>
+          <text>hid_31</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="b682b711-19c8-41ed-a514-a3a5f0e46331"/>
+      </transition>
+      <transition id="hid_21">
+        <name>
+          <text>hid_21</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f3633160-119a-46f1-a5cd-0432a36fa49b"/>
+      </transition>
+      <arc id="127143673196368" source="hid_34" target="sink0"/>
+      <arc id="127143673386512" source="pre_Insert Date Appeal to Prefecture" target="Insert Date Appeal to Prefecture"/>
+      <arc id="127143673387024" source="intplace_Add penalty" target="hid_20"/>
+      <arc id="127143673293328" source="hid_5" target="pre_Payment"/>
+      <arc id="127143673298448" source="splace_in_Payment_Payment" target="hid_5"/>
+      <arc id="127143673396240" source="hid_17" target="splace_in_Receive Result Appeal from Prefecture_Add penalty"/>
+      <arc id="127143673185808" source="Send Appeal to Prefecture" target="intplace_Send Appeal to Prefecture"/>
+      <arc id="127143673188944" source="hid_30" target="sink0"/>
+      <arc id="127143673185488" source="Insert Fine Notification" target="intplace_Insert Fine Notification"/>
+      <arc id="127143673193936" source="intplace_Appeal to Judge" target="hid_32"/>
+      <arc id="127143673200144" source="hid_41" target="pre_Add penalty"/>
+      <arc id="127143673394768" source="intplace_Payment" target="hid_25"/>
+      <arc id="127143673285712" source="pre_Payment" target="Payment"/>
+      <arc id="127143673290832" source="hid_4" target="pre_Payment"/>
+      <arc id="127143673293904" source="splace_in_Payment_Send Fine" target="hid_5"/>
+      <arc id="127143673295952" source="splace_in_Payment_Payment" target="hid_6"/>
+      <arc id="127143672929872" source="splace_in_Send Appeal to Prefecture_Insert Date Appeal to Prefecture" target="Send Appeal to Prefecture"/>
+      <arc id="127143672924368" source="hid_20" target="pre_Send for Credit Collection"/>
+      <arc id="127143673188752" source="intplace_Insert Fine Notification" target="hid_43"/>
+      <arc id="127143673189264" source="intplace_Insert Fine Notification" target="hid_41"/>
+      <arc id="127143672925392" source="Insert Date Appeal to Prefecture" target="splace_in_Send Appeal to Prefecture_Insert Date Appeal to Prefecture"/>
+      <arc id="127143673295504" source="hid_6" target="pre_Payment"/>
+      <arc id="127143673297040" source="splace_in_Payment_Insert Fine Notification" target="hid_6"/>
+      <arc id="127143672930384" source="intplace_Add penalty" target="Send Appeal to Prefecture"/>
+      <arc id="127143673392784" source="hid_17" target="splace_in_Notify Result Appeal to Offender_Add penalty"/>
+      <arc id="127143672925840" source="hid_43" target="pre_Insert Date Appeal to Prefecture"/>
+      <arc id="127143672923792" source="hid_31" target="pre_Insert Date Appeal to Prefecture"/>
+      <arc id="127143673393296" source="Notify Result Appeal to Offender" target="intplace_Notify Result Appeal to Offender"/>
+      <arc id="127143673189072" source="intplace_Insert Fine Notification" target="hid_42"/>
+      <arc id="127143673384144" source="intplace_Payment" target="hid_26"/>
+      <arc id="127143672926224" source="intplace_Add penalty" target="hid_6"/>
+      <arc id="127143673389776" source="intplace_Notify Result Appeal to Offender" target="hid_22"/>
+      <arc id="127143673386704" source="hid_24" target="sink0"/>
+      <arc id="127143673294544" source="splace_in_Payment_Insert Fine Notification" target="hid_5"/>
+      <arc id="127143672933584" source="intplace_Send Appeal to Prefecture" target="Receive Result Appeal from Prefecture"/>
+      <arc id="127143673396944" source="Receive Result Appeal from Prefecture" target="intplace_Receive Result Appeal from Prefecture"/>
+      <arc id="127143672929488" source="intplace_Send Fine" target="Insert Fine Notification"/>
+      <arc id="127143672928464" source="splace_in_Receive Result Appeal from Prefecture_Add penalty" target="Receive Result Appeal from Prefecture"/>
+      <arc id="127143673188368" source="Appeal to Judge" target="intplace_Appeal to Judge"/>
+      <arc id="127143673187152" source="intplace_Receive Result Appeal from Prefecture" target="hid_28"/>
+      <arc id="127143673292176" source="splace_in_Payment_Payment" target="hid_4"/>
+      <arc id="127143673200080" source="Create Fine" target="intplace_Create Fine"/>
+      <arc id="127143672929040" source="intplace_Receive Result Appeal from Prefecture" target="Notify Result Appeal to Offender"/>
+      <arc id="127143673381648" source="pre_Appeal to Judge" target="Appeal to Judge"/>
+      <arc id="127143672922896" source="intplace_Create Fine" target="Send Fine"/>
+      <arc id="127143672923408" source="hid_21" target="pre_Appeal to Judge"/>
+      <arc id="127143672923088" source="hid_42" target="pre_Appeal to Judge"/>
+      <arc id="127143673187472" source="intplace_Send Fine" target="hid_40"/>
+      <arc id="127143673193680" source="intplace_Send Fine" target="hid_39"/>
+      <arc id="127143673197904" source="intplace_Appeal to Judge" target="hid_11"/>
+      <arc id="127143673390416" source="intplace_Notify Result Appeal to Offender" target="hid_24"/>
+      <arc id="127143673397072" source="hid_25" target="splace_in_Payment_Payment"/>
+      <arc id="127143672922448" source="Insert Date Appeal to Prefecture" target="pre_Add penalty"/>
+      <arc id="127143672927568" source="intplace_Notify Result Appeal to Offender" target="hid_11"/>
+      <arc id="127143673395536" source="intplace_Add penalty" target="hid_17"/>
+      <arc id="127143673192976" source="intplace_Appeal to Judge" target="hid_31"/>
+      <arc id="127143673185040" source="hid_39" target="splace_in_Payment_Send Fine"/>
+      <arc id="127143672856976" source="pre_Add penalty" target="Add penalty"/>
+      <arc id="127143672925072" source="hid_22" target="pre_Payment"/>
+      <arc id="127143672929168" source="intplace_Create Fine" target="hid_4"/>
+      <arc id="127143672924560" source="hid_32" target="pre_Payment"/>
+      <arc id="127143673390480" source="intplace_Notify Result Appeal to Offender" target="hid_21"/>
+      <arc id="127143673392016" source="Payment" target="intplace_Payment"/>
+      <arc id="127143673381264" source="hid_26" target="sink0"/>
+      <arc id="127143673194512" source="hid_44" target="splace_in_Payment_Insert Fine Notification"/>
+      <arc id="127143673192784" source="intplace_Insert Fine Notification" target="hid_44"/>
+      <arc id="127143673287632" source="pre_Send for Credit Collection" target="Send for Credit Collection"/>
+      <arc id="127143673395152" source="Add penalty" target="intplace_Add penalty"/>
+      <arc id="127143673391056" source="source0" target="Create Fine"/>
+      <arc id="127143673291216" source="splace_in_Payment_Send Fine" target="hid_4"/>
+      <arc id="127143672927184" source="splace_in_Notify Result Appeal to Offender_Add penalty" target="Notify Result Appeal to Offender"/>
+      <arc id="127143673294288" source="hid_11" target="pre_Send for Credit Collection"/>
+      <arc id="127143673189328" source="intplace_Send Appeal to Prefecture" target="hid_30"/>
+      <arc id="127143673190352" source="Send for Credit Collection" target="sink0"/>
+      <arc id="127143673198800" source="Send Fine" target="intplace_Send Fine"/>
+      <arc id="127143673186896" source="hid_28" target="sink0"/>
+      <arc id="127143673199312" source="hid_40" target="sink0"/>
+      <arc id="127143673191376" source="intplace_Appeal to Judge" target="hid_34"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="sink0">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>

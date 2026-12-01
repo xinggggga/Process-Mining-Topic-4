@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="alpha_classic_net_1795919237.918388" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text>alpha_classic_net_1795919237.918388</text>
+    </name>
+    <page id="n0">
+      <place id="start">
+        <name>
+          <text>start</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="({'IV Antibiotics'}, {'Release A', 'Release B', 'ER Registration'})">
+        <name>
+          <text>({'IV Antibiotics'}, {'Release A', 'Release B', 'ER Registration'})</text>
+        </name>
+      </place>
+      <place id="({'IV Liquid'}, {'Release A', 'Release B'})">
+        <name>
+          <text>({'IV Liquid'}, {'Release A', 'Release B'})</text>
+        </name>
+      </place>
+      <place id="({'ER Sepsis Triage'}, {'IV Antibiotics'})">
+        <name>
+          <text>({'ER Sepsis Triage'}, {'IV Antibiotics'})</text>
+        </name>
+      </place>
+      <place id="end">
+        <name>
+          <text>end</text>
+        </name>
+      </place>
+      <place id="({'Release E', 'Release A', 'Release D', 'Release C'}, {'Return ER'})">
+        <name>
+          <text>({'Release E', 'Release A', 'Release D', 'Release C'}, {'Return ER'})</text>
+        </name>
+      </place>
+      <transition id="ER Registration">
+        <name>
+          <text>ER Registration</text>
+        </name>
+      </transition>
+      <transition id="CRP">
+        <name>
+          <text>CRP</text>
+        </name>
+      </transition>
+      <transition id="LacticAcid">
+        <name>
+          <text>LacticAcid</text>
+        </name>
+      </transition>
+      <transition id="Release E">
+        <name>
+          <text>Release E</text>
+        </name>
+      </transition>
+      <transition id="ER Triage">
+        <name>
+          <text>ER Triage</text>
+        </name>
+      </transition>
+      <transition id="Release D">
+        <name>
+          <text>Release D</text>
+        </name>
+      </transition>
+      <transition id="Release B">
+        <name>
+          <text>Release B</text>
+        </name>
+      </transition>
+      <transition id="Admission IC">
+        <name>
+          <text>Admission IC</text>
+        </name>
+      </transition>
+      <transition id="ER Sepsis Triage">
+        <name>
+          <text>ER Sepsis Triage</text>
+        </name>
+      </transition>
+      <transition id="Leucocytes">
+        <name>
+          <text>Leucocytes</text>
+        </name>
+      </transition>
+      <transition id="IV Antibiotics">
+        <name>
+          <text>IV Antibiotics</text>
+        </name>
+      </transition>
+      <transition id="Return ER">
+        <name>
+          <text>Return ER</text>
+        </name>
+      </transition>
+      <transition id="IV Liquid">
+        <name>
+          <text>IV Liquid</text>
+        </name>
+      </transition>
+      <transition id="Release A">
+        <name>
+          <text>Release A</text>
+        </name>
+      </transition>
+      <transition id="Release C">
+        <name>
+          <text>Release C</text>
+        </name>
+      </transition>
+      <transition id="Admission NC">
+        <name>
+          <text>Admission NC</text>
+        </name>
+      </transition>
+      <arc id="129237430974096" source="Release E" target="({'Release E', 'Release A', 'Release D', 'Release C'}, {'Return ER'})"/>
+      <arc id="129237430974352" source="Release C" target="({'Release E', 'Release A', 'Release D', 'Release C'}, {'Return ER'})"/>
+      <arc id="129237430967824" source="Admission NC" target="end"/>
+      <arc id="129237430965776" source="Release E" target="end"/>
+      <arc id="129237430962192" source="IV Liquid" target="end"/>
+      <arc id="129237432682768" source="start" target="IV Liquid"/>
+      <arc id="129237432689168" source="start" target="CRP"/>
+      <arc id="129237432683408" source="start" target="Leucocytes"/>
+      <arc id="129237432686480" source="IV Antibiotics" target="end"/>
+      <arc id="129237430965264" source="Leucocytes" target="end"/>
+      <arc id="129237430962576" source="Release C" target="end"/>
+      <arc id="129237430976400" source="ER Sepsis Triage" target="({'ER Sepsis Triage'}, {'IV Antibiotics'})"/>
+      <arc id="129237430975504" source="({'ER Sepsis Triage'}, {'IV Antibiotics'})" target="IV Antibiotics"/>
+      <arc id="129237430965328" source="({'IV Liquid'}, {'Release A', 'Release B'})" target="Release A"/>
+      <arc id="129237430965584" source="IV Liquid" target="({'IV Liquid'}, {'Release A', 'Release B'})"/>
+      <arc id="129237430975888" source="Release A" target="({'Release E', 'Release A', 'Release D', 'Release C'}, {'Return ER'})"/>
+      <arc id="129237430965840" source="ER Triage" target="end"/>
+      <arc id="129237430972176" source="({'IV Liquid'}, {'Release A', 'Release B'})" target="Release B"/>
+      <arc id="129237432687184" source="ER Sepsis Triage" target="end"/>
+      <arc id="129237430966480" source="Release D" target="end"/>
+      <arc id="129237430967632" source="LacticAcid" target="end"/>
+      <arc id="129237432690640" source="start" target="ER Registration"/>
+      <arc id="129237432680528" source="start" target="ER Triage"/>
+      <arc id="129237432682960" source="start" target="ER Sepsis Triage"/>
+      <arc id="129237432687056" source="Release A" target="end"/>
+      <arc id="129237432687312" source="Return ER" target="end"/>
+      <arc id="129237432694608" source="Release B" target="end"/>
+      <arc id="129237430973520" source="CRP" target="end"/>
+      <arc id="129237430966608" source="({'IV Antibiotics'}, {'Release A', 'Release B', 'ER Registration'})" target="Release A"/>
+      <arc id="129237430974800" source="({'Release E', 'Release A', 'Release D', 'Release C'}, {'Return ER'})" target="Return ER"/>
+      <arc id="129237430968976" source="IV Antibiotics" target="({'IV Antibiotics'}, {'Release A', 'Release B', 'ER Registration'})"/>
+      <arc id="129237430973328" source="({'IV Antibiotics'}, {'Release A', 'Release B', 'ER Registration'})" target="ER Registration"/>
+      <arc id="129237430975440" source="Release D" target="({'Release E', 'Release A', 'Release D', 'Release C'}, {'Return ER'})"/>
+      <arc id="129237430967504" source="({'IV Antibiotics'}, {'Release A', 'Release B', 'ER Registration'})" target="Release B"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="end">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>

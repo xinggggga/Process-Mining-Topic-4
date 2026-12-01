@@ -1,0 +1,947 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text></text>
+    </name>
+    <page id="n0">
+      <place id="pre_CHANGE DIAGN">
+        <name>
+          <text>pre_CHANGE DIAGN</text>
+        </name>
+      </place>
+      <place id="pre_JOIN-PAT">
+        <name>
+          <text>pre_JOIN-PAT</text>
+        </name>
+      </place>
+      <place id="intplace_BILLED">
+        <name>
+          <text>intplace_BILLED</text>
+        </name>
+      </place>
+      <place id="splace_in_CHANGE END_CODE NOK">
+        <name>
+          <text>splace_in_CHANGE END_CODE NOK</text>
+        </name>
+      </place>
+      <place id="splace_in_REOPEN_CODE NOK">
+        <name>
+          <text>splace_in_REOPEN_CODE NOK</text>
+        </name>
+      </place>
+      <place id="splace_in_CHANGE DIAGN_REOPEN">
+        <name>
+          <text>splace_in_CHANGE DIAGN_REOPEN</text>
+        </name>
+      </place>
+      <place id="pre_DELETE">
+        <name>
+          <text>pre_DELETE</text>
+        </name>
+      </place>
+      <place id="splace_in_BILLED_CODE NOK">
+        <name>
+          <text>splace_in_BILLED_CODE NOK</text>
+        </name>
+      </place>
+      <place id="splace_in_CHANGE END_CHANGE DIAGN">
+        <name>
+          <text>splace_in_CHANGE END_CHANGE DIAGN</text>
+        </name>
+      </place>
+      <place id="intplace_CHANGE DIAGN">
+        <name>
+          <text>intplace_CHANGE DIAGN</text>
+        </name>
+      </place>
+      <place id="intplace_NEW">
+        <name>
+          <text>intplace_NEW</text>
+        </name>
+      </place>
+      <place id="splace_in_CHANGE END_SET STATUS">
+        <name>
+          <text>splace_in_CHANGE END_SET STATUS</text>
+        </name>
+      </place>
+      <place id="pre_CODE OK">
+        <name>
+          <text>pre_CODE OK</text>
+        </name>
+      </place>
+      <place id="pre_SET STATUS">
+        <name>
+          <text>pre_SET STATUS</text>
+        </name>
+      </place>
+      <place id="source0">
+        <name>
+          <text>source0</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="intplace_MANUAL">
+        <name>
+          <text>intplace_MANUAL</text>
+        </name>
+      </place>
+      <place id="intplace_CHANGE END">
+        <name>
+          <text>intplace_CHANGE END</text>
+        </name>
+      </place>
+      <place id="splace_in_REOPEN_RELEASE">
+        <name>
+          <text>splace_in_REOPEN_RELEASE</text>
+        </name>
+      </place>
+      <place id="pre_FIN">
+        <name>
+          <text>pre_FIN</text>
+        </name>
+      </place>
+      <place id="splace_in_SET STATUS_RELEASE">
+        <name>
+          <text>splace_in_SET STATUS_RELEASE</text>
+        </name>
+      </place>
+      <place id="intplace_RELEASE">
+        <name>
+          <text>intplace_RELEASE</text>
+        </name>
+      </place>
+      <place id="intplace_CODE OK">
+        <name>
+          <text>intplace_CODE OK</text>
+        </name>
+      </place>
+      <place id="pre_REOPEN">
+        <name>
+          <text>pre_REOPEN</text>
+        </name>
+      </place>
+      <place id="pre_BILLED">
+        <name>
+          <text>pre_BILLED</text>
+        </name>
+      </place>
+      <place id="pre_MANUAL">
+        <name>
+          <text>pre_MANUAL</text>
+        </name>
+      </place>
+      <place id="splace_in_CHANGE DIAGN_CHANGE DIAGN">
+        <name>
+          <text>splace_in_CHANGE DIAGN_CHANGE DIAGN</text>
+        </name>
+      </place>
+      <place id="splace_in_CODE OK_CODE NOK">
+        <name>
+          <text>splace_in_CODE OK_CODE NOK</text>
+        </name>
+      </place>
+      <place id="intplace_REJECT">
+        <name>
+          <text>intplace_REJECT</text>
+        </name>
+      </place>
+      <place id="intplace_CODE NOK">
+        <name>
+          <text>intplace_CODE NOK</text>
+        </name>
+      </place>
+      <place id="intplace_REOPEN">
+        <name>
+          <text>intplace_REOPEN</text>
+        </name>
+      </place>
+      <place id="intplace_FIN">
+        <name>
+          <text>intplace_FIN</text>
+        </name>
+      </place>
+      <place id="splace_in_CHANGE END_RELEASE">
+        <name>
+          <text>splace_in_CHANGE END_RELEASE</text>
+        </name>
+      </place>
+      <place id="splace_in_CHANGE END_REJECT">
+        <name>
+          <text>splace_in_CHANGE END_REJECT</text>
+        </name>
+      </place>
+      <place id="pre_CHANGE END">
+        <name>
+          <text>pre_CHANGE END</text>
+        </name>
+      </place>
+      <place id="sink0">
+        <name>
+          <text>sink0</text>
+        </name>
+      </place>
+      <place id="splace_in_SET STATUS_REJECT">
+        <name>
+          <text>splace_in_SET STATUS_REJECT</text>
+        </name>
+      </place>
+      <place id="pre_RELEASE">
+        <name>
+          <text>pre_RELEASE</text>
+        </name>
+      </place>
+      <place id="intplace_STORNO">
+        <name>
+          <text>intplace_STORNO</text>
+        </name>
+      </place>
+      <place id="splace_in_CODE NOK_CODE NOK">
+        <name>
+          <text>splace_in_CODE NOK_CODE NOK</text>
+        </name>
+      </place>
+      <place id="intplace_CODE ERROR">
+        <name>
+          <text>intplace_CODE ERROR</text>
+        </name>
+      </place>
+      <place id="intplace_SET STATUS">
+        <name>
+          <text>intplace_SET STATUS</text>
+        </name>
+      </place>
+      <place id="splace_in_CHANGE END_CODE OK">
+        <name>
+          <text>splace_in_CHANGE END_CODE OK</text>
+        </name>
+      </place>
+      <place id="splace_in_SET STATUS_CODE NOK">
+        <name>
+          <text>splace_in_SET STATUS_CODE NOK</text>
+        </name>
+      </place>
+      <place id="splace_in_CHANGE END_REOPEN">
+        <name>
+          <text>splace_in_CHANGE END_REOPEN</text>
+        </name>
+      </place>
+      <place id="intplace_JOIN-PAT">
+        <name>
+          <text>intplace_JOIN-PAT</text>
+        </name>
+      </place>
+      <transition id="hid_22">
+        <name>
+          <text>hid_22</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="51fef822-85ed-4bfd-80c5-ed2ec5fe1b8e"/>
+      </transition>
+      <transition id="hid_54">
+        <name>
+          <text>hid_54</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="65e7de23-969b-44d0-a505-ba94198dbf47"/>
+      </transition>
+      <transition id="hid_53">
+        <name>
+          <text>hid_53</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="b21cc99c-29f9-4f41-8d4d-0981fdd28425"/>
+      </transition>
+      <transition id="hid_58">
+        <name>
+          <text>hid_58</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="fca4d5dd-55cf-4724-8420-40efadb223f0"/>
+      </transition>
+      <transition id="hid_60">
+        <name>
+          <text>hid_60</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0e1433b6-282d-4c20-a0ab-0c7de40f4b0d"/>
+      </transition>
+      <transition id="hid_102">
+        <name>
+          <text>hid_102</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6f0f642c-aba2-41f2-a206-dcfae7595496"/>
+      </transition>
+      <transition id="hid_94">
+        <name>
+          <text>hid_94</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f81fa622-e582-4cb1-814b-6179f5972241"/>
+      </transition>
+      <transition id="hid_86">
+        <name>
+          <text>hid_86</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7c04d94d-67f9-4243-b0d4-60aa90f5b694"/>
+      </transition>
+      <transition id="hid_67">
+        <name>
+          <text>hid_67</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5de65116-5e74-42e0-bfcd-7666cd597fec"/>
+      </transition>
+      <transition id="hid_65">
+        <name>
+          <text>hid_65</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3b83f0f7-388f-4e09-9f83-d1306a3c8e47"/>
+      </transition>
+      <transition id="hid_82">
+        <name>
+          <text>hid_82</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f6eb5cce-5076-480d-add7-459d1a86ba0d"/>
+      </transition>
+      <transition id="hid_12">
+        <name>
+          <text>hid_12</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="76229005-6156-4a5b-8e97-8c8a506e2924"/>
+      </transition>
+      <transition id="hid_56">
+        <name>
+          <text>hid_56</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="33b0d73d-cd45-4e0e-b7fd-ab2c0c19c60d"/>
+      </transition>
+      <transition id="hid_17">
+        <name>
+          <text>hid_17</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ce58e466-7e25-4351-ac8c-8cbf265889c8"/>
+      </transition>
+      <transition id="hid_33">
+        <name>
+          <text>hid_33</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="214e7915-7412-40cc-a4d2-5999d49fb547"/>
+      </transition>
+      <transition id="hid_14">
+        <name>
+          <text>hid_14</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a415015b-2e36-45d8-8d33-0bcb6b2cf2ec"/>
+      </transition>
+      <transition id="hid_55">
+        <name>
+          <text>hid_55</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="171e3c58-09dc-4d78-af8a-1f27520e31f0"/>
+      </transition>
+      <transition id="CHANGE DIAGN">
+        <name>
+          <text>CHANGE DIAGN</text>
+        </name>
+      </transition>
+      <transition id="DELETE">
+        <name>
+          <text>DELETE</text>
+        </name>
+      </transition>
+      <transition id="JOIN-PAT">
+        <name>
+          <text>JOIN-PAT</text>
+        </name>
+      </transition>
+      <transition id="hid_24">
+        <name>
+          <text>hid_24</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9e3e3a21-983b-47a4-b526-5a76704aab9c"/>
+      </transition>
+      <transition id="hid_93">
+        <name>
+          <text>hid_93</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="77c9b1f8-9c18-45c8-9cfe-2f8effef09fe"/>
+      </transition>
+      <transition id="hid_110">
+        <name>
+          <text>hid_110</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ccd49912-6bc6-40be-98e2-8fc4dadfb38b"/>
+      </transition>
+      <transition id="hid_18">
+        <name>
+          <text>hid_18</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0de6aa5b-9c6b-4f6e-a940-9faceadd95a6"/>
+      </transition>
+      <transition id="hid_88">
+        <name>
+          <text>hid_88</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="733bff64-f552-4881-a965-49c1744a3e1e"/>
+      </transition>
+      <transition id="hid_75">
+        <name>
+          <text>hid_75</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9da0c5ea-8c8b-4d79-bd61-95ab540eaafc"/>
+      </transition>
+      <transition id="STORNO">
+        <name>
+          <text>STORNO</text>
+        </name>
+      </transition>
+      <transition id="CODE OK">
+        <name>
+          <text>CODE OK</text>
+        </name>
+      </transition>
+      <transition id="hid_2">
+        <name>
+          <text>hid_2</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6c2fc58e-eb62-4514-939a-9b0b6858922b"/>
+      </transition>
+      <transition id="hid_51">
+        <name>
+          <text>hid_51</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="82ab8ae4-4351-4e66-9aab-b37622547ce3"/>
+      </transition>
+      <transition id="hid_21">
+        <name>
+          <text>hid_21</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="93909a36-df95-4f1a-9a5e-54132d56623b"/>
+      </transition>
+      <transition id="hid_39">
+        <name>
+          <text>hid_39</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d5cb7099-ca00-42ee-9782-79b7bb610d6c"/>
+      </transition>
+      <transition id="hid_89">
+        <name>
+          <text>hid_89</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7b8b6168-cf89-4e14-bd6f-0d36fbab3756"/>
+      </transition>
+      <transition id="hid_98">
+        <name>
+          <text>hid_98</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3adadf53-a528-4ecd-bbe1-8e34c1d3bf8f"/>
+      </transition>
+      <transition id="hid_83">
+        <name>
+          <text>hid_83</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6c89085d-d907-473a-8f20-e799fdeb8d97"/>
+      </transition>
+      <transition id="hid_76">
+        <name>
+          <text>hid_76</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e9d9b8a8-ff57-4f03-b69c-49dcb19a4e63"/>
+      </transition>
+      <transition id="hid_59">
+        <name>
+          <text>hid_59</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f972c294-d4c4-40e7-bc58-ad1d8a2cd240"/>
+      </transition>
+      <transition id="hid_20">
+        <name>
+          <text>hid_20</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="993bf7c5-6d3d-464f-823d-9c605e102993"/>
+      </transition>
+      <transition id="NEW">
+        <name>
+          <text>NEW</text>
+        </name>
+      </transition>
+      <transition id="REJECT">
+        <name>
+          <text>REJECT</text>
+        </name>
+      </transition>
+      <transition id="hid_16">
+        <name>
+          <text>hid_16</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="8fa08665-b27c-4058-bab4-cfefadffd8df"/>
+      </transition>
+      <transition id="hid_71">
+        <name>
+          <text>hid_71</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a852ef72-cc02-494f-8027-019fd916bd36"/>
+      </transition>
+      <transition id="hid_79">
+        <name>
+          <text>hid_79</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1af46b86-f6d7-497d-9c15-a8548176fcfd"/>
+      </transition>
+      <transition id="hid_62">
+        <name>
+          <text>hid_62</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f8d676be-28b2-4c51-b00e-6d70cf832fd8"/>
+      </transition>
+      <transition id="REOPEN">
+        <name>
+          <text>REOPEN</text>
+        </name>
+      </transition>
+      <transition id="FIN">
+        <name>
+          <text>FIN</text>
+        </name>
+      </transition>
+      <transition id="RELEASE">
+        <name>
+          <text>RELEASE</text>
+        </name>
+      </transition>
+      <transition id="ZDBC_BEHAN">
+        <name>
+          <text>ZDBC_BEHAN</text>
+        </name>
+      </transition>
+      <transition id="hid_48">
+        <name>
+          <text>hid_48</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4d288323-f78d-416f-b56c-b7162678f8d0"/>
+      </transition>
+      <transition id="hid_63">
+        <name>
+          <text>hid_63</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="aff88849-eb9b-4174-8ac2-13bcf83cca15"/>
+      </transition>
+      <transition id="hid_77">
+        <name>
+          <text>hid_77</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="29cadff0-0238-49d8-b6b2-4fe1731707f9"/>
+      </transition>
+      <transition id="hid_100">
+        <name>
+          <text>hid_100</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="900b3a3e-a572-4ff2-827d-bd5249cd9701"/>
+      </transition>
+      <transition id="hid_101">
+        <name>
+          <text>hid_101</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="71e4dda1-2355-4112-9e34-8b8b673afe3c"/>
+      </transition>
+      <transition id="hid_78">
+        <name>
+          <text>hid_78</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="58eb3b05-ab52-4702-8122-b44c908a1925"/>
+      </transition>
+      <transition id="hid_73">
+        <name>
+          <text>hid_73</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="b6bfee49-32f3-4805-b964-9e0d6abb5bdc"/>
+      </transition>
+      <transition id="hid_25">
+        <name>
+          <text>hid_25</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="980f8258-7e3b-41bc-b864-aac72185b235"/>
+      </transition>
+      <transition id="BILLED">
+        <name>
+          <text>BILLED</text>
+        </name>
+      </transition>
+      <transition id="SET STATUS">
+        <name>
+          <text>SET STATUS</text>
+        </name>
+      </transition>
+      <transition id="hid_66">
+        <name>
+          <text>hid_66</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e5e3223e-677f-4b44-8974-8e5c3b94eb0e"/>
+      </transition>
+      <transition id="hid_92">
+        <name>
+          <text>hid_92</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f88776ff-3b81-408a-b039-2433178a6b3b"/>
+      </transition>
+      <transition id="hid_95">
+        <name>
+          <text>hid_95</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ac8e94fe-2ffd-49fb-9690-235166ea8509"/>
+      </transition>
+      <transition id="hid_72">
+        <name>
+          <text>hid_72</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5bc1f963-8e49-49b4-a4d2-994301ca17d5"/>
+      </transition>
+      <transition id="hid_15">
+        <name>
+          <text>hid_15</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7bae8c0f-f895-41b9-8fa3-ecd8869032d0"/>
+      </transition>
+      <transition id="hid_38">
+        <name>
+          <text>hid_38</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="fd02003e-8a40-4fe8-811b-ee77d3866e78"/>
+      </transition>
+      <transition id="hid_91">
+        <name>
+          <text>hid_91</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c2ab4185-4b54-4a73-a45b-8dc0af0af3c5"/>
+      </transition>
+      <transition id="CODE ERROR">
+        <name>
+          <text>CODE ERROR</text>
+        </name>
+      </transition>
+      <transition id="EMPTY">
+        <name>
+          <text>EMPTY</text>
+        </name>
+      </transition>
+      <transition id="CHANGE END">
+        <name>
+          <text>CHANGE END</text>
+        </name>
+      </transition>
+      <transition id="hid_52">
+        <name>
+          <text>hid_52</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="bdda21ae-0a6f-419a-baf4-15958f7dd3d0"/>
+      </transition>
+      <transition id="hid_57">
+        <name>
+          <text>hid_57</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c223bfde-a490-4e08-a67f-6bd6050c3c8b"/>
+      </transition>
+      <transition id="hid_61">
+        <name>
+          <text>hid_61</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="34aafeda-d5d2-44b0-8c9e-a66cd7614ba4"/>
+      </transition>
+      <transition id="hid_84">
+        <name>
+          <text>hid_84</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="b7272663-3962-4254-87be-3eff82c36506"/>
+      </transition>
+      <transition id="hid_87">
+        <name>
+          <text>hid_87</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="b72fca52-f9c2-4462-97a9-15dc56a5309c"/>
+      </transition>
+      <transition id="hid_90">
+        <name>
+          <text>hid_90</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="38a7b1d0-4e6d-44e1-9483-b710a8f200f4"/>
+      </transition>
+      <transition id="hid_106">
+        <name>
+          <text>hid_106</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="8998fa3b-bb69-4c3a-ad16-72ad4abc63dc"/>
+      </transition>
+      <transition id="hid_99">
+        <name>
+          <text>hid_99</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="bbd3d327-2dbb-4edb-a7f2-d5488019894c"/>
+      </transition>
+      <transition id="hid_112">
+        <name>
+          <text>hid_112</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="20ac1c8a-20ae-4ae4-a88e-80fc05aedf49"/>
+      </transition>
+      <transition id="hid_46">
+        <name>
+          <text>hid_46</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="728135b6-c42c-48af-8fb7-48f5d5df1191"/>
+      </transition>
+      <transition id="hid_23">
+        <name>
+          <text>hid_23</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0150bf34-86bf-446e-9431-6035bbbb7e17"/>
+      </transition>
+      <transition id="MANUAL">
+        <name>
+          <text>MANUAL</text>
+        </name>
+      </transition>
+      <transition id="CODE NOK">
+        <name>
+          <text>CODE NOK</text>
+        </name>
+      </transition>
+      <transition id="hid_19">
+        <name>
+          <text>hid_19</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9874ee96-b0da-49ee-91aa-b941efd5c235"/>
+      </transition>
+      <transition id="hid_43">
+        <name>
+          <text>hid_43</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="cbf3451d-2f93-4fd8-9c61-ae8a6bc1b829"/>
+      </transition>
+      <transition id="hid_13">
+        <name>
+          <text>hid_13</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="b83986d7-0352-419e-abd6-cea345bed704"/>
+      </transition>
+      <transition id="hid_103">
+        <name>
+          <text>hid_103</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c689dc04-eeb6-427f-b477-2c63fa18dade"/>
+      </transition>
+      <transition id="hid_70">
+        <name>
+          <text>hid_70</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4b313c62-3eeb-485e-8d5b-0da6a5ee50ba"/>
+      </transition>
+      <arc id="133994799157264" source="splace_in_SET STATUS_REJECT" target="hid_13"/>
+      <arc id="133994799163408" source="splace_in_SET STATUS_CODE NOK" target="hid_14"/>
+      <arc id="133994799428624" source="splace_in_CHANGE END_REOPEN" target="hid_23"/>
+      <arc id="133994799266832" source="hid_56" target="pre_BILLED"/>
+      <arc id="133994799265808" source="hid_60" target="pre_REOPEN"/>
+      <arc id="133994800891920" source="hid_84" target="splace_in_SET STATUS_RELEASE"/>
+      <arc id="133994799298576" source="hid_65" target="sink0"/>
+      <arc id="133994799256592" source="intplace_NEW" target="hid_110"/>
+      <arc id="133994800899088" source="hid_75" target="sink0"/>
+      <arc id="133994799605776" source="pre_CODE OK" target="CODE OK"/>
+      <arc id="133994799289424" source="intplace_MANUAL" target="hid_54"/>
+      <arc id="133994799423568" source="hid_19" target="pre_CHANGE END"/>
+      <arc id="133994799425616" source="hid_20" target="pre_CHANGE END"/>
+      <arc id="133994799297616" source="intplace_REJECT" target="hid_59"/>
+      <arc id="133994799495248" source="hid_99" target="splace_in_SET STATUS_CODE NOK"/>
+      <arc id="133994799266896" source="intplace_CODE OK" target="hid_15"/>
+      <arc id="133994799426000" source="splace_in_CHANGE END_CHANGE DIAGN" target="hid_21"/>
+      <arc id="133994799251984" source="intplace_CODE NOK" target="EMPTY"/>
+      <arc id="133994800900240" source="intplace_RELEASE" target="hid_82"/>
+      <arc id="133994801004688" source="pre_BILLED" target="BILLED"/>
+      <arc id="133994799264912" source="hid_59" target="pre_RELEASE"/>
+      <arc id="133994799167632" source="pre_SET STATUS" target="SET STATUS"/>
+      <arc id="133994799168656" source="splace_in_SET STATUS_RELEASE" target="hid_15"/>
+      <arc id="133994799416464" source="splace_in_SET STATUS_REJECT" target="hid_16"/>
+      <arc id="133994799256720" source="hid_58" target="pre_MANUAL"/>
+      <arc id="133994799266960" source="hid_72" target="pre_FIN"/>
+      <arc id="133994799481040" source="intplace_CODE NOK" target="hid_100"/>
+      <arc id="133994799596752" source="hid_39" target="pre_REOPEN"/>
+      <arc id="133994799483088" source="CODE OK" target="intplace_CODE OK"/>
+      <arc id="133994800894160" source="intplace_RELEASE" target="hid_86"/>
+      <arc id="133994799486160" source="intplace_CODE OK" target="hid_101"/>
+      <arc id="133994799425744" source="hid_25" target="pre_DELETE"/>
+      <arc id="133994799488208" source="intplace_CODE NOK" target="hid_93"/>
+      <arc id="133994799293648" source="intplace_CHANGE DIAGN" target="hid_66"/>
+      <arc id="133994799260880" source="hid_53" target="pre_CODE OK"/>
+      <arc id="133994799482000" source="hid_89" target="splace_in_CHANGE DIAGN_REOPEN"/>
+      <arc id="133994799423760" source="pre_CHANGE END" target="CHANGE END"/>
+      <arc id="133994799295760" source="hid_66" target="splace_in_CHANGE DIAGN_CHANGE DIAGN"/>
+      <arc id="133994800901392" source="CODE ERROR" target="intplace_CODE ERROR"/>
+      <arc id="133994799492368" source="hid_95" target="splace_in_CHANGE END_CODE NOK"/>
+      <arc id="133994799428880" source="splace_in_CHANGE END_RELEASE" target="hid_19"/>
+      <arc id="133994799425808" source="splace_in_CHANGE END_REJECT" target="hid_23"/>
+      <arc id="133994799418640" source="splace_in_CHANGE END_REOPEN" target="hid_22"/>
+      <arc id="133994799286416" source="SET STATUS" target="intplace_SET STATUS"/>
+      <arc id="133994799266064" source="hid_66" target="pre_FIN"/>
+      <arc id="133994801128144" source="splace_in_BILLED_CODE NOK" target="hid_2"/>
+      <arc id="133994799252432" source="intplace_NEW" target="hid_17"/>
+      <arc id="133994800905488" source="hid_83" target="splace_in_REOPEN_RELEASE"/>
+      <arc id="133994799261392" source="hid_76" target="pre_FIN"/>
+      <arc id="133994799417296" source="hid_16" target="pre_SET STATUS"/>
+      <arc id="133994800904528" source="intplace_JOIN-PAT" target="hid_78"/>
+      <arc id="133994799295824" source="intplace_REJECT" target="hid_58"/>
+      <arc id="133994800905552" source="RELEASE" target="intplace_RELEASE"/>
+      <arc id="133994800901456" source="REOPEN" target="intplace_REOPEN"/>
+      <arc id="133994799482192" source="hid_90" target="splace_in_CHANGE DIAGN_REOPEN"/>
+      <arc id="133994799597904" source="splace_in_REOPEN_RELEASE" target="hid_38"/>
+      <arc id="133994799288656" source="intplace_SET STATUS" target="hid_63"/>
+      <arc id="133994799421776" source="splace_in_CHANGE END_CHANGE DIAGN" target="hid_24"/>
+      <arc id="133994799603024" source="splace_in_REOPEN_CODE NOK" target="hid_38"/>
+      <arc id="133994799262416" source="hid_82" target="pre_CODE OK"/>
+      <arc id="133994799491792" source="hid_94" target="splace_in_CODE OK_CODE NOK"/>
+      <arc id="133994799285008" source="intplace_STORNO" target="hid_51"/>
+      <arc id="133994799156176" source="pre_MANUAL" target="MANUAL"/>
+      <arc id="133994799418320" source="splace_in_CHANGE END_CODE OK" target="hid_19"/>
+      <arc id="133994800895120" source="intplace_CODE ERROR" target="hid_88"/>
+      <arc id="133994799488336" source="hid_93" target="splace_in_CODE OK_CODE NOK"/>
+      <arc id="133994799293968" source="hid_57" target="splace_in_CHANGE END_REJECT"/>
+      <arc id="133994799263440" source="hid_54" target="pre_MANUAL"/>
+      <arc id="133994800891664" source="intplace_FIN" target="hid_73"/>
+      <arc id="133994799253264" source="NEW" target="intplace_NEW"/>
+      <arc id="133994799287696" source="intplace_MANUAL" target="hid_53"/>
+      <arc id="133994799289744" source="hid_51" target="sink0"/>
+      <arc id="133994799486352" source="CODE NOK" target="intplace_CODE NOK"/>
+      <arc id="133994799290768" source="hid_63" target="splace_in_CHANGE END_SET STATUS"/>
+      <arc id="133994799493520" source="intplace_CODE NOK" target="hid_99"/>
+      <arc id="133994799417744" source="splace_in_CHANGE END_CODE NOK" target="hid_19"/>
+      <arc id="133994799422864" source="splace_in_CHANGE END_REJECT" target="hid_20"/>
+      <arc id="133994800944528" source="pre_FIN" target="FIN"/>
+      <arc id="133994799487120" source="hid_93" target="splace_in_BILLED_CODE NOK"/>
+      <arc id="133994800890256" source="intplace_RELEASE" target="hid_79"/>
+      <arc id="133994799294992" source="intplace_REJECT" target="hid_57"/>
+      <arc id="133994800900624" source="intplace_JOIN-PAT" target="hid_76"/>
+      <arc id="133994799297232" source="intplace_SET STATUS" target="hid_65"/>
+      <arc id="133994799488144" source="hid_92" target="splace_in_BILLED_CODE NOK"/>
+      <arc id="133994799293776" source="hid_62" target="sink0"/>
+      <arc id="133994799298256" source="intplace_REJECT" target="hid_60"/>
+      <arc id="133994799484688" source="EMPTY" target="sink0"/>
+      <arc id="133994799300496" source="intplace_CHANGE DIAGN" target="hid_67"/>
+      <arc id="133994800898512" source="intplace_FIN" target="hid_75"/>
+      <arc id="133994799261136" source="intplace_STORNO" target="hid_16"/>
+      <arc id="133994799262160" source="intplace_BILLED" target="STORNO"/>
+      <arc id="133994800902608" source="intplace_RELEASE" target="hid_83"/>
+      <arc id="133994799300048" source="CHANGE DIAGN" target="intplace_CHANGE DIAGN"/>
+      <arc id="133994800939472" source="hid_33" target="pre_JOIN-PAT"/>
+      <arc id="133994800891344" source="hid_79" target="splace_in_CHANGE END_RELEASE"/>
+      <arc id="133994799259792" source="hid_112" target="sink0"/>
+      <arc id="133994799419856" source="hid_17" target="pre_CHANGE DIAGN"/>
+      <arc id="133994799158736" source="splace_in_SET STATUS_CODE NOK" target="hid_15"/>
+      <arc id="133994799489168" source="intplace_CODE OK" target="hid_102"/>
+      <arc id="133994800900432" source="JOIN-PAT" target="intplace_JOIN-PAT"/>
+      <arc id="133994799299280" source="intplace_REJECT" target="hid_61"/>
+      <arc id="133994799596432" source="splace_in_REOPEN_RELEASE" target="hid_39"/>
+      <arc id="133994799487952" source="intplace_REOPEN" target="hid_89"/>
+      <arc id="133994799263056" source="hid_90" target="pre_FIN"/>
+      <arc id="133994799425040" source="splace_in_CHANGE END_SET STATUS" target="hid_20"/>
+      <arc id="133994799421968" source="splace_in_CHANGE END_RELEASE" target="hid_20"/>
+      <arc id="133994799169040" source="hid_13" target="pre_SET STATUS"/>
+      <arc id="133994800890384" source="intplace_CHANGE END" target="hid_71"/>
+      <arc id="133994800891408" source="hid_70" target="sink0"/>
+      <arc id="133994799286800" source="intplace_MANUAL" target="hid_52"/>
+      <arc id="133994800894480" source="DELETE" target="sink0"/>
+      <arc id="133994799290896" source="hid_55" target="sink0"/>
+      <arc id="133994800896528" source="FIN" target="intplace_FIN"/>
+      <arc id="133994800898576" source="hid_86" target="sink0"/>
+      <arc id="133994799422224" source="splace_in_CHANGE DIAGN_REOPEN" target="hid_18"/>
+      <arc id="133994799267344" source="intplace_NEW" target="hid_21"/>
+      <arc id="133994799423248" source="hid_22" target="pre_CHANGE END"/>
+      <arc id="133994799484496" source="intplace_REOPEN" target="hid_91"/>
+      <arc id="133994799431248" source="hid_24" target="pre_CHANGE END"/>
+      <arc id="133994799428176" source="hid_21" target="pre_CHANGE END"/>
+      <arc id="133994799419984" source="splace_in_CHANGE END_RELEASE" target="hid_23"/>
+      <arc id="133994799265360" source="hid_89" target="pre_DELETE"/>
+      <arc id="133994799159888" source="hid_15" target="pre_SET STATUS"/>
+      <arc id="133994799259216" source="hid_46" target="pre_MANUAL"/>
+      <arc id="133994799605328" source="STORNO" target="intplace_STORNO"/>
+      <arc id="133994799606352" source="intplace_BILLED" target="hid_48"/>
+      <arc id="133994799259088" source="intplace_NEW" target="hid_112"/>
+      <arc id="133994799263888" source="intplace_CHANGE DIAGN" target="hid_33"/>
+      <arc id="133994799490704" source="hid_94" target="splace_in_REOPEN_CODE NOK"/>
+      <arc id="133994799261328" source="intplace_RELEASE" target="ZDBC_BEHAN"/>
+      <arc id="133994799263376" source="intplace_NEW" target="hid_25"/>
+      <arc id="133994800943760" source="pre_RELEASE" target="RELEASE"/>
+      <arc id="133994800942736" source="hid_38" target="pre_REOPEN"/>
+      <arc id="133994799495824" source="intplace_CODE OK" target="hid_106"/>
+      <arc id="133994799267472" source="hid_103" target="pre_MANUAL"/>
+      <arc id="133994799285904" source="intplace_REJECT" target="hid_62"/>
+      <arc id="133994799254160" source="intplace_RELEASE" target="CODE ERROR"/>
+      <arc id="133994799155920" source="hid_14" target="pre_SET STATUS"/>
+      <arc id="133994799423184" source="hid_18" target="pre_CHANGE DIAGN"/>
+      <arc id="133994799260368" source="intplace_STORNO" target="REJECT"/>
+      <arc id="133994799416016" source="pre_CHANGE DIAGN" target="CHANGE DIAGN"/>
+      <arc id="133994799158992" source="hid_12" target="pre_SET STATUS"/>
+      <arc id="133994799425232" source="splace_in_CHANGE END_SET STATUS" target="hid_19"/>
+      <arc id="133994799429328" source="splace_in_CHANGE END_CODE NOK" target="hid_22"/>
+      <arc id="133994799265488" source="hid_88" target="pre_REOPEN"/>
+      <arc id="133994799290128" source="intplace_MANUAL" target="hid_55"/>
+      <arc id="133994799292176" source="REJECT" target="intplace_REJECT"/>
+      <arc id="133994799489808" source="intplace_CODE NOK" target="hid_94"/>
+      <arc id="133994799491856" source="hid_91" target="splace_in_CHANGE END_REOPEN"/>
+      <arc id="133994800902928" source="intplace_JOIN-PAT" target="hid_77"/>
+      <arc id="133994800903952" source="hid_78" target="sink0"/>
+      <arc id="133994799421200" source="splace_in_CHANGE DIAGN_CHANGE DIAGN" target="hid_17"/>
+      <arc id="133994799417104" source="splace_in_CHANGE END_RELEASE" target="hid_22"/>
+      <arc id="133994799266576" source="hid_110" target="pre_FIN"/>
+      <arc id="133994801131280" source="hid_2" target="pre_BILLED"/>
+      <arc id="133994799264336" source="hid_87" target="pre_BILLED"/>
+      <arc id="133994799495952" source="intplace_CODE OK" target="hid_103"/>
+      <arc id="133994799267600" source="intplace_CHANGE DIAGN" target="hid_25"/>
+      <arc id="133994799300368" source="hid_61" target="splace_in_SET STATUS_REJECT"/>
+      <arc id="133994799298384" source="hid_67" target="splace_in_CHANGE END_CHANGE DIAGN"/>
+      <arc id="133994799497040" source="intplace_CODE NOK" target="hid_98"/>
+      <arc id="133994800890704" source="intplace_RELEASE" target="hid_84"/>
+      <arc id="133994800943952" source="pre_REOPEN" target="REOPEN"/>
+      <arc id="133994799169360" source="splace_in_SET STATUS_RELEASE" target="hid_13"/>
+      <arc id="133994799431504" source="splace_in_CHANGE END_CODE OK" target="hid_22"/>
+      <arc id="133994799260496" source="hid_77" target="pre_JOIN-PAT"/>
+      <arc id="133994799430480" source="hid_23" target="pre_CHANGE END"/>
+      <arc id="133994799261904" source="hid_98" target="pre_MANUAL"/>
+      <arc id="133994799256208" source="intplace_FIN" target="hid_12"/>
+      <arc id="133994799492304" source="hid_102" target="splace_in_CHANGE END_CODE OK"/>
+      <arc id="133994799262928" source="hid_101" target="pre_BILLED"/>
+      <arc id="133994800895632" source="intplace_CODE ERROR" target="hid_87"/>
+      <arc id="133994800891792" source="intplace_CHANGE DIAGN" target="hid_70"/>
+      <arc id="133994799482768" source="intplace_REOPEN" target="hid_90"/>
+      <arc id="133994799601552" source="BILLED" target="intplace_BILLED"/>
+      <arc id="133994799253392" source="intplace_CODE OK" target="hid_39"/>
+      <arc id="133994799607696" source="hid_43" target="pre_CODE OK"/>
+      <arc id="133994799161232" source="splace_in_SET STATUS_RELEASE" target="hid_14"/>
+      <arc id="133994799431568" source="splace_in_CHANGE END_REOPEN" target="hid_24"/>
+      <arc id="133994799261584" source="hid_52" target="pre_BILLED"/>
+      <arc id="133994799263952" source="hid_73" target="pre_RELEASE"/>
+      <arc id="133994799604048" source="intplace_BILLED" target="hid_46"/>
+      <arc id="133994799266192" source="intplace_SET STATUS" target="hid_14"/>
+      <arc id="133994799606288" source="source0" target="NEW"/>
+      <arc id="133994799487632" source="hid_92" target="splace_in_CODE NOK_CODE NOK"/>
+      <arc id="133994799258256" source="splace_in_CODE NOK_CODE NOK" target="CODE NOK"/>
+      <arc id="133994799293264" source="intplace_REJECT" target="hid_56"/>
+      <arc id="133994799262736" source="ZDBC_BEHAN" target="pre_BILLED"/>
+      <arc id="133994799607312" source="hid_48" target="sink0"/>
+      <arc id="133994799255504" source="intplace_NEW" target="hid_33"/>
+      <arc id="133994799260624" source="intplace_CODE NOK" target="CODE ERROR"/>
+      <arc id="133994799492048" source="intplace_CODE NOK" target="hid_95"/>
+      <arc id="133994799494096" source="hid_106" target="sink0"/>
+      <arc id="133994799285200" source="MANUAL" target="intplace_MANUAL"/>
+      <arc id="133994799482832" source="hid_100" target="sink0"/>
+      <arc id="133994800893904" source="intplace_CHANGE END" target="hid_72"/>
+      <arc id="133994800944080" source="pre_JOIN-PAT" target="JOIN-PAT"/>
+      <arc id="133994799264720" source="intplace_RELEASE" target="CODE NOK"/>
+      <arc id="133994799165392" source="splace_in_SET STATUS_RELEASE" target="hid_12"/>
+      <arc id="133994799263760" source="hid_71" target="pre_DELETE"/>
+      <arc id="133994799485200" source="intplace_CODE NOK" target="hid_92"/>
+      <arc id="133994800890768" source="CHANGE END" target="intplace_CHANGE END"/>
+      <arc id="133994799602640" source="splace_in_CODE OK_CODE NOK" target="hid_43"/>
+      <arc id="133994799422928" source="pre_DELETE" target="DELETE"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="sink0">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>

@@ -1,0 +1,370 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="ilp" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text>ilp</text>
+    </name>
+    <page id="n0">
+      <place id="23">
+        <name>
+          <text>23</text>
+        </name>
+      </place>
+      <place id="16">
+        <name>
+          <text>16</text>
+        </name>
+      </place>
+      <place id="15">
+        <name>
+          <text>15</text>
+        </name>
+      </place>
+      <place id="source">
+        <name>
+          <text>source</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="sink">
+        <name>
+          <text>sink</text>
+        </name>
+      </place>
+      <place id="3">
+        <name>
+          <text>3</text>
+        </name>
+      </place>
+      <place id="5">
+        <name>
+          <text>5</text>
+        </name>
+      </place>
+      <place id="8">
+        <name>
+          <text>8</text>
+        </name>
+      </place>
+      <place id="14">
+        <name>
+          <text>14</text>
+        </name>
+      </place>
+      <place id="20">
+        <name>
+          <text>20</text>
+        </name>
+      </place>
+      <place id="36">
+        <name>
+          <text>36</text>
+        </name>
+      </place>
+      <place id="39">
+        <name>
+          <text>39</text>
+        </name>
+      </place>
+      <place id="35">
+        <name>
+          <text>35</text>
+        </name>
+      </place>
+      <place id="25">
+        <name>
+          <text>25</text>
+        </name>
+      </place>
+      <place id="11">
+        <name>
+          <text>11</text>
+        </name>
+      </place>
+      <place id="7">
+        <name>
+          <text>7</text>
+        </name>
+      </place>
+      <place id="9">
+        <name>
+          <text>9</text>
+        </name>
+      </place>
+      <place id="13">
+        <name>
+          <text>13</text>
+        </name>
+      </place>
+      <place id="18">
+        <name>
+          <text>18</text>
+        </name>
+      </place>
+      <place id="21">
+        <name>
+          <text>21</text>
+        </name>
+      </place>
+      <place id="37">
+        <name>
+          <text>37</text>
+        </name>
+      </place>
+      <place id="38">
+        <name>
+          <text>38</text>
+        </name>
+      </place>
+      <place id="32">
+        <name>
+          <text>32</text>
+        </name>
+      </place>
+      <place id="34">
+        <name>
+          <text>34</text>
+        </name>
+      </place>
+      <place id="26">
+        <name>
+          <text>26</text>
+        </name>
+      </place>
+      <place id="30">
+        <name>
+          <text>30</text>
+        </name>
+      </place>
+      <place id="28">
+        <name>
+          <text>28</text>
+        </name>
+      </place>
+      <place id="31">
+        <name>
+          <text>31</text>
+        </name>
+      </place>
+      <transition id="O_SELECTED">
+        <name>
+          <text>O_SELECTED</text>
+        </name>
+      </transition>
+      <transition id="W_Beoordelen fraude">
+        <name>
+          <text>W_Beoordelen fraude</text>
+        </name>
+      </transition>
+      <transition id="O_ACCEPTED">
+        <name>
+          <text>O_ACCEPTED</text>
+        </name>
+      </transition>
+      <transition id="A_ACTIVATED">
+        <name>
+          <text>A_ACTIVATED</text>
+        </name>
+      </transition>
+      <transition id="A_APPROVED">
+        <name>
+          <text>A_APPROVED</text>
+        </name>
+      </transition>
+      <transition id="A_FINALIZED">
+        <name>
+          <text>A_FINALIZED</text>
+        </name>
+      </transition>
+      <transition id="A_PREACCEPTED">
+        <name>
+          <text>A_PREACCEPTED</text>
+        </name>
+      </transition>
+      <transition id="O_DECLINED">
+        <name>
+          <text>O_DECLINED</text>
+        </name>
+      </transition>
+      <transition id="W_Valideren aanvraag">
+        <name>
+          <text>W_Valideren aanvraag</text>
+        </name>
+      </transition>
+      <transition id="■">
+        <name>
+          <text>■</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d9b47815-fac0-4cbc-adf1-4509bfc66a07"/>
+      </transition>
+      <transition id="O_SENT">
+        <name>
+          <text>O_SENT</text>
+        </name>
+      </transition>
+      <transition id="O_SENT_BACK">
+        <name>
+          <text>O_SENT_BACK</text>
+        </name>
+      </transition>
+      <transition id="A_ACCEPTED">
+        <name>
+          <text>A_ACCEPTED</text>
+        </name>
+      </transition>
+      <transition id="A_DECLINED">
+        <name>
+          <text>A_DECLINED</text>
+        </name>
+      </transition>
+      <transition id="A_CANCELLED">
+        <name>
+          <text>A_CANCELLED</text>
+        </name>
+      </transition>
+      <transition id="A_PARTLYSUBMITTED">
+        <name>
+          <text>A_PARTLYSUBMITTED</text>
+        </name>
+      </transition>
+      <transition id="A_REGISTERED">
+        <name>
+          <text>A_REGISTERED</text>
+        </name>
+      </transition>
+      <transition id="A_SUBMITTED">
+        <name>
+          <text>A_SUBMITTED</text>
+        </name>
+      </transition>
+      <transition id="O_CREATED">
+        <name>
+          <text>O_CREATED</text>
+        </name>
+      </transition>
+      <transition id="O_CANCELLED">
+        <name>
+          <text>O_CANCELLED</text>
+        </name>
+      </transition>
+      <transition id="W_Afhandelen leads">
+        <name>
+          <text>W_Afhandelen leads</text>
+        </name>
+      </transition>
+      <transition id="W_Completeren aanvraag">
+        <name>
+          <text>W_Completeren aanvraag</text>
+        </name>
+      </transition>
+      <transition id="W_Nabellen incomplete dossiers">
+        <name>
+          <text>W_Nabellen incomplete dossiers</text>
+        </name>
+      </transition>
+      <transition id="W_Nabellen offertes">
+        <name>
+          <text>W_Nabellen offertes</text>
+        </name>
+      </transition>
+      <transition id="W_Wijzigen contractgegevens">
+        <name>
+          <text>W_Wijzigen contractgegevens</text>
+        </name>
+      </transition>
+      <arc id="139936607583952" source="W_Nabellen incomplete dossiers" target="36"/>
+      <arc id="139936564644368" source="9" target="W_Nabellen offertes"/>
+      <arc id="139936564656144" source="O_SELECTED" target="14"/>
+      <arc id="139936564652560" source="O_SENT_BACK" target="11"/>
+      <arc id="139936564654096" source="11" target="W_Valideren aanvraag"/>
+      <arc id="139936607574544" source="26" target="O_SENT_BACK"/>
+      <arc id="139936607571984" source="A_CANCELLED" target="23"/>
+      <arc id="139936564904144" source="39" target="A_CANCELLED"/>
+      <arc id="139936607569104" source="W_Afhandelen leads" target="37"/>
+      <arc id="139936607575312" source="A_PARTLYSUBMITTED" target="30"/>
+      <arc id="139936607571344" source="38" target="O_CREATED"/>
+      <arc id="139936607569616" source="W_Nabellen offertes" target="38"/>
+      <arc id="139936607572560" source="23" target="■"/>
+      <arc id="139936607413328" source="W_Completeren aanvraag" target="5"/>
+      <arc id="139936564651600" source="A_PARTLYSUBMITTED" target="21"/>
+      <arc id="139936607418448" source="3" target="A_PARTLYSUBMITTED"/>
+      <arc id="139936564648528" source="18" target="■"/>
+      <arc id="139936607574096" source="A_CANCELLED" target="28"/>
+      <arc id="139936607576336" source="A_DECLINED" target="28"/>
+      <arc id="139936607571152" source="A_PREACCEPTED" target="39"/>
+      <arc id="139936607569424" source="A_PREACCEPTED" target="37"/>
+      <arc id="139936607584080" source="A_DECLINED" target="35"/>
+      <arc id="139936607573136" source="O_SENT" target="25"/>
+      <arc id="139936607576720" source="W_Beoordelen fraude" target="28"/>
+      <arc id="139936607579280" source="30" target="W_Beoordelen fraude"/>
+      <arc id="139936607580816" source="A_PREACCEPTED" target="34"/>
+      <arc id="139936607569552" source="37" target="A_CANCELLED"/>
+      <arc id="139936607569936" source="O_SENT" target="39"/>
+      <arc id="139936607570448" source="A_CANCELLED" target="39"/>
+      <arc id="139936607579408" source="A_ACCEPTED" target="31"/>
+      <arc id="139936607582160" source="34" target="A_FINALIZED"/>
+      <arc id="139936564646096" source="16" target="■"/>
+      <arc id="139936564650192" source="20" target="A_PREACCEPTED"/>
+      <arc id="139936564643024" source="O_CREATED" target="8"/>
+      <arc id="139936607413968" source="5" target="A_DECLINED"/>
+      <arc id="139936564642512" source="A_FINALIZED" target="7"/>
+      <arc id="139936607568592" source="source" target="A_SUBMITTED"/>
+      <arc id="139936607414480" source="5" target="■"/>
+      <arc id="139936607572496" source="W_Afhandelen leads" target="23"/>
+      <arc id="139936564904592" source="39" target="■"/>
+      <arc id="139936564654864" source="13" target="A_FINALIZED"/>
+      <arc id="139936607570768" source="37" target="A_DECLINED"/>
+      <arc id="139936607576976" source="28" target="■"/>
+      <arc id="139936607583696" source="A_CANCELLED" target="35"/>
+      <arc id="139936628732688" source="■" target="sink"/>
+      <arc id="139936607413008" source="A_CANCELLED" target="5"/>
+      <arc id="139936564643088" source="8" target="O_SENT"/>
+      <arc id="139936564656400" source="A_CANCELLED" target="18"/>
+      <arc id="139936607574800" source="W_Nabellen incomplete dossiers" target="26"/>
+      <arc id="139936564645136" source="A_DECLINED" target="16"/>
+      <arc id="139936607572240" source="A_DECLINED" target="23"/>
+      <arc id="139936564904400" source="39" target="W_Completeren aanvraag"/>
+      <arc id="139936607413584" source="A_PREACCEPTED" target="5"/>
+      <arc id="139936607414096" source="5" target="W_Completeren aanvraag"/>
+      <arc id="139936607418192" source="A_SUBMITTED" target="3"/>
+      <arc id="139936564648272" source="A_DECLINED" target="18"/>
+      <arc id="139936607579472" source="A_PREACCEPTED" target="31"/>
+      <arc id="139936564904016" source="W_Completeren aanvraag" target="39"/>
+      <arc id="139936564650512" source="A_PARTLYSUBMITTED" target="20"/>
+      <arc id="139936564651024" source="20" target="W_Afhandelen leads"/>
+      <arc id="139936607579856" source="31" target="A_CANCELLED"/>
+      <arc id="139936607582096" source="W_Completeren aanvraag" target="34"/>
+      <arc id="139936564643728" source="14" target="O_CREATED"/>
+      <arc id="139936564651920" source="21" target="A_PREACCEPTED"/>
+      <arc id="139936564642704" source="7" target="O_CREATED"/>
+      <arc id="139936564652432" source="O_SENT" target="9"/>
+      <arc id="139936564656528" source="A_CANCELLED" target="16"/>
+      <arc id="139936564644752" source="15" target="O_CREATED"/>
+      <arc id="139936564642192" source="A_ACCEPTED" target="13"/>
+      <arc id="139936607578128" source="30" target="A_PREACCEPTED"/>
+      <arc id="139936607580368" source="32" target="O_SELECTED"/>
+      <arc id="139936607567952" source="35" target="■"/>
+      <arc id="139936607583120" source="34" target="■"/>
+      <arc id="139936607583632" source="36" target="W_Wijzigen contractgegevens"/>
+      <arc id="139936607584144" source="A_REGISTERED" target="35"/>
+      <arc id="139936564645840" source="W_Wijzigen contractgegevens" target="16"/>
+      <arc id="139936607573968" source="25" target="W_Nabellen incomplete dossiers"/>
+      <arc id="139936607413200" source="A_DECLINED" target="5"/>
+      <arc id="139936607413712" source="5" target="A_CANCELLED"/>
+      <arc id="139936564651984" source="W_Afhandelen leads" target="21"/>
+      <arc id="139936564657104" source="O_CANCELLED" target="15"/>
+      <arc id="139936607580112" source="31" target="A_DECLINED"/>
+      <arc id="139936607578576" source="W_Valideren aanvraag" target="32"/>
+      <arc id="139936607582928" source="34" target="W_Completeren aanvraag"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="sink">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>

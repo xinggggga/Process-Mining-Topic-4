@@ -1,0 +1,695 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text></text>
+    </name>
+    <page id="n0">
+      <place id="ent_RELEASE__loop_join">
+        <name>
+          <text>ent_RELEASE__loop_join</text>
+        </name>
+      </place>
+      <place id="ent_NEW__loop_join">
+        <name>
+          <text>ent_NEW__loop_join</text>
+        </name>
+      </place>
+      <place id="ent_BILLED__loop_join">
+        <name>
+          <text>ent_BILLED__loop_join</text>
+        </name>
+      </place>
+      <place id="exi_SET STATUS__loop_split">
+        <name>
+          <text>exi_SET STATUS__loop_split</text>
+        </name>
+      </place>
+      <place id="ent_STORNO__loop_join">
+        <name>
+          <text>ent_STORNO__loop_join</text>
+        </name>
+      </place>
+      <place id="exi_BILLED__loop_split">
+        <name>
+          <text>exi_BILLED__loop_split</text>
+        </name>
+      </place>
+      <place id="exi_RELEASE__loop_split">
+        <name>
+          <text>exi_RELEASE__loop_split</text>
+        </name>
+      </place>
+      <place id="ent_SET STATUS__loop_join">
+        <name>
+          <text>ent_SET STATUS__loop_join</text>
+        </name>
+      </place>
+      <place id="ent_xor_3">
+        <name>
+          <text>ent_xor_3</text>
+        </name>
+      </place>
+      <place id="exi_CHANGE DIAGN__loop_split">
+        <name>
+          <text>exi_CHANGE DIAGN__loop_split</text>
+        </name>
+      </place>
+      <place id="ent_DELETE__loop_join">
+        <name>
+          <text>ent_DELETE__loop_join</text>
+        </name>
+      </place>
+      <place id="ent_FIN__loop_join">
+        <name>
+          <text>ent_FIN__loop_join</text>
+        </name>
+      </place>
+      <place id="ent_MANUAL__loop_join">
+        <name>
+          <text>ent_MANUAL__loop_join</text>
+        </name>
+      </place>
+      <place id="ent_CHANGE DIAGN__loop_join">
+        <name>
+          <text>ent_CHANGE DIAGN__loop_join</text>
+        </name>
+      </place>
+      <place id="exi_FIN__loop_split">
+        <name>
+          <text>exi_FIN__loop_split</text>
+        </name>
+      </place>
+      <place id="exi_NEW__loop_split">
+        <name>
+          <text>exi_NEW__loop_split</text>
+        </name>
+      </place>
+      <place id="ent_xor_14">
+        <name>
+          <text>ent_xor_14</text>
+        </name>
+      </place>
+      <place id="ent_CODE OK__loop_join">
+        <name>
+          <text>ent_CODE OK__loop_join</text>
+        </name>
+      </place>
+      <place id="exi_REOPEN__loop_split">
+        <name>
+          <text>exi_REOPEN__loop_split</text>
+        </name>
+      </place>
+      <place id="exi_CODE NOK__loop_split">
+        <name>
+          <text>exi_CODE NOK__loop_split</text>
+        </name>
+      </place>
+      <place id="exi_MANUAL__loop_split">
+        <name>
+          <text>exi_MANUAL__loop_split</text>
+        </name>
+      </place>
+      <place id="ent_JOIN-PAT__loop_join">
+        <name>
+          <text>ent_JOIN-PAT__loop_join</text>
+        </name>
+      </place>
+      <place id="ent_CODE NOK__loop_join">
+        <name>
+          <text>ent_CODE NOK__loop_join</text>
+        </name>
+      </place>
+      <place id="exi_xor_3">
+        <name>
+          <text>exi_xor_3</text>
+        </name>
+      </place>
+      <place id="source">
+        <name>
+          <text>source</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="exi_CODE OK__loop_split">
+        <name>
+          <text>exi_CODE OK__loop_split</text>
+        </name>
+      </place>
+      <place id="exi_REJECT__loop_split">
+        <name>
+          <text>exi_REJECT__loop_split</text>
+        </name>
+      </place>
+      <place id="exi_JOIN-PAT__loop_split">
+        <name>
+          <text>exi_JOIN-PAT__loop_split</text>
+        </name>
+      </place>
+      <place id="ent_REOPEN__loop_join">
+        <name>
+          <text>ent_REOPEN__loop_join</text>
+        </name>
+      </place>
+      <place id="sink">
+        <name>
+          <text>sink</text>
+        </name>
+      </place>
+      <place id="ent_REJECT__loop_join">
+        <name>
+          <text>ent_REJECT__loop_join</text>
+        </name>
+      </place>
+      <place id="exi_DELETE__loop_split">
+        <name>
+          <text>exi_DELETE__loop_split</text>
+        </name>
+      </place>
+      <place id="exi_STORNO__loop_split">
+        <name>
+          <text>exi_STORNO__loop_split</text>
+        </name>
+      </place>
+      <transition id="CODE OK">
+        <name>
+          <text>CODE OK</text>
+        </name>
+      </transition>
+      <transition id="MANUAL">
+        <name>
+          <text>MANUAL</text>
+        </name>
+      </transition>
+      <transition id="sfl_4d5559a4-1d3e-4c1a-983a-f8a36821a9f7">
+        <name>
+          <text>sfl_4d5559a4-1d3e-4c1a-983a-f8a36821a9f7</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f8201cad-a950-41bb-8db9-650828da0db8"/>
+      </transition>
+      <transition id="sfl_b169f4e1-3cc8-4e33-855e-6803fcaf984c">
+        <name>
+          <text>sfl_b169f4e1-3cc8-4e33-855e-6803fcaf984c</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9c2444b4-a65f-4e24-85e3-a13e554cfcb6"/>
+      </transition>
+      <transition id="sfl_80f4c330-88a4-4c45-98fe-b88a22a0e87e">
+        <name>
+          <text>sfl_80f4c330-88a4-4c45-98fe-b88a22a0e87e</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3cd6c434-9b13-4a30-af7f-a186086001a3"/>
+      </transition>
+      <transition id="sfl_bb34d541-39e6-4643-b0cc-f477cdd0a2a7">
+        <name>
+          <text>sfl_bb34d541-39e6-4643-b0cc-f477cdd0a2a7</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a191fe4b-3e09-4dcd-a068-c4723ad974aa"/>
+      </transition>
+      <transition id="sfl_b713bfc0-451f-4586-a180-4dfc0c06718c">
+        <name>
+          <text>sfl_b713bfc0-451f-4586-a180-4dfc0c06718c</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="95315e4c-f239-4e89-92af-79ab5b7721f5"/>
+      </transition>
+      <transition id="sfl_cdae675b-2988-42bc-86d7-973454ef6712">
+        <name>
+          <text>sfl_cdae675b-2988-42bc-86d7-973454ef6712</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="8cd2f370-a467-4804-8140-a213dada6eb0"/>
+      </transition>
+      <transition id="NEW">
+        <name>
+          <text>NEW</text>
+        </name>
+      </transition>
+      <transition id="sfl_31aa9710-681f-44b2-9295-0d66900c1acc">
+        <name>
+          <text>sfl_31aa9710-681f-44b2-9295-0d66900c1acc</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="dfb9d278-999f-4709-8662-3dd39fa7425f"/>
+      </transition>
+      <transition id="ZDBC_BEHAN">
+        <name>
+          <text>ZDBC_BEHAN</text>
+        </name>
+      </transition>
+      <transition id="sfl_682dae78-f00c-4ec3-9fb5-4212800e9c07">
+        <name>
+          <text>sfl_682dae78-f00c-4ec3-9fb5-4212800e9c07</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="73a4b71d-8474-4051-8877-bc753617d2c3"/>
+      </transition>
+      <transition id="sfl_725b2c87-a512-4577-90a2-aa73d4b835a1">
+        <name>
+          <text>sfl_725b2c87-a512-4577-90a2-aa73d4b835a1</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d3d3ee1c-4e99-48fe-9edd-26319ab16fe8"/>
+      </transition>
+      <transition id="CHANGE END">
+        <name>
+          <text>CHANGE END</text>
+        </name>
+      </transition>
+      <transition id="sfl_66ab9fd3-6b65-4779-82dc-5b567da6368a">
+        <name>
+          <text>sfl_66ab9fd3-6b65-4779-82dc-5b567da6368a</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="27388a00-4d67-451c-9e0b-fbc7703f65d7"/>
+      </transition>
+      <transition id="sfl_24d26c2f-feb0-4cd3-af19-fef4d4c4120e">
+        <name>
+          <text>sfl_24d26c2f-feb0-4cd3-af19-fef4d4c4120e</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="171888a4-c245-47e3-808d-dcd71ec35aaf"/>
+      </transition>
+      <transition id="xor_3">
+        <name>
+          <text>xor_3</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="793b60cc-66a2-4ea3-b1be-6f769de5bd91"/>
+      </transition>
+      <transition id="sfl_a08694a2-3dfa-4d8f-8259-d4012448e25c">
+        <name>
+          <text>sfl_a08694a2-3dfa-4d8f-8259-d4012448e25c</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5aecad4e-5d12-4d08-b9cd-dc788cba165f"/>
+      </transition>
+      <transition id="sfl_27cc7a8d-240b-44a6-898c-4297cc513eda">
+        <name>
+          <text>sfl_27cc7a8d-240b-44a6-898c-4297cc513eda</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="cf04195f-09e1-4526-9bb1-393d5c97eab6"/>
+      </transition>
+      <transition id="sfl_3ca6b9fd-45a9-4123-a72b-184ea90b8e36">
+        <name>
+          <text>sfl_3ca6b9fd-45a9-4123-a72b-184ea90b8e36</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1de4b561-f06c-4787-b2e2-916f34416aee"/>
+      </transition>
+      <transition id="sfl_46c154ce-fec2-4c0d-ba0a-f474d1ae831c">
+        <name>
+          <text>sfl_46c154ce-fec2-4c0d-ba0a-f474d1ae831c</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e130ef73-d466-47ab-baa1-5b0c91b79f25"/>
+      </transition>
+      <transition id="sfl_d4be5c8b-5518-442f-9edb-af041da66e58">
+        <name>
+          <text>sfl_d4be5c8b-5518-442f-9edb-af041da66e58</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5cb930b2-72cd-440d-ba3c-887f0e3ee728"/>
+      </transition>
+      <transition id="xor_14">
+        <name>
+          <text>xor_14</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e31213ec-d815-4e0a-84a3-87b234e70a34"/>
+      </transition>
+      <transition id="REOPEN">
+        <name>
+          <text>REOPEN</text>
+        </name>
+      </transition>
+      <transition id="CHANGE DIAGN">
+        <name>
+          <text>CHANGE DIAGN</text>
+        </name>
+      </transition>
+      <transition id="CODE ERROR">
+        <name>
+          <text>CODE ERROR</text>
+        </name>
+      </transition>
+      <transition id="sfl_1583eedb-a89b-4d74-8434-3d3a2b7bfe41">
+        <name>
+          <text>sfl_1583eedb-a89b-4d74-8434-3d3a2b7bfe41</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="2fd1b5f3-fc2d-4c4b-b2b0-49b2f5ebf569"/>
+      </transition>
+      <transition id="sfl_9037a589-5abd-4fba-b418-3a4e33a85a21">
+        <name>
+          <text>sfl_9037a589-5abd-4fba-b418-3a4e33a85a21</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ffc72a01-8526-429c-890b-1ca8fea9c5a6"/>
+      </transition>
+      <transition id="sfl_d6f6ae25-9c89-4112-b07a-e83f6f21bdfc">
+        <name>
+          <text>sfl_d6f6ae25-9c89-4112-b07a-e83f6f21bdfc</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9801001c-ac75-4803-85b9-8242fe14efd6"/>
+      </transition>
+      <transition id="sfl_2a604b97-4bc2-4b6c-ae80-502208ad481d">
+        <name>
+          <text>sfl_2a604b97-4bc2-4b6c-ae80-502208ad481d</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a6b723fc-7b45-40ba-9fd7-8fbc4465ac1e"/>
+      </transition>
+      <transition id="sfl_bd861454-0651-483d-82f3-db40029ac5de">
+        <name>
+          <text>sfl_bd861454-0651-483d-82f3-db40029ac5de</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="312e311f-004b-4da9-9f15-b729d66277fc"/>
+      </transition>
+      <transition id="sfl_6f3dc34b-9da4-431e-a001-c786b9df04ff">
+        <name>
+          <text>sfl_6f3dc34b-9da4-431e-a001-c786b9df04ff</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a8592baf-44a3-408d-964a-92d80a533af0"/>
+      </transition>
+      <transition id="sfl_cf76f1e0-c80a-4b08-883e-da46db2998df">
+        <name>
+          <text>sfl_cf76f1e0-c80a-4b08-883e-da46db2998df</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="87c045a9-b4d0-4c2e-a18d-b754b8ff2eb3"/>
+      </transition>
+      <transition id="sfl_b116169b-393b-4cdd-8be9-f39fe0d7c0db">
+        <name>
+          <text>sfl_b116169b-393b-4cdd-8be9-f39fe0d7c0db</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="2a243686-c15e-47dc-b246-a63fc07d4604"/>
+      </transition>
+      <transition id="sfl_2bb16dfb-78d0-48e7-88dc-389e5e2285da">
+        <name>
+          <text>sfl_2bb16dfb-78d0-48e7-88dc-389e5e2285da</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9fb7fbf2-e540-4104-90a0-be7c05d13746"/>
+      </transition>
+      <transition id="CODE NOK">
+        <name>
+          <text>CODE NOK</text>
+        </name>
+      </transition>
+      <transition id="sfl_3ad1e406-9ded-4307-9890-d95af40fdce3">
+        <name>
+          <text>sfl_3ad1e406-9ded-4307-9890-d95af40fdce3</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ba3812d5-fbf8-4575-8783-e6972a24ed05"/>
+      </transition>
+      <transition id="sfl_89607ff7-3752-4785-ae39-ffd2a3de594d">
+        <name>
+          <text>sfl_89607ff7-3752-4785-ae39-ffd2a3de594d</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="095cb070-9558-4073-abe5-8b33a5356529"/>
+      </transition>
+      <transition id="sfl_f7096dbb-4c3e-4cc1-a059-19e7831e48ec">
+        <name>
+          <text>sfl_f7096dbb-4c3e-4cc1-a059-19e7831e48ec</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c3c0021a-52df-42f2-a97d-c94cbca23615"/>
+      </transition>
+      <transition id="sfl_77c238d9-b3ae-487e-a3ea-470e79ceb32a">
+        <name>
+          <text>sfl_77c238d9-b3ae-487e-a3ea-470e79ceb32a</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="8212c8ae-c9e4-4cd6-a079-a9c2e1f66bb5"/>
+      </transition>
+      <transition id="sfl_d5fcb2cb-dffd-4cef-8641-2f068ad276bd">
+        <name>
+          <text>sfl_d5fcb2cb-dffd-4cef-8641-2f068ad276bd</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="46ec472b-d185-4cbd-a1f4-4cb2ec7e8078"/>
+      </transition>
+      <transition id="EMPTY">
+        <name>
+          <text>EMPTY</text>
+        </name>
+      </transition>
+      <transition id="BILLED">
+        <name>
+          <text>BILLED</text>
+        </name>
+      </transition>
+      <transition id="sfl_e9f0cd99-28dc-4f40-936b-e63b2221de47">
+        <name>
+          <text>sfl_e9f0cd99-28dc-4f40-936b-e63b2221de47</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="17454bbc-9672-4cc3-8374-1fe85fee0572"/>
+      </transition>
+      <transition id="sfl_99b39504-56e3-4be8-a1e1-d06c9c40868e">
+        <name>
+          <text>sfl_99b39504-56e3-4be8-a1e1-d06c9c40868e</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6c4b5c29-9d80-443c-a53f-4b676ac4cfae"/>
+      </transition>
+      <transition id="sfl_767c44e1-d101-40bc-b539-3722058e7a9a">
+        <name>
+          <text>sfl_767c44e1-d101-40bc-b539-3722058e7a9a</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0e06fb4c-d4f3-497c-9ba7-0ffeb0f0aee6"/>
+      </transition>
+      <transition id="STORNO">
+        <name>
+          <text>STORNO</text>
+        </name>
+      </transition>
+      <transition id="REJECT">
+        <name>
+          <text>REJECT</text>
+        </name>
+      </transition>
+      <transition id="sfl_6c3966c9-f143-4386-b7a9-e1386ffb66ee">
+        <name>
+          <text>sfl_6c3966c9-f143-4386-b7a9-e1386ffb66ee</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a22b70dc-1a8c-488d-9265-17b655edd727"/>
+      </transition>
+      <transition id="JOIN-PAT">
+        <name>
+          <text>JOIN-PAT</text>
+        </name>
+      </transition>
+      <transition id="FIN">
+        <name>
+          <text>FIN</text>
+        </name>
+      </transition>
+      <transition id="sfl_c3e5ad08-5d04-41c8-b0a9-80cb110706c8">
+        <name>
+          <text>sfl_c3e5ad08-5d04-41c8-b0a9-80cb110706c8</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ef961260-857c-4149-816c-6d41758bae16"/>
+      </transition>
+      <transition id="sfl_13769b50-ab36-48ff-ab76-948a5c1a0515">
+        <name>
+          <text>sfl_13769b50-ab36-48ff-ab76-948a5c1a0515</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="acd4121d-99f3-4d91-8a3f-f7920f406ba3"/>
+      </transition>
+      <transition id="sfl_518fdf67-3925-411c-8761-6b06160c6e1f">
+        <name>
+          <text>sfl_518fdf67-3925-411c-8761-6b06160c6e1f</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1bd35def-744e-48af-9902-0e22e74ce8f0"/>
+      </transition>
+      <transition id="sfl_39f9d9e9-b5bc-4d1c-9552-fd1a60a1afff">
+        <name>
+          <text>sfl_39f9d9e9-b5bc-4d1c-9552-fd1a60a1afff</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="bdf46d56-83ba-4c1f-8316-984506911761"/>
+      </transition>
+      <transition id="DELETE">
+        <name>
+          <text>DELETE</text>
+        </name>
+      </transition>
+      <transition id="sfl_60f5a72e-8e8e-4523-8ca3-759f900137a5">
+        <name>
+          <text>sfl_60f5a72e-8e8e-4523-8ca3-759f900137a5</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9c032150-8d11-4eb8-9b84-99ca0dab6288"/>
+      </transition>
+      <transition id="sfl_cbf627b8-8aef-4ae8-b6f9-a742243b1166">
+        <name>
+          <text>sfl_cbf627b8-8aef-4ae8-b6f9-a742243b1166</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="fac1444f-8d0e-4fc8-982b-4ffc4df170f8"/>
+      </transition>
+      <transition id="sfl_26c9e73d-5ce2-4db9-a1b6-10a89330f828">
+        <name>
+          <text>sfl_26c9e73d-5ce2-4db9-a1b6-10a89330f828</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="93ceac07-5e60-43d9-b213-b3b5e8295501"/>
+      </transition>
+      <transition id="sfl_40af87fc-78c3-480d-83df-71b06ce65efe">
+        <name>
+          <text>sfl_40af87fc-78c3-480d-83df-71b06ce65efe</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="670749d2-055b-4a12-bd22-be94ee91f1f0"/>
+      </transition>
+      <transition id="sfl_0f1364df-9fa4-4d7f-af8e-022176d88fac">
+        <name>
+          <text>sfl_0f1364df-9fa4-4d7f-af8e-022176d88fac</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3b326ce5-113b-45a3-8a86-54efc8e8a508"/>
+      </transition>
+      <transition id="RELEASE">
+        <name>
+          <text>RELEASE</text>
+        </name>
+      </transition>
+      <transition id="e420f79f-b957-40a3-9d14-53ad8a10e0a1">
+        <name>
+          <text>e420f79f-b957-40a3-9d14-53ad8a10e0a1</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a4f3620e-7bf5-42fe-8235-e08c425c57e5"/>
+      </transition>
+      <transition id="SET STATUS">
+        <name>
+          <text>SET STATUS</text>
+        </name>
+      </transition>
+      <transition id="sfl_f93296b0-2a33-4605-b037-f883f1d7239d">
+        <name>
+          <text>sfl_f93296b0-2a33-4605-b037-f883f1d7239d</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1eb07b0a-2f16-4932-ba00-9e507fd919bc"/>
+      </transition>
+      <transition id="sfl_133e1168-00e0-4272-85c5-8dc7c0dd3e78">
+        <name>
+          <text>sfl_133e1168-00e0-4272-85c5-8dc7c0dd3e78</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="26c9bb5d-a77b-4b06-9c49-bc934b07baa1"/>
+      </transition>
+      <arc id="133803965718544" source="exi_NEW__loop_split" target="sfl_66ab9fd3-6b65-4779-82dc-5b567da6368a"/>
+      <arc id="133803965710544" source="exi_JOIN-PAT__loop_split" target="sfl_31aa9710-681f-44b2-9295-0d66900c1acc"/>
+      <arc id="133803965311056" source="exi_NEW__loop_split" target="sfl_b169f4e1-3cc8-4e33-855e-6803fcaf984c"/>
+      <arc id="133804026953808" source="sfl_767c44e1-d101-40bc-b539-3722058e7a9a" target="ent_REJECT__loop_join"/>
+      <arc id="133804027025488" source="exi_RELEASE__loop_split" target="sfl_80f4c330-88a4-4c45-98fe-b88a22a0e87e"/>
+      <arc id="133804026957008" source="sfl_d4be5c8b-5518-442f-9edb-af041da66e58" target="ent_CODE OK__loop_join"/>
+      <arc id="133804028897424" source="exi_RELEASE__loop_split" target="sfl_2bb16dfb-78d0-48e7-88dc-389e5e2285da"/>
+      <arc id="133804028893328" source="exi_FIN__loop_split" target="sfl_682dae78-f00c-4ec3-9fb5-4212800e9c07"/>
+      <arc id="133803965573392" source="CODE OK" target="exi_CODE OK__loop_split"/>
+      <arc id="133803965698256" source="exi_RELEASE__loop_split" target="sfl_518fdf67-3925-411c-8761-6b06160c6e1f"/>
+      <arc id="133803965702352" source="exi_NEW__loop_split" target="sfl_77c238d9-b3ae-487e-a3ea-470e79ceb32a"/>
+      <arc id="133804028899536" source="exi_DELETE__loop_split" target="sfl_725b2c87-a512-4577-90a2-aa73d4b835a1"/>
+      <arc id="133804027029776" source="exi_SET STATUS__loop_split" target="sfl_bb34d541-39e6-4643-b0cc-f477cdd0a2a7"/>
+      <arc id="133803965655312" source="exi_RELEASE__loop_split" target="sfl_d4be5c8b-5518-442f-9edb-af041da66e58"/>
+      <arc id="133803965466896" source="source" target="e420f79f-b957-40a3-9d14-53ad8a10e0a1"/>
+      <arc id="133803965567248" source="sfl_e9f0cd99-28dc-4f40-936b-e63b2221de47" target="ent_RELEASE__loop_join"/>
+      <arc id="133803965650768" source="exi_CODE OK__loop_split" target="sfl_6f3dc34b-9da4-431e-a001-c786b9df04ff"/>
+      <arc id="133804026966352" source="MANUAL" target="exi_MANUAL__loop_split"/>
+      <arc id="133804026960208" source="sfl_bd861454-0651-483d-82f3-db40029ac5de" target="ent_JOIN-PAT__loop_join"/>
+      <arc id="133804026964304" source="sfl_77c238d9-b3ae-487e-a3ea-470e79ceb32a" target="ent_FIN__loop_join"/>
+      <arc id="133803965575504" source="ent_NEW__loop_join" target="NEW"/>
+      <arc id="133804027027856" source="exi_REOPEN__loop_split" target="sfl_26c9e73d-5ce2-4db9-a1b6-10a89330f828"/>
+      <arc id="133804026963984" source="ZDBC_BEHAN" target="ent_BILLED__loop_join"/>
+      <arc id="133803965575568" source="DELETE" target="exi_DELETE__loop_split"/>
+      <arc id="133803965563280" source="sfl_99b39504-56e3-4be8-a1e1-d06c9c40868e" target="ent_REJECT__loop_join"/>
+      <arc id="133804026966416" source="sfl_39f9d9e9-b5bc-4d1c-9552-fd1a60a1afff" target="ent_REOPEN__loop_join"/>
+      <arc id="133803965571536" source="sfl_f7096dbb-4c3e-4cc1-a059-19e7831e48ec" target="ent_CODE NOK__loop_join"/>
+      <arc id="133803965647312" source="exi_BILLED__loop_split" target="sfl_f93296b0-2a33-4605-b037-f883f1d7239d"/>
+      <arc id="133804026966032" source="sfl_a08694a2-3dfa-4d8f-8259-d4012448e25c" target="ent_BILLED__loop_join"/>
+      <arc id="133803965696528" source="exi_STORNO__loop_split" target="sfl_767c44e1-d101-40bc-b539-3722058e7a9a"/>
+      <arc id="133803965573648" source="RELEASE" target="exi_RELEASE__loop_split"/>
+      <arc id="133803965567504" source="exi_RELEASE__loop_split" target="ZDBC_BEHAN"/>
+      <arc id="133804027126288" source="exi_STORNO__loop_split" target="sfl_133e1168-00e0-4272-85c5-8dc7c0dd3e78"/>
+      <arc id="133804027123984" source="exi_CODE NOK__loop_split" target="sfl_3ca6b9fd-45a9-4123-a72b-184ea90b8e36"/>
+      <arc id="133803965577808" source="sfl_d6f6ae25-9c89-4112-b07a-e83f6f21bdfc" target="ent_REOPEN__loop_join"/>
+      <arc id="133803965565520" source="CODE NOK" target="exi_CODE NOK__loop_split"/>
+      <arc id="133803965647440" source="exi_NEW__loop_split" target="sfl_40af87fc-78c3-480d-83df-71b06ce65efe"/>
+      <arc id="133803965313680" source="exi_BILLED__loop_split" target="sfl_4d5559a4-1d3e-4c1a-983a-f8a36821a9f7"/>
+      <arc id="133803965563536" source="sfl_c3e5ad08-5d04-41c8-b0a9-80cb110706c8" target="ent_FIN__loop_join"/>
+      <arc id="133803965569680" source="sfl_60f5a72e-8e8e-4523-8ca3-759f900137a5" target="ent_CHANGE DIAGN__loop_join"/>
+      <arc id="133803965719632" source="exi_DELETE__loop_split" target="sfl_1583eedb-a89b-4d74-8434-3d3a2b7bfe41"/>
+      <arc id="133803965724112" source="exi_MANUAL__loop_split" target="sfl_2a604b97-4bc2-4b6c-ae80-502208ad481d"/>
+      <arc id="133804027132624" source="exi_REJECT__loop_split" target="sfl_13769b50-ab36-48ff-ab76-948a5c1a0515"/>
+      <arc id="133804027119952" source="exi_CODE OK__loop_split" target="sfl_24d26c2f-feb0-4cd3-af19-fef4d4c4120e"/>
+      <arc id="133803965721680" source="exi_CODE NOK__loop_split" target="sfl_f7096dbb-4c3e-4cc1-a059-19e7831e48ec"/>
+      <arc id="133804026966800" source="sfl_1583eedb-a89b-4d74-8434-3d3a2b7bfe41" target="ent_DELETE__loop_join"/>
+      <arc id="133803965567760" source="CHANGE END" target="ent_FIN__loop_join"/>
+      <arc id="133803965724944" source="exi_MANUAL__loop_split" target="sfl_46c154ce-fec2-4c0d-ba0a-f474d1ae831c"/>
+      <arc id="133803965722512" source="exi_REJECT__loop_split" target="sfl_9037a589-5abd-4fba-b418-3a4e33a85a21"/>
+      <arc id="133804026966864" source="sfl_6c3966c9-f143-4386-b7a9-e1386ffb66ee" target="ent_BILLED__loop_join"/>
+      <arc id="133804027128528" source="exi_CODE OK__loop_split" target="sfl_d6f6ae25-9c89-4112-b07a-e83f6f21bdfc"/>
+      <arc id="133803965303696" source="exi_NEW__loop_split" target="sfl_b116169b-393b-4cdd-8be9-f39fe0d7c0db"/>
+      <arc id="133803965574032" source="ent_CHANGE DIAGN__loop_join" target="CHANGE DIAGN"/>
+      <arc id="133803965565840" source="exi_RELEASE__loop_split" target="CODE ERROR"/>
+      <arc id="133803965571984" source="STORNO" target="exi_STORNO__loop_split"/>
+      <arc id="133803965578128" source="sfl_133e1168-00e0-4272-85c5-8dc7c0dd3e78" target="ent_STORNO__loop_join"/>
+      <arc id="133803965569936" source="sfl_2a604b97-4bc2-4b6c-ae80-502208ad481d" target="ent_MANUAL__loop_join"/>
+      <arc id="133803965574096" source="xor_14" target="sink"/>
+      <arc id="133803965572048" source="sfl_6f3dc34b-9da4-431e-a001-c786b9df04ff" target="ent_xor_14"/>
+      <arc id="133804026956752" source="sfl_80f4c330-88a4-4c45-98fe-b88a22a0e87e" target="ent_CODE NOK__loop_join"/>
+      <arc id="133803965565904" source="SET STATUS" target="exi_SET STATUS__loop_split"/>
+      <arc id="133803965303824" source="exi_CODE OK__loop_split" target="sfl_cf76f1e0-c80a-4b08-883e-da46db2998df"/>
+      <arc id="133804026958864" source="sfl_9037a589-5abd-4fba-b418-3a4e33a85a21" target="ent_REOPEN__loop_join"/>
+      <arc id="133804026954768" source="sfl_4d5559a4-1d3e-4c1a-983a-f8a36821a9f7" target="ent_xor_14"/>
+      <arc id="133803965701200" source="exi_CODE NOK__loop_split" target="sfl_3ad1e406-9ded-4307-9890-d95af40fdce3"/>
+      <arc id="133803965574224" source="ent_STORNO__loop_join" target="STORNO"/>
+      <arc id="133803965576336" source="sfl_27cc7a8d-240b-44a6-898c-4297cc513eda" target="ent_DELETE__loop_join"/>
+      <arc id="133803965564048" source="BILLED" target="exi_BILLED__loop_split"/>
+      <arc id="133803965306000" source="exi_FIN__loop_split" target="sfl_e9f0cd99-28dc-4f40-936b-e63b2221de47"/>
+      <arc id="133804026967184" source="sfl_b169f4e1-3cc8-4e33-855e-6803fcaf984c" target="ent_xor_14"/>
+      <arc id="133803965724624" source="sfl_cdae675b-2988-42bc-86d7-973454ef6712" target="ent_JOIN-PAT__loop_join"/>
+      <arc id="133804026959056" source="ent_MANUAL__loop_join" target="MANUAL"/>
+      <arc id="133803965568208" source="sfl_66ab9fd3-6b65-4779-82dc-5b567da6368a" target="ent_CHANGE DIAGN__loop_join"/>
+      <arc id="133803965574352" source="ent_REOPEN__loop_join" target="REOPEN"/>
+      <arc id="133803965654224" source="exi_CODE NOK__loop_split" target="sfl_a08694a2-3dfa-4d8f-8259-d4012448e25c"/>
+      <arc id="133803965566160" source="sfl_518fdf67-3925-411c-8761-6b06160c6e1f" target="ent_BILLED__loop_join"/>
+      <arc id="133803965573200" source="ent_DELETE__loop_join" target="DELETE"/>
+      <arc id="133804026961104" source="sfl_725b2c87-a512-4577-90a2-aa73d4b835a1" target="ent_xor_14"/>
+      <arc id="133803965564176" source="ent_FIN__loop_join" target="FIN"/>
+      <arc id="133803965655440" source="exi_JOIN-PAT__loop_split" target="sfl_bd861454-0651-483d-82f3-db40029ac5de"/>
+      <arc id="133804027121296" source="exi_CODE OK__loop_split" target="sfl_d5fcb2cb-dffd-4cef-8641-2f068ad276bd"/>
+      <arc id="133804028902736" source="exi_xor_3" target="sfl_27cc7a8d-240b-44a6-898c-4297cc513eda"/>
+      <arc id="133803965566288" source="sfl_3ad1e406-9ded-4307-9890-d95af40fdce3" target="ent_SET STATUS__loop_join"/>
+      <arc id="133803965478224" source="ent_xor_14" target="xor_14"/>
+      <arc id="133803965567120" source="REJECT" target="exi_REJECT__loop_split"/>
+      <arc id="133803965711632" source="exi_FIN__loop_split" target="sfl_b713bfc0-451f-4586-a180-4dfc0c06718c"/>
+      <arc id="133804027026832" source="exi_REOPEN__loop_split" target="sfl_0f1364df-9fa4-4d7f-af8e-022176d88fac"/>
+      <arc id="133803965569168" source="sfl_31aa9710-681f-44b2-9295-0d66900c1acc" target="ent_xor_14"/>
+      <arc id="133803965574544" source="ent_BILLED__loop_join" target="BILLED"/>
+      <arc id="133804026955152" source="sfl_26c9e73d-5ce2-4db9-a1b6-10a89330f828" target="ent_xor_3"/>
+      <arc id="133803965566416" source="sfl_40af87fc-78c3-480d-83df-71b06ce65efe" target="ent_NEW__loop_join"/>
+      <arc id="133804026957264" source="sfl_cf76f1e0-c80a-4b08-883e-da46db2998df" target="ent_MANUAL__loop_join"/>
+      <arc id="133803965576656" source="REOPEN" target="exi_REOPEN__loop_split"/>
+      <arc id="133804026961360" source="sfl_46c154ce-fec2-4c0d-ba0a-f474d1ae831c" target="ent_xor_14"/>
+      <arc id="133804026961424" source="EMPTY" target="ent_xor_14"/>
+      <arc id="133803965572624" source="ent_RELEASE__loop_join" target="RELEASE"/>
+      <arc id="133804026957712" source="sfl_cbf627b8-8aef-4ae8-b6f9-a742243b1166" target="ent_xor_3"/>
+      <arc id="133804026963536" source="sfl_b713bfc0-451f-4586-a180-4dfc0c06718c" target="ent_FIN__loop_join"/>
+      <arc id="133803965564496" source="sfl_0f1364df-9fa4-4d7f-af8e-022176d88fac" target="ent_REOPEN__loop_join"/>
+      <arc id="133803965575312" source="ent_JOIN-PAT__loop_join" target="JOIN-PAT"/>
+      <arc id="133804026963600" source="sfl_3ca6b9fd-45a9-4123-a72b-184ea90b8e36" target="ent_CODE OK__loop_join"/>
+      <arc id="133803965568656" source="sfl_b116169b-393b-4cdd-8be9-f39fe0d7c0db" target="ent_DELETE__loop_join"/>
+      <arc id="133804027023056" source="exi_xor_3" target="sfl_c3e5ad08-5d04-41c8-b0a9-80cb110706c8"/>
+      <arc id="133804028817104" source="xor_3" target="exi_xor_3"/>
+      <arc id="133803965570768" source="exi_NEW__loop_split" target="CHANGE END"/>
+      <arc id="133803965574864" source="ent_CODE OK__loop_join" target="CODE OK"/>
+      <arc id="133804026965712" source="CODE ERROR" target="ent_REOPEN__loop_join"/>
+      <arc id="133803965658832" source="exi_SET STATUS__loop_split" target="sfl_89607ff7-3752-4785-ae39-ffd2a3de594d"/>
+      <arc id="133803965566800" source="sfl_682dae78-f00c-4ec3-9fb5-4212800e9c07" target="ent_xor_14"/>
+      <arc id="133803965572880" source="sfl_f93296b0-2a33-4605-b037-f883f1d7239d" target="ent_STORNO__loop_join"/>
+      <arc id="133803965570832" source="NEW" target="exi_NEW__loop_split"/>
+      <arc id="133803965579024" source="ent_SET STATUS__loop_join" target="SET STATUS"/>
+      <arc id="133803965722704" source="exi_CODE NOK__loop_split" target="sfl_39f9d9e9-b5bc-4d1c-9552-fd1a60a1afff"/>
+      <arc id="133804027035472" source="exi_NEW__loop_split" target="sfl_cdae675b-2988-42bc-86d7-973454ef6712"/>
+      <arc id="133803965574992" source="ent_CODE NOK__loop_join" target="CODE NOK"/>
+      <arc id="133803965579088" source="JOIN-PAT" target="exi_JOIN-PAT__loop_split"/>
+      <arc id="133803965568848" source="CHANGE DIAGN" target="exi_CHANGE DIAGN__loop_split"/>
+      <arc id="133803965699920" source="exi_CHANGE DIAGN__loop_split" target="sfl_cbf627b8-8aef-4ae8-b6f9-a742243b1166"/>
+      <arc id="133803965572944" source="FIN" target="exi_FIN__loop_split"/>
+      <arc id="133803965564752" source="exi_CODE NOK__loop_split" target="EMPTY"/>
+      <arc id="133803965722320" source="sfl_13769b50-ab36-48ff-ab76-948a5c1a0515" target="ent_BILLED__loop_join"/>
+      <arc id="133804026963856" source="sfl_24d26c2f-feb0-4cd3-af19-fef4d4c4120e" target="ent_CODE OK__loop_join"/>
+      <arc id="133803965566864" source="ent_REJECT__loop_join" target="REJECT"/>
+      <arc id="133803965579152" source="sfl_2bb16dfb-78d0-48e7-88dc-389e5e2285da" target="ent_RELEASE__loop_join"/>
+      <arc id="133803965577104" source="sfl_89607ff7-3752-4785-ae39-ffd2a3de594d" target="ent_SET STATUS__loop_join"/>
+      <arc id="133803965575376" source="sfl_d5fcb2cb-dffd-4cef-8641-2f068ad276bd" target="ent_BILLED__loop_join"/>
+      <arc id="133804028817296" source="ent_xor_3" target="xor_3"/>
+      <arc id="133803965315024" source="exi_REJECT__loop_split" target="sfl_99b39504-56e3-4be8-a1e1-d06c9c40868e"/>
+      <arc id="133804026968016" source="e420f79f-b957-40a3-9d14-53ad8a10e0a1" target="ent_NEW__loop_join"/>
+      <arc id="133803965573072" source="sfl_bb34d541-39e6-4643-b0cc-f477cdd0a2a7" target="ent_xor_14"/>
+      <arc id="133803965708496" source="exi_CHANGE DIAGN__loop_split" target="sfl_60f5a72e-8e8e-4523-8ca3-759f900137a5"/>
+      <arc id="133804028888464" source="exi_BILLED__loop_split" target="sfl_6c3966c9-f143-4386-b7a9-e1386ffb66ee"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="sink">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>

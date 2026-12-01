@@ -1,0 +1,237 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text></text>
+    </name>
+    <page id="n0">
+      <place id="exi_xor_1">
+        <name>
+          <text>exi_xor_1</text>
+        </name>
+      </place>
+      <place id="exi_xor_5">
+        <name>
+          <text>exi_xor_5</text>
+        </name>
+      </place>
+      <place id="ent_or_7">
+        <name>
+          <text>ent_or_7</text>
+        </name>
+      </place>
+      <place id="ent_Payment__loop_join">
+        <name>
+          <text>ent_Payment__loop_join</text>
+        </name>
+      </place>
+      <place id="ent_Notify Result Appeal to Offender">
+        <name>
+          <text>ent_Notify Result Appeal to Offender</text>
+        </name>
+      </place>
+      <place id="exi_Payment__loop_split">
+        <name>
+          <text>exi_Payment__loop_split</text>
+        </name>
+      </place>
+      <place id="exi_xor_2">
+        <name>
+          <text>exi_xor_2</text>
+        </name>
+      </place>
+      <place id="source">
+        <name>
+          <text>source</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="ent_xor_6">
+        <name>
+          <text>ent_xor_6</text>
+        </name>
+      </place>
+      <place id="exi_xor_3">
+        <name>
+          <text>exi_xor_3</text>
+        </name>
+      </place>
+      <place id="exi_xor_4">
+        <name>
+          <text>exi_xor_4</text>
+        </name>
+      </place>
+      <place id="sink">
+        <name>
+          <text>sink</text>
+        </name>
+      </place>
+      <transition id="Send Appeal to Prefecture">
+        <name>
+          <text>Send Appeal to Prefecture</text>
+        </name>
+      </transition>
+      <transition id="Create Fine">
+        <name>
+          <text>Create Fine</text>
+        </name>
+      </transition>
+      <transition id="Insert Date Appeal to Prefecture">
+        <name>
+          <text>Insert Date Appeal to Prefecture</text>
+        </name>
+      </transition>
+      <transition id="Add penalty">
+        <name>
+          <text>Add penalty</text>
+        </name>
+      </transition>
+      <transition id="sfl_a56ea724-dee8-41d6-9713-ab6a28549c2b">
+        <name>
+          <text>sfl_a56ea724-dee8-41d6-9713-ab6a28549c2b</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="44c57492-b6ca-4cb1-8dcd-2b3a74ff76b6"/>
+      </transition>
+      <transition id="Appeal to Judge">
+        <name>
+          <text>Appeal to Judge</text>
+        </name>
+      </transition>
+      <transition id="Receive Result Appeal from Prefecture">
+        <name>
+          <text>Receive Result Appeal from Prefecture</text>
+        </name>
+      </transition>
+      <transition id="Insert Fine Notification">
+        <name>
+          <text>Insert Fine Notification</text>
+        </name>
+      </transition>
+      <transition id="sfl_b23175b4-0f67-4eaa-bf51-4e12328bbea9">
+        <name>
+          <text>sfl_b23175b4-0f67-4eaa-bf51-4e12328bbea9</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="91601340-8289-48ae-9639-01fc309485de"/>
+      </transition>
+      <transition id="sfl_3e831645-efa6-431d-a27a-a868d2c53d66">
+        <name>
+          <text>sfl_3e831645-efa6-431d-a27a-a868d2c53d66</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5a2cbfbf-d44b-45bb-8461-94e48e432892"/>
+      </transition>
+      <transition id="Notify Result Appeal to Offender">
+        <name>
+          <text>Notify Result Appeal to Offender</text>
+        </name>
+      </transition>
+      <transition id="sfl_2186ceb5-3747-4e6f-b0a6-394307620e7f">
+        <name>
+          <text>sfl_2186ceb5-3747-4e6f-b0a6-394307620e7f</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9f6487a7-f25b-46aa-afd2-890746caeb60"/>
+      </transition>
+      <transition id="Send for Credit Collection">
+        <name>
+          <text>Send for Credit Collection</text>
+        </name>
+      </transition>
+      <transition id="Send Fine">
+        <name>
+          <text>Send Fine</text>
+        </name>
+      </transition>
+      <transition id="Payment">
+        <name>
+          <text>Payment</text>
+        </name>
+      </transition>
+      <transition id="sfl_f8c4ad3b-be96-479a-a3a8-5c09174a0d2f">
+        <name>
+          <text>sfl_f8c4ad3b-be96-479a-a3a8-5c09174a0d2f</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9d1fed0c-fceb-4ec2-b6cc-5a8e200cba21"/>
+      </transition>
+      <transition id="sfl_c362c76e-5e9e-4d7f-b597-4fdbbe89cb32">
+        <name>
+          <text>sfl_c362c76e-5e9e-4d7f-b597-4fdbbe89cb32</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="086fefef-d334-419f-83c1-6081f7776ee5"/>
+      </transition>
+      <transition id="sfl_c54b8a29-1ae1-425c-ab78-075d222b7295">
+        <name>
+          <text>sfl_c54b8a29-1ae1-425c-ab78-075d222b7295</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="cb070d43-8c03-4572-943b-1e91f8d4d577"/>
+      </transition>
+      <transition id="or_7">
+        <name>
+          <text>or_7</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="209f6017-8bff-46f2-a359-a2941685ebd9"/>
+      </transition>
+      <transition id="sfl_2ff11826-b298-4a31-b08c-22d935174c2f">
+        <name>
+          <text>sfl_2ff11826-b298-4a31-b08c-22d935174c2f</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5c873af2-1ca3-46e5-9022-45a0e257eef1"/>
+      </transition>
+      <transition id="sfl_9f467885-324c-4c0a-8cf2-44be5bdbc3f7">
+        <name>
+          <text>sfl_9f467885-324c-4c0a-8cf2-44be5bdbc3f7</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="23078081-588e-402e-9b86-9b7003b36c37"/>
+      </transition>
+      <arc id="135605281917456" source="ent_Notify Result Appeal to Offender" target="Notify Result Appeal to Offender"/>
+      <arc id="135605364612624" source="sfl_9f467885-324c-4c0a-8cf2-44be5bdbc3f7" target="ent_Payment__loop_join"/>
+      <arc id="135605364616208" source="exi_xor_3" target="Insert Date Appeal to Prefecture"/>
+      <arc id="135605364619280" source="exi_xor_5" target="Receive Result Appeal from Prefecture"/>
+      <arc id="135605366357520" source="exi_xor_2" target="sfl_c54b8a29-1ae1-425c-ab78-075d222b7295"/>
+      <arc id="135605364614736" source="Insert Date Appeal to Prefecture" target="ent_xor_6"/>
+      <arc id="135605282220624" source="exi_xor_2" target="sfl_f8c4ad3b-be96-479a-a3a8-5c09174a0d2f"/>
+      <arc id="135605364608080" source="sfl_2186ceb5-3747-4e6f-b0a6-394307620e7f" target="ent_Payment__loop_join"/>
+      <arc id="135605364620944" source="exi_xor_3" target="Appeal to Judge"/>
+      <arc id="135605364613776" source="sfl_c362c76e-5e9e-4d7f-b597-4fdbbe89cb32" target="ent_or_7"/>
+      <arc id="135605364618384" source="ent_Payment__loop_join" target="Payment"/>
+      <arc id="135605282213584" source="ent_or_7" target="or_7"/>
+      <arc id="135605366350544" source="exi_xor_4" target="sfl_2ff11826-b298-4a31-b08c-22d935174c2f"/>
+      <arc id="135605366343376" source="exi_xor_1" target="sfl_2186ceb5-3747-4e6f-b0a6-394307620e7f"/>
+      <arc id="135605364617936" source="sfl_f8c4ad3b-be96-479a-a3a8-5c09174a0d2f" target="ent_or_7"/>
+      <arc id="135605364614864" source="exi_xor_4" target="Send for Credit Collection"/>
+      <arc id="135605366351952" source="exi_Payment__loop_split" target="sfl_c362c76e-5e9e-4d7f-b597-4fdbbe89cb32"/>
+      <arc id="135605364617488" source="exi_xor_4" target="Send Appeal to Prefecture"/>
+      <arc id="135605282224592" source="exi_xor_3" target="sfl_a56ea724-dee8-41d6-9713-ab6a28549c2b"/>
+      <arc id="135605364605712" source="Insert Fine Notification" target="exi_xor_3"/>
+      <arc id="135605364608272" source="Receive Result Appeal from Prefecture" target="ent_Notify Result Appeal to Offender"/>
+      <arc id="135605364616976" source="sfl_3e831645-efa6-431d-a27a-a868d2c53d66" target="ent_or_7"/>
+      <arc id="135605364620560" source="Send Appeal to Prefecture" target="exi_xor_5"/>
+      <arc id="135605364610832" source="sfl_2ff11826-b298-4a31-b08c-22d935174c2f" target="ent_Payment__loop_join"/>
+      <arc id="135605364617296" source="or_7" target="sink"/>
+      <arc id="135605364612368" source="exi_xor_2" target="Insert Fine Notification"/>
+      <arc id="135605364609296" source="Send for Credit Collection" target="ent_or_7"/>
+      <arc id="135605282197840" source="exi_Payment__loop_split" target="sfl_9f467885-324c-4c0a-8cf2-44be5bdbc3f7"/>
+      <arc id="135605364607120" source="Appeal to Judge" target="ent_xor_6"/>
+      <arc id="135605364609360" source="sfl_b23175b4-0f67-4eaa-bf51-4e12328bbea9" target="ent_Payment__loop_join"/>
+      <arc id="135605364620624" source="exi_xor_1" target="Send Fine"/>
+      <arc id="135605364613136" source="Notify Result Appeal to Offender" target="ent_Payment__loop_join"/>
+      <arc id="135605364605200" source="Send Fine" target="exi_xor_2"/>
+      <arc id="135605366348176" source="exi_xor_3" target="sfl_b23175b4-0f67-4eaa-bf51-4e12328bbea9"/>
+      <arc id="135605364615568" source="ent_xor_6" target="Add penalty"/>
+      <arc id="135605364609936" source="sfl_c54b8a29-1ae1-425c-ab78-075d222b7295" target="ent_Payment__loop_join"/>
+      <arc id="135605364617424" source="Add penalty" target="exi_xor_4"/>
+      <arc id="135605364619664" source="Create Fine" target="exi_xor_1"/>
+      <arc id="135605364617232" source="Payment" target="exi_Payment__loop_split"/>
+      <arc id="135605364621264" source="source" target="Create Fine"/>
+      <arc id="135605364612048" source="sfl_a56ea724-dee8-41d6-9713-ab6a28549c2b" target="ent_xor_6"/>
+      <arc id="135605282193808" source="exi_xor_5" target="sfl_3e831645-efa6-431d-a27a-a868d2c53d66"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="sink">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>

@@ -1,0 +1,859 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text></text>
+    </name>
+    <page id="n0">
+      <place id="intplace_Release A">
+        <name>
+          <text>intplace_Release A</text>
+        </name>
+      </place>
+      <place id="splace_in_CRP_ER Sepsis Triage">
+        <name>
+          <text>splace_in_CRP_ER Sepsis Triage</text>
+        </name>
+      </place>
+      <place id="pre_ER Triage">
+        <name>
+          <text>pre_ER Triage</text>
+        </name>
+      </place>
+      <place id="source0">
+        <name>
+          <text>source0</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="splace_in_LacticAcid_ER Sepsis Triage">
+        <name>
+          <text>splace_in_LacticAcid_ER Sepsis Triage</text>
+        </name>
+      </place>
+      <place id="splace_in_IV Antibiotics_ER Sepsis Triage">
+        <name>
+          <text>splace_in_IV Antibiotics_ER Sepsis Triage</text>
+        </name>
+      </place>
+      <place id="intplace_IV Liquid">
+        <name>
+          <text>intplace_IV Liquid</text>
+        </name>
+      </place>
+      <place id="splace_in_Leucocytes_ER Triage">
+        <name>
+          <text>splace_in_Leucocytes_ER Triage</text>
+        </name>
+      </place>
+      <place id="splace_in_IV Liquid_ER Sepsis Triage">
+        <name>
+          <text>splace_in_IV Liquid_ER Sepsis Triage</text>
+        </name>
+      </place>
+      <place id="splace_in_Release B_CRP">
+        <name>
+          <text>splace_in_Release B_CRP</text>
+        </name>
+      </place>
+      <place id="intplace_ER Triage">
+        <name>
+          <text>intplace_ER Triage</text>
+        </name>
+      </place>
+      <place id="splace_in_Release B_IV Liquid">
+        <name>
+          <text>splace_in_Release B_IV Liquid</text>
+        </name>
+      </place>
+      <place id="splace_in_Release B_IV Antibiotics">
+        <name>
+          <text>splace_in_Release B_IV Antibiotics</text>
+        </name>
+      </place>
+      <place id="splace_in_Release A_CRP">
+        <name>
+          <text>splace_in_Release A_CRP</text>
+        </name>
+      </place>
+      <place id="splace_in_Release D_CRP">
+        <name>
+          <text>splace_in_Release D_CRP</text>
+        </name>
+      </place>
+      <place id="splace_in_Admission NC_Admission NC">
+        <name>
+          <text>splace_in_Admission NC_Admission NC</text>
+        </name>
+      </place>
+      <place id="splace_in_IV Liquid_LacticAcid">
+        <name>
+          <text>splace_in_IV Liquid_LacticAcid</text>
+        </name>
+      </place>
+      <place id="intplace_LacticAcid">
+        <name>
+          <text>intplace_LacticAcid</text>
+        </name>
+      </place>
+      <place id="intplace_Release D">
+        <name>
+          <text>intplace_Release D</text>
+        </name>
+      </place>
+      <place id="splace_in_Leucocytes_Leucocytes">
+        <name>
+          <text>splace_in_Leucocytes_Leucocytes</text>
+        </name>
+      </place>
+      <place id="splace_in_Release A_Admission NC">
+        <name>
+          <text>splace_in_Release A_Admission NC</text>
+        </name>
+      </place>
+      <place id="splace_in_Release B_Admission NC">
+        <name>
+          <text>splace_in_Release B_Admission NC</text>
+        </name>
+      </place>
+      <place id="pre_IV Liquid">
+        <name>
+          <text>pre_IV Liquid</text>
+        </name>
+      </place>
+      <place id="splace_in_Release A_Leucocytes">
+        <name>
+          <text>splace_in_Release A_Leucocytes</text>
+        </name>
+      </place>
+      <place id="splace_in_LacticAcid_Admission IC">
+        <name>
+          <text>splace_in_LacticAcid_Admission IC</text>
+        </name>
+      </place>
+      <place id="splace_in_IV Antibiotics_IV Liquid">
+        <name>
+          <text>splace_in_IV Antibiotics_IV Liquid</text>
+        </name>
+      </place>
+      <place id="splace_in_Admission NC_LacticAcid">
+        <name>
+          <text>splace_in_Admission NC_LacticAcid</text>
+        </name>
+      </place>
+      <place id="splace_in_Release C_CRP">
+        <name>
+          <text>splace_in_Release C_CRP</text>
+        </name>
+      </place>
+      <place id="splace_in_IV Liquid_CRP">
+        <name>
+          <text>splace_in_IV Liquid_CRP</text>
+        </name>
+      </place>
+      <place id="pre_ER Sepsis Triage">
+        <name>
+          <text>pre_ER Sepsis Triage</text>
+        </name>
+      </place>
+      <place id="intplace_Release C">
+        <name>
+          <text>intplace_Release C</text>
+        </name>
+      </place>
+      <place id="splace_in_Leucocytes_ER Sepsis Triage">
+        <name>
+          <text>splace_in_Leucocytes_ER Sepsis Triage</text>
+        </name>
+      </place>
+      <place id="sink0">
+        <name>
+          <text>sink0</text>
+        </name>
+      </place>
+      <place id="splace_in_Admission IC_IV Antibiotics">
+        <name>
+          <text>splace_in_Admission IC_IV Antibiotics</text>
+        </name>
+      </place>
+      <place id="pre_LacticAcid">
+        <name>
+          <text>pre_LacticAcid</text>
+        </name>
+      </place>
+      <place id="splace_in_IV Antibiotics_LacticAcid">
+        <name>
+          <text>splace_in_IV Antibiotics_LacticAcid</text>
+        </name>
+      </place>
+      <place id="splace_in_Release B_LacticAcid">
+        <name>
+          <text>splace_in_Release B_LacticAcid</text>
+        </name>
+      </place>
+      <place id="intplace_Leucocytes">
+        <name>
+          <text>intplace_Leucocytes</text>
+        </name>
+      </place>
+      <place id="intplace_Release E">
+        <name>
+          <text>intplace_Release E</text>
+        </name>
+      </place>
+      <place id="splace_in_LacticAcid_LacticAcid">
+        <name>
+          <text>splace_in_LacticAcid_LacticAcid</text>
+        </name>
+      </place>
+      <place id="splace_in_Leucocytes_Admission IC">
+        <name>
+          <text>splace_in_Leucocytes_Admission IC</text>
+        </name>
+      </place>
+      <place id="splace_in_Leucocytes_Admission NC">
+        <name>
+          <text>splace_in_Leucocytes_Admission NC</text>
+        </name>
+      </place>
+      <place id="splace_in_Admission IC_IV Liquid">
+        <name>
+          <text>splace_in_Admission IC_IV Liquid</text>
+        </name>
+      </place>
+      <place id="intplace_CRP">
+        <name>
+          <text>intplace_CRP</text>
+        </name>
+      </place>
+      <place id="intplace_ER Sepsis Triage">
+        <name>
+          <text>intplace_ER Sepsis Triage</text>
+        </name>
+      </place>
+      <place id="pre_CRP">
+        <name>
+          <text>pre_CRP</text>
+        </name>
+      </place>
+      <place id="splace_in_Admission NC_IV Antibiotics">
+        <name>
+          <text>splace_in_Admission NC_IV Antibiotics</text>
+        </name>
+      </place>
+      <place id="splace_in_CRP_CRP">
+        <name>
+          <text>splace_in_CRP_CRP</text>
+        </name>
+      </place>
+      <place id="pre_Return ER">
+        <name>
+          <text>pre_Return ER</text>
+        </name>
+      </place>
+      <place id="intplace_IV Antibiotics">
+        <name>
+          <text>intplace_IV Antibiotics</text>
+        </name>
+      </place>
+      <place id="pre_Leucocytes">
+        <name>
+          <text>pre_Leucocytes</text>
+        </name>
+      </place>
+      <place id="splace_in_Admission NC_IV Liquid">
+        <name>
+          <text>splace_in_Admission NC_IV Liquid</text>
+        </name>
+      </place>
+      <place id="intplace_Admission NC">
+        <name>
+          <text>intplace_Admission NC</text>
+        </name>
+      </place>
+      <place id="splace_in_Admission IC_Admission NC">
+        <name>
+          <text>splace_in_Admission IC_Admission NC</text>
+        </name>
+      </place>
+      <transition id="hid_20">
+        <name>
+          <text>hid_20</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="b2a717cb-990b-4cbb-8786-ccdac0c45f28"/>
+      </transition>
+      <transition id="hid_46">
+        <name>
+          <text>hid_46</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="70e8c79f-46d1-4f36-a8da-2ea2f71f7aee"/>
+      </transition>
+      <transition id="hid_17">
+        <name>
+          <text>hid_17</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c3e3718a-9478-43b6-a9fa-1f4b12eb703b"/>
+      </transition>
+      <transition id="hid_65">
+        <name>
+          <text>hid_65</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d95fc239-bb53-4cba-94f2-310474fa2fd5"/>
+      </transition>
+      <transition id="hid_71">
+        <name>
+          <text>hid_71</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="974f5a5e-448b-46d9-967a-e8a95940d18e"/>
+      </transition>
+      <transition id="hid_76">
+        <name>
+          <text>hid_76</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9aae788d-5a7a-4714-ad16-5a89fd30e357"/>
+      </transition>
+      <transition id="hid_39">
+        <name>
+          <text>hid_39</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c39150ff-62ca-4cda-b6e6-74bd2f5f2327"/>
+      </transition>
+      <transition id="hid_47">
+        <name>
+          <text>hid_47</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5ae1561e-929e-410e-96a0-f26f21a8794e"/>
+      </transition>
+      <transition id="hid_57">
+        <name>
+          <text>hid_57</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e8de0037-7666-4a50-95c5-0a7cf894ddf8"/>
+      </transition>
+      <transition id="Return ER">
+        <name>
+          <text>Return ER</text>
+        </name>
+      </transition>
+      <transition id="LacticAcid">
+        <name>
+          <text>LacticAcid</text>
+        </name>
+      </transition>
+      <transition id="Release A">
+        <name>
+          <text>Release A</text>
+        </name>
+      </transition>
+      <transition id="ER Registration">
+        <name>
+          <text>ER Registration</text>
+        </name>
+      </transition>
+      <transition id="hid_6">
+        <name>
+          <text>hid_6</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="86446f21-64ad-4a82-8130-2ebc7fbfe14f"/>
+      </transition>
+      <transition id="hid_73">
+        <name>
+          <text>hid_73</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ada77738-ced2-4358-9468-f4f9ee09dce3"/>
+      </transition>
+      <transition id="hid_77">
+        <name>
+          <text>hid_77</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="67ab5a29-9253-40bd-9d8a-539c1805b6a2"/>
+      </transition>
+      <transition id="Admission NC">
+        <name>
+          <text>Admission NC</text>
+        </name>
+      </transition>
+      <transition id="Release E">
+        <name>
+          <text>Release E</text>
+        </name>
+      </transition>
+      <transition id="hid_31">
+        <name>
+          <text>hid_31</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="fb4ad7d7-856c-483d-b1d0-159b0fd4635c"/>
+      </transition>
+      <transition id="hid_54">
+        <name>
+          <text>hid_54</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c1f7f7d4-9eac-43a2-b19b-f7d213e9a151"/>
+      </transition>
+      <transition id="hid_10">
+        <name>
+          <text>hid_10</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="abae75f4-5086-4959-9951-9364a393643e"/>
+      </transition>
+      <transition id="hid_62">
+        <name>
+          <text>hid_62</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="194a903c-c577-491c-9748-a4a0aecc7cec"/>
+      </transition>
+      <transition id="hid_64">
+        <name>
+          <text>hid_64</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6ecab024-41a0-470e-ba22-d73dc31282d6"/>
+      </transition>
+      <transition id="hid_34">
+        <name>
+          <text>hid_34</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="895c65b6-ac4f-4ba5-916f-06c90c63f629"/>
+      </transition>
+      <transition id="hid_49">
+        <name>
+          <text>hid_49</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="101ebe53-5909-4583-856f-7eb1b1f3ad4e"/>
+      </transition>
+      <transition id="Release C">
+        <name>
+          <text>Release C</text>
+        </name>
+      </transition>
+      <transition id="Leucocytes">
+        <name>
+          <text>Leucocytes</text>
+        </name>
+      </transition>
+      <transition id="hid_66">
+        <name>
+          <text>hid_66</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4d39d648-9362-48ed-98ab-9d2691db488f"/>
+      </transition>
+      <transition id="hid_78">
+        <name>
+          <text>hid_78</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1f864046-04db-4a3d-8698-c68215d2f59b"/>
+      </transition>
+      <transition id="hid_67">
+        <name>
+          <text>hid_67</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4b49ce29-bc82-4774-887e-142cf4a66c47"/>
+      </transition>
+      <transition id="ER Triage">
+        <name>
+          <text>ER Triage</text>
+        </name>
+      </transition>
+      <transition id="CRP">
+        <name>
+          <text>CRP</text>
+        </name>
+      </transition>
+      <transition id="hid_2">
+        <name>
+          <text>hid_2</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6400b183-5df7-4700-919f-40d47d1fb330"/>
+      </transition>
+      <transition id="ER Sepsis Triage">
+        <name>
+          <text>ER Sepsis Triage</text>
+        </name>
+      </transition>
+      <transition id="hid_58">
+        <name>
+          <text>hid_58</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5aa90f2a-0aca-4303-95df-c873f9b4925d"/>
+      </transition>
+      <transition id="hid_55">
+        <name>
+          <text>hid_55</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f23dc7db-784c-457e-96bc-b8b910279740"/>
+      </transition>
+      <transition id="hid_56">
+        <name>
+          <text>hid_56</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="43962bc2-c153-45d7-98f8-7fdd4726a748"/>
+      </transition>
+      <transition id="hid_14">
+        <name>
+          <text>hid_14</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="93443410-773e-4576-92ac-b319f95ff21e"/>
+      </transition>
+      <transition id="Release B">
+        <name>
+          <text>Release B</text>
+        </name>
+      </transition>
+      <transition id="hid_38">
+        <name>
+          <text>hid_38</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="94015b5c-a8be-4918-b3af-7fc573f38e62"/>
+      </transition>
+      <transition id="hid_40">
+        <name>
+          <text>hid_40</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f046e39a-17ed-4ea3-9884-a7026ee8fb9f"/>
+      </transition>
+      <transition id="hid_35">
+        <name>
+          <text>hid_35</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="035e45f8-0112-42eb-8947-d4de679a1251"/>
+      </transition>
+      <transition id="hid_63">
+        <name>
+          <text>hid_63</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5d08b7d8-f198-43b6-b6e6-9fb4c53a8405"/>
+      </transition>
+      <transition id="hid_69">
+        <name>
+          <text>hid_69</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ae3b7001-0691-4231-8b57-e02f6d9f9f14"/>
+      </transition>
+      <transition id="hid_72">
+        <name>
+          <text>hid_72</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d37663c0-1fa4-45a9-9ffd-a60a342a7092"/>
+      </transition>
+      <transition id="hid_75">
+        <name>
+          <text>hid_75</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0581a24f-d0e4-4824-aa61-6c87ee8530e6"/>
+      </transition>
+      <transition id="hid_7">
+        <name>
+          <text>hid_7</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f7302bce-17dd-4af2-b6ab-d778fd8c2fe1"/>
+      </transition>
+      <transition id="hid_53">
+        <name>
+          <text>hid_53</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e7a3323f-8218-46ba-8662-4b4fdf17c0cf"/>
+      </transition>
+      <transition id="Release D">
+        <name>
+          <text>Release D</text>
+        </name>
+      </transition>
+      <transition id="hid_3">
+        <name>
+          <text>hid_3</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6c70d30d-45de-4c0d-965e-db966743ccf9"/>
+      </transition>
+      <transition id="Admission IC">
+        <name>
+          <text>Admission IC</text>
+        </name>
+      </transition>
+      <transition id="hid_33">
+        <name>
+          <text>hid_33</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="fccf3db8-8c75-4ff0-892c-5932720ba6c4"/>
+      </transition>
+      <transition id="hid_61">
+        <name>
+          <text>hid_61</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3a61866b-7657-4c1a-86b2-c7a7780dcc9d"/>
+      </transition>
+      <transition id="hid_59">
+        <name>
+          <text>hid_59</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9eac4355-23ff-48ee-b6c3-58b9e6202132"/>
+      </transition>
+      <transition id="hid_41">
+        <name>
+          <text>hid_41</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7ffb885b-cae6-4f83-8b93-6f89b98a6f7a"/>
+      </transition>
+      <transition id="hid_36">
+        <name>
+          <text>hid_36</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4dab2668-4bf9-4e7b-86a9-5ccfef8ee20f"/>
+      </transition>
+      <transition id="hid_79">
+        <name>
+          <text>hid_79</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="fc34c00d-242a-4979-906e-2c3146c0baea"/>
+      </transition>
+      <transition id="hid_70">
+        <name>
+          <text>hid_70</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7e9e5734-7282-47e6-9fb7-d5178379ef2c"/>
+      </transition>
+      <transition id="hid_48">
+        <name>
+          <text>hid_48</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f7c07eb5-9a10-4fd8-9261-5a0a110761fb"/>
+      </transition>
+      <transition id="hid_29">
+        <name>
+          <text>hid_29</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="20444fc7-e049-4371-8a0d-02c1ad9270d6"/>
+      </transition>
+      <transition id="hid_52">
+        <name>
+          <text>hid_52</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="25da47b6-a611-419c-b3d2-2d72144046a9"/>
+      </transition>
+      <transition id="IV Antibiotics">
+        <name>
+          <text>IV Antibiotics</text>
+        </name>
+      </transition>
+      <transition id="IV Liquid">
+        <name>
+          <text>IV Liquid</text>
+        </name>
+      </transition>
+      <transition id="hid_13">
+        <name>
+          <text>hid_13</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="901c51fe-cd31-47f2-a1c6-14a50175770d"/>
+      </transition>
+      <transition id="hid_60">
+        <name>
+          <text>hid_60</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="924fb468-574d-4c11-96b2-17a5512fecd6"/>
+      </transition>
+      <transition id="hid_74">
+        <name>
+          <text>hid_74</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="89be1618-89d9-4704-a1d4-c4c4631f1a9a"/>
+      </transition>
+      <arc id="134682423603024" source="hid_78" target="splace_in_IV Antibiotics_ER Sepsis Triage"/>
+      <arc id="134682423379856" source="intplace_CRP" target="hid_64"/>
+      <arc id="134682423600656" source="splace_in_Release B_CRP" target="Release B"/>
+      <arc id="134682423491600" source="source0" target="hid_10"/>
+      <arc id="134682423565328" source="hid_17" target="pre_CRP"/>
+      <arc id="134682423571472" source="splace_in_CRP_CRP" target="hid_17"/>
+      <arc id="134682423493648" source="splace_in_Release A_Leucocytes" target="Release A"/>
+      <arc id="134682423493136" source="splace_in_IV Antibiotics_LacticAcid" target="IV Antibiotics"/>
+      <arc id="134682423630096" source="hid_29" target="pre_ER Triage"/>
+      <arc id="134682423591120" source="intplace_Release A" target="hid_70"/>
+      <arc id="134682423602320" source="hid_75" target="sink0"/>
+      <arc id="134682423592144" source="Release C" target="intplace_Release C"/>
+      <arc id="134682423631120" source="source0" target="hid_29"/>
+      <arc id="134682423381392" source="hid_53" target="splace_in_Admission IC_IV Antibiotics"/>
+      <arc id="134682423371216" source="intplace_LacticAcid" target="hid_38"/>
+      <arc id="134682423606800" source="hid_79" target="sink0"/>
+      <arc id="134682423379664" source="hid_62" target="splace_in_CRP_CRP"/>
+      <arc id="134682423631632" source="source0" target="ER Registration"/>
+      <arc id="134682423365520" source="intplace_LacticAcid" target="hid_34"/>
+      <arc id="134682423633872" source="pre_ER Sepsis Triage" target="ER Sepsis Triage"/>
+      <arc id="134682423485008" source="splace_in_Leucocytes_ER Sepsis Triage" target="hid_6"/>
+      <arc id="134682423598160" source="splace_in_IV Antibiotics_ER Sepsis Triage" target="IV Antibiotics"/>
+      <arc id="134682423605328" source="ER Registration" target="pre_ER Triage"/>
+      <arc id="134682423604816" source="hid_41" target="pre_LacticAcid"/>
+      <arc id="134682423487056" source="splace_in_LacticAcid_LacticAcid" target="hid_2"/>
+      <arc id="134682423594064" source="splace_in_Admission NC_Admission NC" target="Admission NC"/>
+      <arc id="134682423496272" source="splace_in_Admission IC_IV Antibiotics" target="Admission IC"/>
+      <arc id="134682423593168" source="hid_59" target="pre_Return ER"/>
+      <arc id="134682423384144" source="IV Liquid" target="intplace_IV Liquid"/>
+      <arc id="134682423388624" source="hid_65" target="splace_in_CRP_CRP"/>
+      <arc id="134682423378448" source="CRP" target="intplace_CRP"/>
+      <arc id="134682423597648" source="Release D" target="intplace_Release D"/>
+      <arc id="134682423393104" source="intplace_Release E" target="hid_59"/>
+      <arc id="134682423389136" source="hid_57" target="splace_in_Admission NC_IV Liquid"/>
+      <arc id="134682423362576" source="hid_48" target="splace_in_Admission NC_Admission NC"/>
+      <arc id="134682423385168" source="intplace_CRP" target="hid_61"/>
+      <arc id="134682423383440" source="hid_54" target="splace_in_Release B_IV Antibiotics"/>
+      <arc id="134682423600912" source="intplace_Release D" target="hid_74"/>
+      <arc id="134682423394128" source="hid_60" target="sink0"/>
+      <arc id="134682423596944" source="intplace_Release C" target="hid_73"/>
+      <arc id="134682423498384" source="splace_in_Admission IC_Admission NC" target="Admission IC"/>
+      <arc id="134682423592080" source="hid_67" target="pre_Leucocytes"/>
+      <arc id="134682423486608" source="hid_7" target="pre_Leucocytes"/>
+      <arc id="134682423495824" source="intplace_Admission NC" target="Release C"/>
+      <arc id="134682423598224" source="splace_in_Release D_CRP" target="Release D"/>
+      <arc id="134682423569552" source="splace_in_IV Liquid_LacticAcid" target="hid_13"/>
+      <arc id="134682423493264" source="splace_in_Release A_CRP" target="Release A"/>
+      <arc id="134682423488144" source="splace_in_Leucocytes_Leucocytes" target="hid_7"/>
+      <arc id="134682423369808" source="intplace_Leucocytes" target="hid_46"/>
+      <arc id="134682423365840" source="Admission NC" target="intplace_Admission NC"/>
+      <arc id="134682423384464" source="hid_61" target="splace_in_Release D_CRP"/>
+      <arc id="134682423605392" source="hid_76" target="splace_in_Leucocytes_ER Triage"/>
+      <arc id="134682423390672" source="intplace_IV Liquid" target="hid_58"/>
+      <arc id="134682423603664" source="intplace_ER Triage" target="hid_77"/>
+      <arc id="134682423380496" source="intplace_IV Antibiotics" target="hid_53"/>
+      <arc id="134682423601424" source="ER Sepsis Triage" target="intplace_ER Sepsis Triage"/>
+      <arc id="134682423370320" source="intplace_LacticAcid" target="hid_36"/>
+      <arc id="134682423601936" source="hid_78" target="splace_in_Leucocytes_ER Sepsis Triage"/>
+      <arc id="134682423362384" source="hid_47" target="splace_in_Admission NC_Admission NC"/>
+      <arc id="134682423597968" source="intplace_Admission NC" target="Release D"/>
+      <arc id="134682423600208" source="hid_66" target="pre_LacticAcid"/>
+      <arc id="134682423592272" source="hid_74" target="pre_Return ER"/>
+      <arc id="134682423379920" source="IV Antibiotics" target="intplace_IV Antibiotics"/>
+      <arc id="134682423371344" source="hid_49" target="splace_in_Admission IC_Admission NC"/>
+      <arc id="134682423387728" source="intplace_CRP" target="hid_63"/>
+      <arc id="134682423367376" source="intplace_Admission NC" target="hid_47"/>
+      <arc id="134682423373584" source="hid_49" target="splace_in_Leucocytes_Admission NC"/>
+      <arc id="134682423602960" source="Return ER" target="sink0"/>
+      <arc id="134682423494480" source="intplace_LacticAcid" target="Release E"/>
+      <arc id="134682423379792" source="hid_52" target="sink0"/>
+      <arc id="134682423592784" source="hid_71" target="sink0"/>
+      <arc id="134682423392208" source="Release E" target="intplace_Release E"/>
+      <arc id="134682423495376" source="splace_in_Release C_CRP" target="Release C"/>
+      <arc id="134682423598800" source="splace_in_Release B_IV Liquid" target="Release B"/>
+      <arc id="134682423491280" source="pre_Leucocytes" target="Leucocytes"/>
+      <arc id="134682423484624" source="splace_in_Leucocytes_Leucocytes" target="hid_6"/>
+      <arc id="134682423485136" source="hid_3" target="pre_LacticAcid"/>
+      <arc id="134682423492752" source="splace_in_IV Antibiotics_IV Liquid" target="IV Antibiotics"/>
+      <arc id="134682423597776" source="intplace_Leucocytes" target="Release D"/>
+      <arc id="134682423565008" source="pre_IV Liquid" target="IV Liquid"/>
+      <arc id="134682423483600" source="hid_10" target="pre_Leucocytes"/>
+      <arc id="134682423365648" source="hid_33" target="splace_in_LacticAcid_LacticAcid"/>
+      <arc id="134682423374096" source="Leucocytes" target="intplace_Leucocytes"/>
+      <arc id="134682423603472" source="hid_78" target="splace_in_LacticAcid_ER Sepsis Triage"/>
+      <arc id="134682423386512" source="Release A" target="intplace_Release A"/>
+      <arc id="134682423624336" source="hid_20" target="pre_CRP"/>
+      <arc id="134682423593808" source="Admission IC" target="splace_in_Leucocytes_Admission IC"/>
+      <arc id="134682423379088" source="hid_64" target="splace_in_CRP_CRP"/>
+      <arc id="134682423375120" source="hid_39" target="splace_in_Release A_Leucocytes"/>
+      <arc id="134682423391504" source="intplace_CRP" target="hid_67"/>
+      <arc id="134682423594320" source="Admission IC" target="splace_in_LacticAcid_Admission IC"/>
+      <arc id="134682423387536" source="hid_56" target="splace_in_IV Antibiotics_IV Liquid"/>
+      <arc id="134682423367184" source="intplace_LacticAcid" target="hid_33"/>
+      <arc id="134682423602768" source="intplace_Release D" target="hid_75"/>
+      <arc id="134682423369424" source="intplace_LacticAcid" target="hid_35"/>
+      <arc id="134682423385808" source="hid_63" target="splace_in_IV Liquid_CRP"/>
+      <arc id="134682423375632" source="hid_47" target="splace_in_Release B_Admission NC"/>
+      <arc id="134682423484688" source="splace_in_LacticAcid_LacticAcid" target="hid_3"/>
+      <arc id="134682423570704" source="source0" target="hid_14"/>
+      <arc id="134682423566608" source="splace_in_CRP_ER Sepsis Triage" target="hid_17"/>
+      <arc id="134682423623952" source="source0" target="hid_20"/>
+      <arc id="134682423571216" source="hid_14" target="pre_IV Liquid"/>
+      <arc id="134682423591184" source="intplace_Leucocytes" target="Release B"/>
+      <arc id="134682423390288" source="hid_58" target="sink0"/>
+      <arc id="134682423599312" source="splace_in_Release B_LacticAcid" target="Release B"/>
+      <arc id="134682423634320" source="pre_ER Triage" target="ER Triage"/>
+      <arc id="134682423597584" source="hid_72" target="pre_Return ER"/>
+      <arc id="134682423593616" source="splace_in_Admission NC_IV Antibiotics" target="Admission NC"/>
+      <arc id="134682423389072" source="hid_64" target="splace_in_Release A_CRP"/>
+      <arc id="134682423385104" source="hid_55" target="sink0"/>
+      <arc id="134682423364752" source="hid_34" target="splace_in_LacticAcid_LacticAcid"/>
+      <arc id="134682423381136" source="intplace_CRP" target="hid_62"/>
+      <arc id="134682423387344" source="intplace_IV Liquid" target="hid_57"/>
+      <arc id="134682423639312" source="source0" target="hid_31"/>
+      <arc id="134682423373200" source="intplace_Admission NC" target="hid_48"/>
+      <arc id="134682423363024" source="hid_47" target="splace_in_Leucocytes_Admission NC"/>
+      <arc id="134682423385616" source="intplace_IV Antibiotics" target="hid_55"/>
+      <arc id="134682423391824" source="hid_69" target="sink0"/>
+      <arc id="134682423381648" source="hid_53" target="splace_in_Admission NC_IV Antibiotics"/>
+      <arc id="134682423600848" source="intplace_ER Sepsis Triage" target="hid_79"/>
+      <arc id="134682423377680" source="hid_48" target="splace_in_Leucocytes_Admission NC"/>
+      <arc id="134682423488848" source="splace_in_Leucocytes_Admission IC" target="hid_7"/>
+      <arc id="134682423494992" source="intplace_CRP" target="Release E"/>
+      <arc id="134682423593296" source="splace_in_Admission NC_LacticAcid" target="Admission NC"/>
+      <arc id="134682423487312" source="splace_in_LacticAcid_Admission IC" target="hid_3"/>
+      <arc id="134682423480656" source="pre_LacticAcid" target="LacticAcid"/>
+      <arc id="134682423493968" source="splace_in_Release A_Admission NC" target="Release A"/>
+      <arc id="134682423486288" source="splace_in_LacticAcid_ER Sepsis Triage" target="hid_2"/>
+      <arc id="134682423569744" source="splace_in_IV Liquid_CRP" target="hid_13"/>
+      <arc id="134682423560528" source="pre_CRP" target="CRP"/>
+      <arc id="134682423487824" source="splace_in_Leucocytes_Admission NC" target="hid_7"/>
+      <arc id="134682423382160" source="hid_65" target="splace_in_Release C_CRP"/>
+      <arc id="134682423595152" source="intplace_Release C" target="hid_72"/>
+      <arc id="134682423636368" source="hid_31" target="pre_ER Sepsis Triage"/>
+      <arc id="134682423386640" source="intplace_IV Liquid" target="hid_56"/>
+      <arc id="134682423599632" source="hid_76" target="pre_ER Sepsis Triage"/>
+      <arc id="134682423382672" source="intplace_IV Antibiotics" target="hid_54"/>
+      <arc id="134682423384912" source="hid_61" target="splace_in_CRP_CRP"/>
+      <arc id="134682423604112" source="hid_77" target="sink0"/>
+      <arc id="134682423376976" source="intplace_Leucocytes" target="hid_40"/>
+      <arc id="134682423393360" source="intplace_Release E" target="hid_60"/>
+      <arc id="134682423606352" source="hid_78" target="splace_in_CRP_ER Sepsis Triage"/>
+      <arc id="134682423606864" source="ER Triage" target="intplace_ER Triage"/>
+      <arc id="134682423367312" source="hid_34" target="splace_in_Admission NC_LacticAcid"/>
+      <arc id="134682423596688" source="hid_35" target="pre_CRP"/>
+      <arc id="134682423389904" source="hid_57" target="splace_in_Release B_IV Liquid"/>
+      <arc id="134682423568272" source="splace_in_IV Liquid_ER Sepsis Triage" target="hid_13"/>
+      <arc id="134682423482256" source="hid_6" target="pre_Leucocytes"/>
+      <arc id="134682423483792" source="hid_2" target="pre_LacticAcid"/>
+      <arc id="134682423484816" source="splace_in_Leucocytes_ER Triage" target="hid_6"/>
+      <arc id="134682423568784" source="hid_13" target="pre_IV Liquid"/>
+      <arc id="134682423599504" source="splace_in_Admission NC_IV Liquid" target="Admission NC"/>
+      <arc id="134682423606672" source="intplace_Leucocytes" target="Release E"/>
+      <arc id="134682423600528" source="splace_in_Release B_Admission NC" target="Release B"/>
+      <arc id="134682423361616" source="intplace_Leucocytes" target="hid_41"/>
+      <arc id="134682423374032" source="intplace_Admission NC" target="hid_49"/>
+      <arc id="134682423380112" source="intplace_CRP" target="hid_65"/>
+      <arc id="134682423605648" source="hid_78" target="splace_in_IV Liquid_ER Sepsis Triage"/>
+      <arc id="134682423599120" source="splace_in_Release B_IV Antibiotics" target="Release B"/>
+      <arc id="134682423593744" source="intplace_Release A" target="hid_71"/>
+      <arc id="134682423386960" source="hid_63" target="splace_in_CRP_CRP"/>
+      <arc id="134682423382992" source="hid_54" target="splace_in_Admission NC_IV Antibiotics"/>
+      <arc id="134682423379024" source="intplace_Admission NC" target="hid_52"/>
+      <arc id="134682423371728" source="hid_48" target="splace_in_Release A_Admission NC"/>
+      <arc id="134682423391440" source="Release B" target="sink0"/>
+      <arc id="134682423371088" source="hid_38" target="sink0"/>
+      <arc id="134682423498192" source="splace_in_Admission IC_IV Liquid" target="Admission IC"/>
+      <arc id="134682423596496" source="hid_73" target="sink0"/>
+      <arc id="134682423379536" source="intplace_CRP" target="hid_69"/>
+      <arc id="134682423375568" source="hid_39" target="splace_in_Leucocytes_Leucocytes"/>
+      <arc id="134682423604944" source="intplace_ER Triage" target="hid_76"/>
+      <arc id="134682423365392" source="hid_33" target="splace_in_IV Antibiotics_LacticAcid"/>
+      <arc id="134682423594960" source="hid_36" target="pre_Leucocytes"/>
+      <arc id="134682423494096" source="intplace_Leucocytes" target="Release C"/>
+      <arc id="134682423638224" source="pre_Return ER" target="Return ER"/>
+      <arc id="134682423365904" source="hid_33" target="splace_in_IV Liquid_LacticAcid"/>
+      <arc id="134682423376080" source="hid_46" target="sink0"/>
+      <arc id="134682423592976" source="hid_40" target="pre_CRP"/>
+      <arc id="134682423368144" source="hid_34" target="splace_in_Release B_LacticAcid"/>
+      <arc id="134682423386768" source="hid_56" target="splace_in_Admission IC_IV Liquid"/>
+      <arc id="134682423366416" source="hid_33" target="splace_in_Admission NC_LacticAcid"/>
+      <arc id="134682423372624" source="hid_49" target="splace_in_Admission NC_Admission NC"/>
+      <arc id="134682423389008" source="hid_56" target="splace_in_Admission NC_IV Liquid"/>
+      <arc id="134682423362448" source="LacticAcid" target="intplace_LacticAcid"/>
+      <arc id="134682423385040" source="hid_62" target="splace_in_Release B_CRP"/>
+      <arc id="134682423374864" source="intplace_Leucocytes" target="hid_39"/>
+      <arc id="134682423604240" source="intplace_ER Sepsis Triage" target="hid_78"/>
+      <arc id="134682423387280" source="intplace_CRP" target="hid_66"/>
+      <arc id="134682423596304" source="hid_70" target="pre_Return ER"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="sink0">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>

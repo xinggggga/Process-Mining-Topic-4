@@ -1,0 +1,2053 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text></text>
+    </name>
+    <page id="n0">
+      <place id="intplace_Change Final Invoice Indicator">
+        <name>
+          <text>intplace_Change Final Invoice Indicator</text>
+        </name>
+      </place>
+      <place id="intplace_Change payment term">
+        <name>
+          <text>intplace_Change payment term</text>
+        </name>
+      </place>
+      <place id="sink0">
+        <name>
+          <text>sink0</text>
+        </name>
+      </place>
+      <place id="pre_Block Purchase Order Item">
+        <name>
+          <text>pre_Block Purchase Order Item</text>
+        </name>
+      </place>
+      <place id="pre_Delete Purchase Order Item">
+        <name>
+          <text>pre_Delete Purchase Order Item</text>
+        </name>
+      </place>
+      <place id="pre_Reactivate Purchase Order Item">
+        <name>
+          <text>pre_Reactivate Purchase Order Item</text>
+        </name>
+      </place>
+      <place id="intplace_Cancel Subsequent Invoice">
+        <name>
+          <text>intplace_Cancel Subsequent Invoice</text>
+        </name>
+      </place>
+      <place id="intplace_Vendor creates debit memo">
+        <name>
+          <text>intplace_Vendor creates debit memo</text>
+        </name>
+      </place>
+      <place id="intplace_Release Purchase Order">
+        <name>
+          <text>intplace_Release Purchase Order</text>
+        </name>
+      </place>
+      <place id="intplace_Set Payment Block">
+        <name>
+          <text>intplace_Set Payment Block</text>
+        </name>
+      </place>
+      <place id="intplace_SRM: Change was Transmitted">
+        <name>
+          <text>intplace_SRM: Change was Transmitted</text>
+        </name>
+      </place>
+      <place id="pre_SRM: Complete">
+        <name>
+          <text>pre_SRM: Complete</text>
+        </name>
+      </place>
+      <place id="intplace_Delete Purchase Order Item">
+        <name>
+          <text>intplace_Delete Purchase Order Item</text>
+        </name>
+      </place>
+      <place id="pre_SRM: Awaiting Approval">
+        <name>
+          <text>pre_SRM: Awaiting Approval</text>
+        </name>
+      </place>
+      <place id="splace_in_Cancel Invoice Receipt_Record Goods Receipt">
+        <name>
+          <text>splace_in_Cancel Invoice Receipt_Record Goods Receipt</text>
+        </name>
+      </place>
+      <place id="pre_Vendor creates invoice">
+        <name>
+          <text>pre_Vendor creates invoice</text>
+        </name>
+      </place>
+      <place id="pre_Change Quantity">
+        <name>
+          <text>pre_Change Quantity</text>
+        </name>
+      </place>
+      <place id="pre_Change Price">
+        <name>
+          <text>pre_Change Price</text>
+        </name>
+      </place>
+      <place id="splace_in_Record Invoice Receipt_Record Goods Receipt">
+        <name>
+          <text>splace_in_Record Invoice Receipt_Record Goods Receipt</text>
+        </name>
+      </place>
+      <place id="pre_Change Approval for Purchase Order">
+        <name>
+          <text>pre_Change Approval for Purchase Order</text>
+        </name>
+      </place>
+      <place id="splace_in_Block Purchase Order Item_Change Approval for Purchase Order">
+        <name>
+          <text>splace_in_Block Purchase Order Item_Change Approval for Purchase Order</text>
+        </name>
+      </place>
+      <place id="intplace_Create Purchase Requisition Item">
+        <name>
+          <text>intplace_Create Purchase Requisition Item</text>
+        </name>
+      </place>
+      <place id="intplace_Cancel Invoice Receipt">
+        <name>
+          <text>intplace_Cancel Invoice Receipt</text>
+        </name>
+      </place>
+      <place id="splace_in_Clear Invoice_Vendor creates debit memo">
+        <name>
+          <text>splace_in_Clear Invoice_Vendor creates debit memo</text>
+        </name>
+      </place>
+      <place id="splace_in_Create Purchase Order Item_SRM: Ordered">
+        <name>
+          <text>splace_in_Create Purchase Order Item_SRM: Ordered</text>
+        </name>
+      </place>
+      <place id="intplace_SRM: Deleted">
+        <name>
+          <text>intplace_SRM: Deleted</text>
+        </name>
+      </place>
+      <place id="intplace_Record Invoice Receipt">
+        <name>
+          <text>intplace_Record Invoice Receipt</text>
+        </name>
+      </place>
+      <place id="pre_Vendor creates debit memo">
+        <name>
+          <text>pre_Vendor creates debit memo</text>
+        </name>
+      </place>
+      <place id="intplace_Cancel Goods Receipt">
+        <name>
+          <text>intplace_Cancel Goods Receipt</text>
+        </name>
+      </place>
+      <place id="splace_in_Cancel Invoice Receipt_Cancel Goods Receipt">
+        <name>
+          <text>splace_in_Cancel Invoice Receipt_Cancel Goods Receipt</text>
+        </name>
+      </place>
+      <place id="source0">
+        <name>
+          <text>source0</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="splace_in_Change Delivery Indicator_Create Purchase Order Item">
+        <name>
+          <text>splace_in_Change Delivery Indicator_Create Purchase Order Item</text>
+        </name>
+      </place>
+      <place id="splace_in_Change Quantity_Change Quantity">
+        <name>
+          <text>splace_in_Change Quantity_Change Quantity</text>
+        </name>
+      </place>
+      <place id="pre_Change Currency">
+        <name>
+          <text>pre_Change Currency</text>
+        </name>
+      </place>
+      <place id="pre_Release Purchase Order">
+        <name>
+          <text>pre_Release Purchase Order</text>
+        </name>
+      </place>
+      <place id="intplace_Clear Invoice">
+        <name>
+          <text>intplace_Clear Invoice</text>
+        </name>
+      </place>
+      <place id="intplace_SRM: Ordered">
+        <name>
+          <text>intplace_SRM: Ordered</text>
+        </name>
+      </place>
+      <place id="splace_in_Remove Payment Block_Vendor creates debit memo">
+        <name>
+          <text>splace_in_Remove Payment Block_Vendor creates debit memo</text>
+        </name>
+      </place>
+      <place id="intplace_Change Currency">
+        <name>
+          <text>intplace_Change Currency</text>
+        </name>
+      </place>
+      <place id="splace_in_Record Goods Receipt_Change Approval for Purchase Order">
+        <name>
+          <text>splace_in_Record Goods Receipt_Change Approval for Purchase Order</text>
+        </name>
+      </place>
+      <place id="splace_in_Record Invoice Receipt_Record Invoice Receipt">
+        <name>
+          <text>splace_in_Record Invoice Receipt_Record Invoice Receipt</text>
+        </name>
+      </place>
+      <place id="splace_in_Cancel Subsequent Invoice_Vendor creates debit memo">
+        <name>
+          <text>splace_in_Cancel Subsequent Invoice_Vendor creates debit memo</text>
+        </name>
+      </place>
+      <place id="pre_Remove Payment Block">
+        <name>
+          <text>pre_Remove Payment Block</text>
+        </name>
+      </place>
+      <place id="pre_SRM: Held">
+        <name>
+          <text>pre_SRM: Held</text>
+        </name>
+      </place>
+      <place id="intplace_Update Order Confirmation">
+        <name>
+          <text>intplace_Update Order Confirmation</text>
+        </name>
+      </place>
+      <place id="intplace_Reactivate Purchase Order Item">
+        <name>
+          <text>intplace_Reactivate Purchase Order Item</text>
+        </name>
+      </place>
+      <place id="intplace_Record Goods Receipt">
+        <name>
+          <text>intplace_Record Goods Receipt</text>
+        </name>
+      </place>
+      <place id="intplace_Vendor creates invoice">
+        <name>
+          <text>intplace_Vendor creates invoice</text>
+        </name>
+      </place>
+      <place id="pre_Record Subsequent Invoice">
+        <name>
+          <text>pre_Record Subsequent Invoice</text>
+        </name>
+      </place>
+      <place id="splace_in_Change Approval for Purchase Order_Create Purchase Order Item">
+        <name>
+          <text>splace_in_Change Approval for Purchase Order_Create Purchase Order Item</text>
+        </name>
+      </place>
+      <place id="splace_in_Change Price_Change Price">
+        <name>
+          <text>splace_in_Change Price_Change Price</text>
+        </name>
+      </place>
+      <place id="intplace_Record Service Entry Sheet">
+        <name>
+          <text>intplace_Record Service Entry Sheet</text>
+        </name>
+      </place>
+      <place id="intplace_SRM: In Transfer to Execution Syst.">
+        <name>
+          <text>intplace_SRM: In Transfer to Execution Syst.</text>
+        </name>
+      </place>
+      <place id="pre_Clear Invoice">
+        <name>
+          <text>pre_Clear Invoice</text>
+        </name>
+      </place>
+      <place id="pre_SRM: In Transfer to Execution Syst.">
+        <name>
+          <text>pre_SRM: In Transfer to Execution Syst.</text>
+        </name>
+      </place>
+      <place id="splace_in_Update Order Confirmation_Update Order Confirmation">
+        <name>
+          <text>splace_in_Update Order Confirmation_Update Order Confirmation</text>
+        </name>
+      </place>
+      <place id="splace_in_Cancel Goods Receipt_Create Purchase Order Item">
+        <name>
+          <text>splace_in_Cancel Goods Receipt_Create Purchase Order Item</text>
+        </name>
+      </place>
+      <place id="splace_in_Block Purchase Order Item_Record Goods Receipt">
+        <name>
+          <text>splace_in_Block Purchase Order Item_Record Goods Receipt</text>
+        </name>
+      </place>
+      <place id="pre_Record Goods Receipt">
+        <name>
+          <text>pre_Record Goods Receipt</text>
+        </name>
+      </place>
+      <place id="pre_SRM: Created">
+        <name>
+          <text>pre_SRM: Created</text>
+        </name>
+      </place>
+      <place id="intplace_Change Storage Location">
+        <name>
+          <text>intplace_Change Storage Location</text>
+        </name>
+      </place>
+      <place id="intplace_Block Purchase Order Item">
+        <name>
+          <text>intplace_Block Purchase Order Item</text>
+        </name>
+      </place>
+      <place id="splace_in_Change Storage Location_Change Storage Location">
+        <name>
+          <text>splace_in_Change Storage Location_Change Storage Location</text>
+        </name>
+      </place>
+      <place id="intplace_Receive Order Confirmation">
+        <name>
+          <text>intplace_Receive Order Confirmation</text>
+        </name>
+      </place>
+      <place id="intplace_Change Quantity">
+        <name>
+          <text>intplace_Change Quantity</text>
+        </name>
+      </place>
+      <place id="intplace_Remove Payment Block">
+        <name>
+          <text>intplace_Remove Payment Block</text>
+        </name>
+      </place>
+      <place id="splace_in_Cancel Invoice Receipt_Vendor creates debit memo">
+        <name>
+          <text>splace_in_Cancel Invoice Receipt_Vendor creates debit memo</text>
+        </name>
+      </place>
+      <place id="pre_Record Invoice Receipt">
+        <name>
+          <text>pre_Record Invoice Receipt</text>
+        </name>
+      </place>
+      <place id="pre_Cancel Goods Receipt">
+        <name>
+          <text>pre_Cancel Goods Receipt</text>
+        </name>
+      </place>
+      <place id="intplace_Record Subsequent Invoice">
+        <name>
+          <text>intplace_Record Subsequent Invoice</text>
+        </name>
+      </place>
+      <place id="pre_Create Purchase Order Item">
+        <name>
+          <text>pre_Create Purchase Order Item</text>
+        </name>
+      </place>
+      <place id="intplace_Change Price">
+        <name>
+          <text>intplace_Change Price</text>
+        </name>
+      </place>
+      <place id="splace_in_Record Subsequent Invoice_Record Invoice Receipt">
+        <name>
+          <text>splace_in_Record Subsequent Invoice_Record Invoice Receipt</text>
+        </name>
+      </place>
+      <place id="pre_SRM: Document Completed">
+        <name>
+          <text>pre_SRM: Document Completed</text>
+        </name>
+      </place>
+      <place id="pre_SRM: Ordered">
+        <name>
+          <text>pre_SRM: Ordered</text>
+        </name>
+      </place>
+      <place id="intplace_Change Approval for Purchase Order">
+        <name>
+          <text>intplace_Change Approval for Purchase Order</text>
+        </name>
+      </place>
+      <place id="pre_Change Storage Location">
+        <name>
+          <text>pre_Change Storage Location</text>
+        </name>
+      </place>
+      <place id="pre_Receive Order Confirmation">
+        <name>
+          <text>pre_Receive Order Confirmation</text>
+        </name>
+      </place>
+      <place id="pre_Cancel Subsequent Invoice">
+        <name>
+          <text>pre_Cancel Subsequent Invoice</text>
+        </name>
+      </place>
+      <place id="intplace_Create Purchase Order Item">
+        <name>
+          <text>intplace_Create Purchase Order Item</text>
+        </name>
+      </place>
+      <place id="splace_in_Remove Payment Block_Record Invoice Receipt">
+        <name>
+          <text>splace_in_Remove Payment Block_Record Invoice Receipt</text>
+        </name>
+      </place>
+      <place id="pre_Cancel Invoice Receipt">
+        <name>
+          <text>pre_Cancel Invoice Receipt</text>
+        </name>
+      </place>
+      <place id="splace_in_Change Delivery Indicator_Cancel Goods Receipt">
+        <name>
+          <text>splace_in_Change Delivery Indicator_Cancel Goods Receipt</text>
+        </name>
+      </place>
+      <place id="intplace_Change Delivery Indicator">
+        <name>
+          <text>intplace_Change Delivery Indicator</text>
+        </name>
+      </place>
+      <place id="pre_Record Service Entry Sheet">
+        <name>
+          <text>pre_Record Service Entry Sheet</text>
+        </name>
+      </place>
+      <place id="intplace_SRM: Created">
+        <name>
+          <text>intplace_SRM: Created</text>
+        </name>
+      </place>
+      <place id="pre_Change Delivery Indicator">
+        <name>
+          <text>pre_Change Delivery Indicator</text>
+        </name>
+      </place>
+      <place id="pre_Change Final Invoice Indicator">
+        <name>
+          <text>pre_Change Final Invoice Indicator</text>
+        </name>
+      </place>
+      <place id="pre_SRM: Change was Transmitted">
+        <name>
+          <text>pre_SRM: Change was Transmitted</text>
+        </name>
+      </place>
+      <transition id="hid_212">
+        <name>
+          <text>hid_212</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="56526462-c57b-4ab9-9396-2570a0b51361"/>
+      </transition>
+      <transition id="hid_272">
+        <name>
+          <text>hid_272</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e487404e-cfb6-46d7-a6e1-1895b05b0bee"/>
+      </transition>
+      <transition id="hid_149">
+        <name>
+          <text>hid_149</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3e2c34d3-8402-4606-abe2-7d3985577e1e"/>
+      </transition>
+      <transition id="Update Order Confirmation">
+        <name>
+          <text>Update Order Confirmation</text>
+        </name>
+      </transition>
+      <transition id="hid_2">
+        <name>
+          <text>hid_2</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4294cd1e-023c-481e-bbc7-2fc76b71f440"/>
+      </transition>
+      <transition id="Change Quantity">
+        <name>
+          <text>Change Quantity</text>
+        </name>
+      </transition>
+      <transition id="hid_11">
+        <name>
+          <text>hid_11</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d41bc526-b307-4820-a5f5-32fdf3686051"/>
+      </transition>
+      <transition id="hid_161">
+        <name>
+          <text>hid_161</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="fa415a46-c148-47e0-8cc7-e0289776f113"/>
+      </transition>
+      <transition id="hid_166">
+        <name>
+          <text>hid_166</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="44013603-241f-4c46-b80b-1b7b22f4a33b"/>
+      </transition>
+      <transition id="hid_229">
+        <name>
+          <text>hid_229</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="005b5465-1d30-4e59-9c41-d86fbfbcc5ee"/>
+      </transition>
+      <transition id="Record Goods Receipt">
+        <name>
+          <text>Record Goods Receipt</text>
+        </name>
+      </transition>
+      <transition id="hid_208">
+        <name>
+          <text>hid_208</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0b9fde5b-9f48-4bc9-b1dd-c152dee64342"/>
+      </transition>
+      <transition id="hid_222">
+        <name>
+          <text>hid_222</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f57c5a21-3b22-4bd3-b77f-0f92d47ed512"/>
+      </transition>
+      <transition id="hid_282">
+        <name>
+          <text>hid_282</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="594a45ee-bb0f-4ccb-be4a-9fa2d29a5f97"/>
+      </transition>
+      <transition id="SRM: Ordered">
+        <name>
+          <text>SRM: Ordered</text>
+        </name>
+      </transition>
+      <transition id="hid_155">
+        <name>
+          <text>hid_155</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7366f23f-df92-4fdd-8cc6-24b50060b598"/>
+      </transition>
+      <transition id="SRM: Awaiting Approval">
+        <name>
+          <text>SRM: Awaiting Approval</text>
+        </name>
+      </transition>
+      <transition id="SRM: Held">
+        <name>
+          <text>SRM: Held</text>
+        </name>
+      </transition>
+      <transition id="hid_171">
+        <name>
+          <text>hid_171</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5e42cd3a-602e-413f-8fe5-412f7d2c0e75"/>
+      </transition>
+      <transition id="hid_205">
+        <name>
+          <text>hid_205</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="715c64d1-82ed-4bff-a5a1-59cc4cc24326"/>
+      </transition>
+      <transition id="hid_196">
+        <name>
+          <text>hid_196</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3d3ef19a-38a5-4e55-8aba-a1986298c662"/>
+      </transition>
+      <transition id="hid_264">
+        <name>
+          <text>hid_264</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5fa84cd4-b0b5-4bd8-9aff-412649e70f6f"/>
+      </transition>
+      <transition id="hid_144">
+        <name>
+          <text>hid_144</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d130654f-cfa2-42a1-9bb6-cf1826c1cba7"/>
+      </transition>
+      <transition id="hid_192">
+        <name>
+          <text>hid_192</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1c88c505-403a-4213-a9e9-25f4bf4c1235"/>
+      </transition>
+      <transition id="hid_253">
+        <name>
+          <text>hid_253</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="06c87929-a259-4287-9f7d-05f0f5059efb"/>
+      </transition>
+      <transition id="hid_123">
+        <name>
+          <text>hid_123</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="569069ca-f79a-4df6-98d2-b483dba8d929"/>
+      </transition>
+      <transition id="Block Purchase Order Item">
+        <name>
+          <text>Block Purchase Order Item</text>
+        </name>
+      </transition>
+      <transition id="Remove Payment Block">
+        <name>
+          <text>Remove Payment Block</text>
+        </name>
+      </transition>
+      <transition id="hid_258">
+        <name>
+          <text>hid_258</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d128aa49-b1a9-4e83-966a-20aa604637cb"/>
+      </transition>
+      <transition id="hid_58">
+        <name>
+          <text>hid_58</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="63ddf139-fe8a-4e74-b669-e5ccd9c0b5bb"/>
+      </transition>
+      <transition id="hid_137">
+        <name>
+          <text>hid_137</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ba662992-91c9-4955-a360-9710da644559"/>
+      </transition>
+      <transition id="hid_251">
+        <name>
+          <text>hid_251</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a19f649b-4aef-4f6c-8d84-a8e57a31e7ae"/>
+      </transition>
+      <transition id="hid_209">
+        <name>
+          <text>hid_209</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="2104cdfc-fe0c-4791-ada7-7e23bada597d"/>
+      </transition>
+      <transition id="hid_194">
+        <name>
+          <text>hid_194</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3d1aa97b-5892-4bc5-a102-d8977a97fc59"/>
+      </transition>
+      <transition id="hid_210">
+        <name>
+          <text>hid_210</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1865b5fc-1deb-4de8-beaa-468abe6def1b"/>
+      </transition>
+      <transition id="hid_217">
+        <name>
+          <text>hid_217</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3db718ee-33a0-4471-89cb-11b7d573f5a1"/>
+      </transition>
+      <transition id="hid_120">
+        <name>
+          <text>hid_120</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="bea48c38-25ce-4c2b-92d5-f0065f66c3c9"/>
+      </transition>
+      <transition id="hid_142">
+        <name>
+          <text>hid_142</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d84440f3-7315-49b6-9413-b1c1cb2e35b8"/>
+      </transition>
+      <transition id="hid_190">
+        <name>
+          <text>hid_190</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="00ec1b30-e172-42b6-a45f-d9bb9eefb33f"/>
+      </transition>
+      <transition id="Release Purchase Order">
+        <name>
+          <text>Release Purchase Order</text>
+        </name>
+      </transition>
+      <transition id="Create Purchase Order Item">
+        <name>
+          <text>Create Purchase Order Item</text>
+        </name>
+      </transition>
+      <transition id="hid_160">
+        <name>
+          <text>hid_160</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7caefaa3-c0c7-4cdc-a6d8-7c98e57d2868"/>
+      </transition>
+      <transition id="hid_184">
+        <name>
+          <text>hid_184</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e5ed798e-d729-40b2-a793-2a4acca2e286"/>
+      </transition>
+      <transition id="Reactivate Purchase Order Item">
+        <name>
+          <text>Reactivate Purchase Order Item</text>
+        </name>
+      </transition>
+      <transition id="hid_173">
+        <name>
+          <text>hid_173</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="338518f3-3391-49ca-9a95-52c5496d72e9"/>
+      </transition>
+      <transition id="hid_278">
+        <name>
+          <text>hid_278</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="517f817b-03b1-46aa-8bee-4add83961506"/>
+      </transition>
+      <transition id="hid_179">
+        <name>
+          <text>hid_179</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ab902277-fde3-4a56-8d6d-0d19793c9a5c"/>
+      </transition>
+      <transition id="Record Service Entry Sheet">
+        <name>
+          <text>Record Service Entry Sheet</text>
+        </name>
+      </transition>
+      <transition id="hid_27">
+        <name>
+          <text>hid_27</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f7bf5d58-6558-46f8-844a-d23d067dd604"/>
+      </transition>
+      <transition id="hid_250">
+        <name>
+          <text>hid_250</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4547cb4e-5873-41d3-9c53-4939596fc474"/>
+      </transition>
+      <transition id="Change payment term">
+        <name>
+          <text>Change payment term</text>
+        </name>
+      </transition>
+      <transition id="hid_170">
+        <name>
+          <text>hid_170</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7f0ba497-3206-4826-bb8c-9dcbcc0588e7"/>
+      </transition>
+      <transition id="hid_178">
+        <name>
+          <text>hid_178</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4a56cf8b-5666-494a-8bf8-ba3f30e1234f"/>
+      </transition>
+      <transition id="hid_188">
+        <name>
+          <text>hid_188</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="20b1e470-11c5-485a-acff-1e89502bdba5"/>
+      </transition>
+      <transition id="hid_182">
+        <name>
+          <text>hid_182</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="06975baa-76a8-44c0-912d-21a61f6150ec"/>
+      </transition>
+      <transition id="hid_168">
+        <name>
+          <text>hid_168</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c9704326-a696-40fe-8e23-eb72ff513748"/>
+      </transition>
+      <transition id="Set Payment Block">
+        <name>
+          <text>Set Payment Block</text>
+        </name>
+      </transition>
+      <transition id="Clear Invoice">
+        <name>
+          <text>Clear Invoice</text>
+        </name>
+      </transition>
+      <transition id="Record Invoice Receipt">
+        <name>
+          <text>Record Invoice Receipt</text>
+        </name>
+      </transition>
+      <transition id="SRM: Deleted">
+        <name>
+          <text>SRM: Deleted</text>
+        </name>
+      </transition>
+      <transition id="hid_163">
+        <name>
+          <text>hid_163</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e905030d-4345-4f6a-bbb0-05da5a5328ac"/>
+      </transition>
+      <transition id="hid_260">
+        <name>
+          <text>hid_260</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="2a3d8efb-5e44-49ef-9d4c-efec679449e1"/>
+      </transition>
+      <transition id="hid_273">
+        <name>
+          <text>hid_273</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3530adaa-aca2-4d5b-8eb5-a1aa584f57ce"/>
+      </transition>
+      <transition id="hid_243">
+        <name>
+          <text>hid_243</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5f2f3dfb-1fbe-4c54-bfdd-9941440f7687"/>
+      </transition>
+      <transition id="hid_172">
+        <name>
+          <text>hid_172</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="763da414-aef4-4aa2-9164-a49e09c2f472"/>
+      </transition>
+      <transition id="hid_156">
+        <name>
+          <text>hid_156</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4edd4964-53a3-4f37-9180-42e9f51d0ff5"/>
+      </transition>
+      <transition id="hid_242">
+        <name>
+          <text>hid_242</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9c4273e3-5dd4-4dd9-9287-bf03db43daa3"/>
+      </transition>
+      <transition id="hid_220">
+        <name>
+          <text>hid_220</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c89be4b0-a785-427e-9f14-a0fa026e68c9"/>
+      </transition>
+      <transition id="hid_145">
+        <name>
+          <text>hid_145</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a95a0314-ba16-43b9-9848-c05be3e122fa"/>
+      </transition>
+      <transition id="hid_79">
+        <name>
+          <text>hid_79</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="19950a6e-b931-44fd-b0f1-758e19138f11"/>
+      </transition>
+      <transition id="hid_154">
+        <name>
+          <text>hid_154</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5e4a2895-26b6-4a41-b24e-ab5d98c67f08"/>
+      </transition>
+      <transition id="Cancel Invoice Receipt">
+        <name>
+          <text>Cancel Invoice Receipt</text>
+        </name>
+      </transition>
+      <transition id="Receive Order Confirmation">
+        <name>
+          <text>Receive Order Confirmation</text>
+        </name>
+      </transition>
+      <transition id="hid_78">
+        <name>
+          <text>hid_78</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="032b42d7-4ec0-4dc9-b888-5a0547f450d4"/>
+      </transition>
+      <transition id="hid_199">
+        <name>
+          <text>hid_199</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9368603e-5477-48b4-9214-96c1fa011189"/>
+      </transition>
+      <transition id="hid_105">
+        <name>
+          <text>hid_105</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5c7248ec-69ef-4fa4-8939-9d7d4424d622"/>
+      </transition>
+      <transition id="hid_74">
+        <name>
+          <text>hid_74</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e0094d36-fa66-46bd-9cd9-5c2aaace7fec"/>
+      </transition>
+      <transition id="hid_114">
+        <name>
+          <text>hid_114</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ca1dbea5-84e5-484d-8745-b8605ed00e02"/>
+      </transition>
+      <transition id="hid_228">
+        <name>
+          <text>hid_228</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="2e6b409f-043a-431b-a71c-5584bfa8e5a4"/>
+      </transition>
+      <transition id="hid_252">
+        <name>
+          <text>hid_252</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="06729cde-3d4b-43a9-89ee-13ef96bd4f52"/>
+      </transition>
+      <transition id="Delete Purchase Order Item">
+        <name>
+          <text>Delete Purchase Order Item</text>
+        </name>
+      </transition>
+      <transition id="hid_259">
+        <name>
+          <text>hid_259</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="89a7ff39-f133-4a97-be66-fea4a777ed3f"/>
+      </transition>
+      <transition id="hid_274">
+        <name>
+          <text>hid_274</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1f75691c-86c0-4cff-8835-a5d239bbb608"/>
+      </transition>
+      <transition id="hid_207">
+        <name>
+          <text>hid_207</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="971a94ed-8d01-4f83-a569-8dec82ba3e9d"/>
+      </transition>
+      <transition id="hid_224">
+        <name>
+          <text>hid_224</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6393624b-3756-49f9-8fe8-40ef1ec85faa"/>
+      </transition>
+      <transition id="hid_185">
+        <name>
+          <text>hid_185</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5780b923-3f48-421c-9d18-44630a9e8b81"/>
+      </transition>
+      <transition id="hid_191">
+        <name>
+          <text>hid_191</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="87ff4641-2a70-42bb-93b3-262fd6095395"/>
+      </transition>
+      <transition id="hid_102">
+        <name>
+          <text>hid_102</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="159ca8bb-951c-40ba-bfb6-ec1bff6b4e6c"/>
+      </transition>
+      <transition id="hid_214">
+        <name>
+          <text>hid_214</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="78208a9f-5e61-4be4-8f1a-2418d472bd17"/>
+      </transition>
+      <transition id="hid_126">
+        <name>
+          <text>hid_126</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="b7cb9e1d-c329-4ef6-98bd-dbc8ddea28e6"/>
+      </transition>
+      <transition id="hid_277">
+        <name>
+          <text>hid_277</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="63a0c67e-acc2-481f-9ea0-a29533d0972e"/>
+      </transition>
+      <transition id="hid_248">
+        <name>
+          <text>hid_248</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f2f5d96f-be0c-4776-b345-67e130f9d6b4"/>
+      </transition>
+      <transition id="hid_230">
+        <name>
+          <text>hid_230</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="2218c50e-c641-4c35-bc00-99ae22ee92ba"/>
+      </transition>
+      <transition id="hid_244">
+        <name>
+          <text>hid_244</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e49858a2-1db1-42c6-9208-e9e9bf8519ae"/>
+      </transition>
+      <transition id="hid_246">
+        <name>
+          <text>hid_246</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5ae33ee4-d21a-447c-85f6-2941687bd4f7"/>
+      </transition>
+      <transition id="hid_159">
+        <name>
+          <text>hid_159</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="9be3f7aa-d7f5-4336-8744-d05fbbc3447c"/>
+      </transition>
+      <transition id="hid_240">
+        <name>
+          <text>hid_240</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="91df7e88-e8a0-4c04-b2b8-00a7e15f88b0"/>
+      </transition>
+      <transition id="SRM: Created">
+        <name>
+          <text>SRM: Created</text>
+        </name>
+      </transition>
+      <transition id="Record Subsequent Invoice">
+        <name>
+          <text>Record Subsequent Invoice</text>
+        </name>
+      </transition>
+      <transition id="hid_219">
+        <name>
+          <text>hid_219</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="31481ced-0782-494c-bcff-9604b2e33e7a"/>
+      </transition>
+      <transition id="hid_112">
+        <name>
+          <text>hid_112</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="37f72ed8-5fe9-4703-a2be-6590afd2452f"/>
+      </transition>
+      <transition id="hid_213">
+        <name>
+          <text>hid_213</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="bc0c9116-21aa-4f5f-a23f-3f265c3ed545"/>
+      </transition>
+      <transition id="SRM: Document Completed">
+        <name>
+          <text>SRM: Document Completed</text>
+        </name>
+      </transition>
+      <transition id="hid_153">
+        <name>
+          <text>hid_153</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0ea4e868-7a7b-474c-83f6-d5456423f35b"/>
+      </transition>
+      <transition id="hid_235">
+        <name>
+          <text>hid_235</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e5cb5f25-f395-4e73-97d3-5abc79b35fbd"/>
+      </transition>
+      <transition id="hid_202">
+        <name>
+          <text>hid_202</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="8328d6a7-8faf-409b-aea9-5fbca5744bb9"/>
+      </transition>
+      <transition id="hid_238">
+        <name>
+          <text>hid_238</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5e98de55-6cc7-49da-b4cb-42cb2db4490d"/>
+      </transition>
+      <transition id="hid_263">
+        <name>
+          <text>hid_263</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="09c64503-1b42-4a4e-a0f7-d246e6d5633d"/>
+      </transition>
+      <transition id="Cancel Goods Receipt">
+        <name>
+          <text>Cancel Goods Receipt</text>
+        </name>
+      </transition>
+      <transition id="hid_204">
+        <name>
+          <text>hid_204</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="b85b39f8-d6be-4ae0-8328-abe536bb5dec"/>
+      </transition>
+      <transition id="hid_136">
+        <name>
+          <text>hid_136</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="68d8ef36-efbd-4fbf-b6e1-15009d5a7259"/>
+      </transition>
+      <transition id="hid_200">
+        <name>
+          <text>hid_200</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="52293718-b75c-4f8b-8145-fad20fcd2601"/>
+      </transition>
+      <transition id="hid_225">
+        <name>
+          <text>hid_225</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d0ad51d0-e1f1-487f-b4cf-485129b228a7"/>
+      </transition>
+      <transition id="hid_249">
+        <name>
+          <text>hid_249</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f005d699-57fa-4a13-8cbd-5c875ccbe215"/>
+      </transition>
+      <transition id="Change Approval for Purchase Order">
+        <name>
+          <text>Change Approval for Purchase Order</text>
+        </name>
+      </transition>
+      <transition id="Change Currency">
+        <name>
+          <text>Change Currency</text>
+        </name>
+      </transition>
+      <transition id="hid_216">
+        <name>
+          <text>hid_216</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="646214a0-7c48-4d14-b7ac-90da11493b7b"/>
+      </transition>
+      <transition id="SRM: Transfer Failed (E.Sys.)">
+        <name>
+          <text>SRM: Transfer Failed (E.Sys.)</text>
+        </name>
+      </transition>
+      <transition id="hid_279">
+        <name>
+          <text>hid_279</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="51db1396-16f4-4c09-abce-9b9217790df8"/>
+      </transition>
+      <transition id="hid_193">
+        <name>
+          <text>hid_193</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="28e5678f-a9cd-4a51-8855-27f5783c00ff"/>
+      </transition>
+      <transition id="hid_183">
+        <name>
+          <text>hid_183</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f0d9071a-9194-40d1-b01d-277a4de6e2fb"/>
+      </transition>
+      <transition id="hid_16">
+        <name>
+          <text>hid_16</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="481cfbc0-010a-4a5b-a84f-b37269847335"/>
+      </transition>
+      <transition id="hid_233">
+        <name>
+          <text>hid_233</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="733998e1-b540-4b37-864a-300a8ef8245e"/>
+      </transition>
+      <transition id="hid_276">
+        <name>
+          <text>hid_276</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="83fe7e50-2ac7-4eda-9c98-a6d38e24dd93"/>
+      </transition>
+      <transition id="hid_284">
+        <name>
+          <text>hid_284</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f3470cb9-2eea-4621-82d8-991ec76cd779"/>
+      </transition>
+      <transition id="hid_177">
+        <name>
+          <text>hid_177</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d2cd8c16-c154-486e-a39d-5d1fe059fee7"/>
+      </transition>
+      <transition id="hid_221">
+        <name>
+          <text>hid_221</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="09b3349a-74b9-457b-8efd-2a09e330039c"/>
+      </transition>
+      <transition id="hid_157">
+        <name>
+          <text>hid_157</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4d13ac73-4e6c-4832-b860-4a00715b8481"/>
+      </transition>
+      <transition id="hid_215">
+        <name>
+          <text>hid_215</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="79ea494d-d068-4134-9095-2adb30f85ebf"/>
+      </transition>
+      <transition id="hid_59">
+        <name>
+          <text>hid_59</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="15d921fd-2581-4e48-b986-b6cf656a5748"/>
+      </transition>
+      <transition id="hid_55">
+        <name>
+          <text>hid_55</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f992c407-4413-4511-9ffc-e2278529f832"/>
+      </transition>
+      <transition id="Change Price">
+        <name>
+          <text>Change Price</text>
+        </name>
+      </transition>
+      <transition id="hid_42">
+        <name>
+          <text>hid_42</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="185c658c-15c1-4f79-b1f8-22d3ad63eb00"/>
+      </transition>
+      <transition id="SRM: Change was Transmitted">
+        <name>
+          <text>SRM: Change was Transmitted</text>
+        </name>
+      </transition>
+      <transition id="hid_143">
+        <name>
+          <text>hid_143</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="2a80491e-658e-404e-9d52-8d9c0cb18e48"/>
+      </transition>
+      <transition id="hid_234">
+        <name>
+          <text>hid_234</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d5333350-d35b-4d4a-a451-2bbc3f255189"/>
+      </transition>
+      <transition id="hid_131">
+        <name>
+          <text>hid_131</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="178db63b-3848-4366-98ae-5b84020a6cf7"/>
+      </transition>
+      <transition id="hid_186">
+        <name>
+          <text>hid_186</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a807b08c-a2be-483b-9998-46f0ebd0214f"/>
+      </transition>
+      <transition id="Change Final Invoice Indicator">
+        <name>
+          <text>Change Final Invoice Indicator</text>
+        </name>
+      </transition>
+      <transition id="hid_3">
+        <name>
+          <text>hid_3</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d0b74027-2935-4626-a39a-66c6d0c8a431"/>
+      </transition>
+      <transition id="hid_151">
+        <name>
+          <text>hid_151</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f63ff2ce-24ee-4bb3-b333-ac4dff809227"/>
+      </transition>
+      <transition id="hid_133">
+        <name>
+          <text>hid_133</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="4bb615d9-ec60-484a-b4b3-cc37efb0210b"/>
+      </transition>
+      <transition id="hid_130">
+        <name>
+          <text>hid_130</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="33c27e5b-4cdf-4518-a3b3-53938d109f42"/>
+      </transition>
+      <transition id="hid_261">
+        <name>
+          <text>hid_261</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="0620efae-07c2-42c9-9c19-1fdec2520e39"/>
+      </transition>
+      <transition id="hid_201">
+        <name>
+          <text>hid_201</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="5ef45d72-1754-4123-88f9-64941dd03d04"/>
+      </transition>
+      <transition id="hid_107">
+        <name>
+          <text>hid_107</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1862378a-be25-460a-a25e-c5a5047e0951"/>
+      </transition>
+      <transition id="hid_223">
+        <name>
+          <text>hid_223</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e0776f0e-f5bc-48bb-8253-23a1d5b963c5"/>
+      </transition>
+      <transition id="hid_150">
+        <name>
+          <text>hid_150</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="09a552aa-496e-4c13-a0da-489ebaf80ce1"/>
+      </transition>
+      <transition id="hid_271">
+        <name>
+          <text>hid_271</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="e4d6e75f-321b-4c87-92d6-f347d38a9eab"/>
+      </transition>
+      <transition id="hid_158">
+        <name>
+          <text>hid_158</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="94625a47-d9ae-4521-a454-58ced12accd0"/>
+      </transition>
+      <transition id="SRM: In Transfer to Execution Syst.">
+        <name>
+          <text>SRM: In Transfer to Execution Syst.</text>
+        </name>
+      </transition>
+      <transition id="Cancel Subsequent Invoice">
+        <name>
+          <text>Cancel Subsequent Invoice</text>
+        </name>
+      </transition>
+      <transition id="Create Purchase Requisition Item">
+        <name>
+          <text>Create Purchase Requisition Item</text>
+        </name>
+      </transition>
+      <transition id="hid_218">
+        <name>
+          <text>hid_218</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="77c572f6-efbe-4324-a35f-4b062f96c81f"/>
+      </transition>
+      <transition id="hid_148">
+        <name>
+          <text>hid_148</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="eb5e73f3-8a8e-4d24-93ce-0ee5ef0e3210"/>
+      </transition>
+      <transition id="hid_139">
+        <name>
+          <text>hid_139</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="21f8b82e-117b-4903-a5b7-359d3116e6d3"/>
+      </transition>
+      <transition id="Change Delivery Indicator">
+        <name>
+          <text>Change Delivery Indicator</text>
+        </name>
+      </transition>
+      <transition id="hid_135">
+        <name>
+          <text>hid_135</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="547828da-e5bd-4a1c-80ab-7fb3abd5d704"/>
+      </transition>
+      <transition id="hid_164">
+        <name>
+          <text>hid_164</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="eda89f3b-4321-456f-b6ac-92d5bf8e6da2"/>
+      </transition>
+      <transition id="hid_165">
+        <name>
+          <text>hid_165</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="1da9198e-55b6-478b-94cf-dc445d28fba3"/>
+      </transition>
+      <transition id="hid_265">
+        <name>
+          <text>hid_265</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6f0bd08b-76aa-4153-84b8-a4f311a1f52a"/>
+      </transition>
+      <transition id="hid_138">
+        <name>
+          <text>hid_138</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6b7ce6c2-d88c-4df8-9456-08a430eb620d"/>
+      </transition>
+      <transition id="hid_285">
+        <name>
+          <text>hid_285</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7718f759-76b1-4e77-85a7-8777b72a8b3f"/>
+      </transition>
+      <transition id="hid_203">
+        <name>
+          <text>hid_203</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="411d449b-c55d-467c-a220-c5b26c557c57"/>
+      </transition>
+      <transition id="hid_211">
+        <name>
+          <text>hid_211</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7b81b141-1005-4ded-be21-6591a9781a4d"/>
+      </transition>
+      <transition id="hid_63">
+        <name>
+          <text>hid_63</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d0dde073-990c-4bb1-9e90-6bb4af7e1490"/>
+      </transition>
+      <transition id="hid_176">
+        <name>
+          <text>hid_176</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f86f51f7-45da-4066-a3db-995844ba8b04"/>
+      </transition>
+      <transition id="hid_197">
+        <name>
+          <text>hid_197</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="7fa30702-c6a4-4cb6-8c69-8c80f5f04a9c"/>
+      </transition>
+      <transition id="SRM: Incomplete">
+        <name>
+          <text>SRM: Incomplete</text>
+        </name>
+      </transition>
+      <transition id="Release Purchase Requisition">
+        <name>
+          <text>Release Purchase Requisition</text>
+        </name>
+      </transition>
+      <transition id="Vendor creates debit memo">
+        <name>
+          <text>Vendor creates debit memo</text>
+        </name>
+      </transition>
+      <transition id="SRM: Transaction Completed">
+        <name>
+          <text>SRM: Transaction Completed</text>
+        </name>
+      </transition>
+      <transition id="Change Storage Location">
+        <name>
+          <text>Change Storage Location</text>
+        </name>
+      </transition>
+      <transition id="hid_195">
+        <name>
+          <text>hid_195</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d993685f-5b13-41f4-8915-d2228460289e"/>
+      </transition>
+      <transition id="hid_51">
+        <name>
+          <text>hid_51</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="f9d41090-8040-44d2-b296-e55d5a65a8c8"/>
+      </transition>
+      <transition id="hid_115">
+        <name>
+          <text>hid_115</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ac59f637-eaef-4426-8411-9ca519883c76"/>
+      </transition>
+      <transition id="hid_140">
+        <name>
+          <text>hid_140</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="fddc816e-76c4-486b-8d01-57c61904f77c"/>
+      </transition>
+      <transition id="hid_174">
+        <name>
+          <text>hid_174</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="abb802dd-01a9-4559-8083-eba837de3b69"/>
+      </transition>
+      <transition id="hid_247">
+        <name>
+          <text>hid_247</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="31f8105c-9bdb-44d2-88d8-edb728f8c1c2"/>
+      </transition>
+      <transition id="hid_275">
+        <name>
+          <text>hid_275</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ce4004a3-ac34-469a-9bd9-c11492eb1133"/>
+      </transition>
+      <transition id="hid_89">
+        <name>
+          <text>hid_89</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6bdff6e7-f91d-450f-8769-6c2133367438"/>
+      </transition>
+      <transition id="hid_239">
+        <name>
+          <text>hid_239</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="2f80f6d6-2077-465e-94d6-726ed4705d16"/>
+      </transition>
+      <transition id="hid_231">
+        <name>
+          <text>hid_231</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6a23c105-2162-4838-8129-c7633c1a4327"/>
+      </transition>
+      <transition id="hid_241">
+        <name>
+          <text>hid_241</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="ff9bc67c-f746-4d0b-8bfb-2322bb3480aa"/>
+      </transition>
+      <transition id="SRM: Complete">
+        <name>
+          <text>SRM: Complete</text>
+        </name>
+      </transition>
+      <transition id="hid_1">
+        <name>
+          <text>hid_1</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="6a135212-9d1a-4368-bd5d-d1034fd2c4aa"/>
+      </transition>
+      <transition id="hid_17">
+        <name>
+          <text>hid_17</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="d095e426-efef-40c8-ab27-c1b6bbfd51aa"/>
+      </transition>
+      <transition id="hid_232">
+        <name>
+          <text>hid_232</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="b14ec561-0e98-4643-9caf-fb7529286a62"/>
+      </transition>
+      <transition id="hid_206">
+        <name>
+          <text>hid_206</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="28e0d364-90a4-48c4-80b1-b210360dddfd"/>
+      </transition>
+      <transition id="Vendor creates invoice">
+        <name>
+          <text>Vendor creates invoice</text>
+        </name>
+      </transition>
+      <transition id="hid_54">
+        <name>
+          <text>hid_54</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="66012733-980b-4482-9d11-100a7a2bd507"/>
+      </transition>
+      <transition id="hid_181">
+        <name>
+          <text>hid_181</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="dc85be2b-f604-4e2e-b24d-8f6758f47857"/>
+      </transition>
+      <transition id="hid_245">
+        <name>
+          <text>hid_245</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="a70135ab-8340-4d28-bcd3-51e0a9269f86"/>
+      </transition>
+      <transition id="hid_50">
+        <name>
+          <text>hid_50</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="42aa86c8-68fb-4c1f-af12-c5d348cc5e2a"/>
+      </transition>
+      <transition id="hid_147">
+        <name>
+          <text>hid_147</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="c3a66c8d-352d-48cd-8a7d-8c419cd09a95"/>
+      </transition>
+      <transition id="hid_12">
+        <name>
+          <text>hid_12</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="3e1df393-e6d1-45d8-baac-07ed000aaca8"/>
+      </transition>
+      <transition id="hid_103">
+        <name>
+          <text>hid_103</text>
+        </name>
+        <toolspecific tool="ProM" version="6.4" activity="$invisible$" localNodeID="15f50add-2096-4e66-8dad-a2480b9e39f1"/>
+      </transition>
+      <arc id="135194760832656" source="hid_168" target="pre_Cancel Invoice Receipt"/>
+      <arc id="135194760454096" source="intplace_Change Delivery Indicator" target="hid_193"/>
+      <arc id="135194760517648" source="pre_Reactivate Purchase Order Item" target="Reactivate Purchase Order Item"/>
+      <arc id="135194760486928" source="hid_78" target="pre_Record Subsequent Invoice"/>
+      <arc id="135194760552464" source="source0" target="Create Purchase Requisition Item"/>
+      <arc id="135194760755728" source="hid_242" target="sink0"/>
+      <arc id="135194760583952" source="intplace_Change Approval for Purchase Order" target="hid_140"/>
+      <arc id="135194760750032" source="hid_240" target="sink0"/>
+      <arc id="135194760240400" source="intplace_Change Price" target="hid_151"/>
+      <arc id="135194760592912" source="intplace_Delete Purchase Order Item" target="hid_133"/>
+      <arc id="135194760920592" source="Change payment term" target="intplace_Change payment term"/>
+      <arc id="135194760855056" source="intplace_SRM: Deleted" target="hid_275"/>
+      <arc id="135194760834704" source="hid_223" target="pre_Change Price"/>
+      <arc id="135194760456144" source="hid_204" target="splace_in_Clear Invoice_Vendor creates debit memo"/>
+      <arc id="135194762057808" source="pre_Block Purchase Order Item" target="Block Purchase Order Item"/>
+      <arc id="135194760616016" source="pre_Vendor creates debit memo" target="Vendor creates debit memo"/>
+      <arc id="135194760618064" source="pre_Change Quantity" target="Change Quantity"/>
+      <arc id="135194760489040" source="hid_79" target="pre_Record Subsequent Invoice"/>
+      <arc id="135194760848144" source="SRM: Change was Transmitted" target="intplace_SRM: Change was Transmitted"/>
+      <arc id="135194760449232" source="hid_203" target="splace_in_Cancel Subsequent Invoice_Vendor creates debit memo"/>
+      <arc id="135194760756560" source="intplace_Update Order Confirmation" target="hid_247"/>
+      <arc id="135194760801744" source="intplace_Record Subsequent Invoice" target="hid_212"/>
+      <arc id="135194760750864" source="intplace_Receive Order Confirmation" target="hid_235"/>
+      <arc id="135194760699920" source="intplace_Record Invoice Receipt" target="hid_172"/>
+      <arc id="135194760458192" source="intplace_Change Quantity" target="hid_197"/>
+      <arc id="135194760620176" source="splace_in_Change Quantity_Change Quantity" target="hid_63"/>
+      <arc id="135194760835216" source="hid_217" target="pre_SRM: In Transfer to Execution Syst."/>
+      <arc id="135194760583312" source="hid_140" target="splace_in_Block Purchase Order Item_Change Approval for Purchase Order"/>
+      <arc id="135194760233104" source="hid_145" target="splace_in_Change Price_Change Price"/>
+      <arc id="135194760745168" source="intplace_Change Storage Location" target="hid_244"/>
+      <arc id="135194760805008" source="intplace_Clear Invoice" target="hid_214"/>
+      <arc id="135194760905552" source="intplace_Update Order Confirmation" target="hid_248"/>
+      <arc id="135194760829840" source="hid_244" target="pre_Change Price"/>
+      <arc id="135194760461456" source="intplace_Vendor creates debit memo" target="hid_203"/>
+      <arc id="135194760838800" source="hid_195" target="pre_Vendor creates invoice"/>
+      <arc id="135194760612048" source="splace_in_Change Delivery Indicator_Create Purchase Order Item" target="hid_59"/>
+      <arc id="135194760511696" source="hid_12" target="pre_Change Approval for Purchase Order"/>
+      <arc id="135194760337616" source="hid_16" target="pre_Change Approval for Purchase Order"/>
+      <arc id="135194760822992" source="hid_241" target="pre_Vendor creates invoice"/>
+      <arc id="135194760669392" source="hid_112" target="pre_Release Purchase Order"/>
+      <arc id="135194760708304" source="hid_150" target="pre_Record Goods Receipt"/>
+      <arc id="135194760558800" source="source0" target="hid_126"/>
+      <arc id="135194760837584" source="hid_197" target="pre_Record Goods Receipt"/>
+      <arc id="135194760696336" source="intplace_Cancel Goods Receipt" target="hid_184"/>
+      <arc id="135194760852240" source="intplace_Create Purchase Order Item" target="hid_273"/>
+      <arc id="135194760246544" source="intplace_Cancel Invoice Receipt" target="hid_185"/>
+      <arc id="135194760236368" source="intplace_Record Goods Receipt" target="hid_159"/>
+      <arc id="135194760553872" source="pre_SRM: Complete" target="SRM: Complete"/>
+      <arc id="135194760830672" source="hid_228" target="pre_SRM: Created"/>
+      <arc id="135194760558352" source="hid_126" target="pre_Create Purchase Order Item"/>
+      <arc id="135194760754960" source="intplace_Change Currency" target="hid_242"/>
+      <arc id="135194760370448" source="splace_in_Cancel Invoice Receipt_Record Goods Receipt" target="hid_55"/>
+      <arc id="135194760374544" source="pre_Change Delivery Indicator" target="Change Delivery Indicator"/>
+      <arc id="135194760827152" source="hid_200" target="pre_Record Invoice Receipt"/>
+      <arc id="135194760714512" source="intplace_Create Purchase Order Item" target="hid_63"/>
+      <arc id="135194760835152" source="hid_275" target="pre_Record Goods Receipt"/>
+      <arc id="135194760546576" source="pre_SRM: In Transfer to Execution Syst." target="SRM: In Transfer to Execution Syst."/>
+      <arc id="135194760452112" source="Vendor creates debit memo" target="intplace_Vendor creates debit memo"/>
+      <arc id="135194760749264" source="hid_234" target="sink0"/>
+      <arc id="135194760743568" source="hid_247" target="splace_in_Update Order Confirmation_Update Order Confirmation"/>
+      <arc id="135194760833936" source="hid_233" target="pre_Clear Invoice"/>
+      <arc id="135194760845264" source="hid_282" target="splace_in_Create Purchase Order Item_SRM: Ordered"/>
+      <arc id="135194760238416" source="intplace_Change Price" target="hid_149"/>
+      <arc id="135194760908432" source="intplace_Set Payment Block" target="hid_250"/>
+      <arc id="135194760757008" source="intplace_Change Storage Location" target="hid_243"/>
+      <arc id="135194769508304" source="hid_157" target="pre_Cancel Goods Receipt"/>
+      <arc id="135194760376656" source="hid_51" target="pre_Cancel Goods Receipt"/>
+      <arc id="135194760661328" source="hid_107" target="pre_Remove Payment Block"/>
+      <arc id="135194760718672" source="intplace_Change Price" target="hid_78"/>
+      <arc id="135194760374608" source="splace_in_Cancel Invoice Receipt_Cancel Goods Receipt" target="hid_55"/>
+      <arc id="135194760710480" source="intplace_Create Purchase Order Item" target="hid_3"/>
+      <arc id="135194760235344" source="intplace_Change Price" target="hid_147"/>
+      <arc id="135194760741136" source="intplace_Vendor creates invoice" target="hid_229"/>
+      <arc id="135194760700432" source="intplace_Record Invoice Receipt" target="hid_173"/>
+      <arc id="135194760790800" source="intplace_Vendor creates invoice" target="hid_224"/>
+      <arc id="135194760719568" source="intplace_Record Invoice Receipt" target="hid_2"/>
+      <arc id="135194760578320" source="intplace_Change Approval for Purchase Order" target="hid_142"/>
+      <arc id="135194760699216" source="hid_184" target="sink0"/>
+      <arc id="135194760794064" source="intplace_Vendor creates invoice" target="hid_223"/>
+      <arc id="135194760368528" source="splace_in_Cancel Invoice Receipt_Vendor creates debit memo" target="hid_54"/>
+      <arc id="135194760837520" source="hid_182" target="pre_Record Goods Receipt"/>
+      <arc id="135194760825232" source="hid_205" target="pre_Record Invoice Receipt"/>
+      <arc id="135194760829328" source="Release Purchase Requisition" target="pre_Create Purchase Order Item"/>
+      <arc id="135194760704400" source="intplace_Cancel Goods Receipt" target="hid_182"/>
+      <arc id="135194760714640" source="intplace_Delete Purchase Order Item" target="SRM: Transaction Completed"/>
+      <arc id="135194760743184" source="Release Purchase Order" target="intplace_Release Purchase Order"/>
+      <arc id="135194760243728" source="intplace_Record Goods Receipt" target="hid_164"/>
+      <arc id="135194760838032" source="hid_247" target="pre_Record Goods Receipt"/>
+      <arc id="135194760797328" source="intplace_Change Final Invoice Indicator" target="hid_219"/>
+      <arc id="135194760459472" source="hid_197" target="splace_in_Change Quantity_Change Quantity"/>
+      <arc id="135194760826640" source="hid_186" target="pre_Record Invoice Receipt"/>
+      <arc id="135194760750928" source="Change Currency" target="intplace_Change Currency"/>
+      <arc id="135194760374736" source="splace_in_Change Delivery Indicator_Create Purchase Order Item" target="hid_58"/>
+      <arc id="135194760620496" source="hid_74" target="pre_Vendor creates debit memo"/>
+      <arc id="135194760479184" source="pre_Change Final Invoice Indicator" target="Change Final Invoice Indicator"/>
+      <arc id="135194760833488" source="hid_138" target="pre_Record Invoice Receipt"/>
+      <arc id="135194760712656" source="intplace_Change Approval for Purchase Order" target="hid_12"/>
+      <arc id="135194760579152" source="SRM: Transaction Completed" target="sink0"/>
+      <arc id="135194760448080" source="intplace_Change Quantity" target="hid_200"/>
+      <arc id="135194760831120" source="hid_155" target="pre_Record Goods Receipt"/>
+      <arc id="135194760245776" source="intplace_Record Goods Receipt" target="hid_161"/>
+      <arc id="135194760850256" source="intplace_SRM: Change was Transmitted" target="hid_285"/>
+      <arc id="135194760920272" source="hid_263" target="splace_in_Cancel Goods Receipt_Create Purchase Order Item"/>
+      <arc id="135194760849040" source="SRM: Ordered" target="intplace_SRM: Ordered"/>
+      <arc id="135194760798160" source="intplace_Record Service Entry Sheet" target="hid_209"/>
+      <arc id="135194760829456" source="hid_219" target="pre_Clear Invoice"/>
+      <arc id="135194760837648" source="hid_225" target="pre_Record Goods Receipt"/>
+      <arc id="135194760835600" source="hid_224" target="pre_Change Quantity"/>
+      <arc id="135194762082832" source="pre_Record Invoice Receipt" target="Record Invoice Receipt"/>
+      <arc id="135194760827408" source="hid_148" target="pre_Change Quantity"/>
+      <arc id="135194760712272" source="intplace_Receive Order Confirmation" target="hid_3"/>
+      <arc id="135194760659472" source="splace_in_Change Storage Location_Change Storage Location" target="hid_115"/>
+      <arc id="135194760454608" source="intplace_Change Delivery Indicator" target="hid_194"/>
+      <arc id="135194760247824" source="hid_156" target="splace_in_Block Purchase Order Item_Record Goods Receipt"/>
+      <arc id="135194760907664" source="Set Payment Block" target="intplace_Set Payment Block"/>
+      <arc id="135194760846608" source="SRM: Complete" target="pre_SRM: Awaiting Approval"/>
+      <arc id="135194760826256" source="SRM: Held" target="pre_SRM: Complete"/>
+      <arc id="135194760755024" source="hid_238" target="sink0"/>
+      <arc id="135194760512080" source="splace_in_Change Approval for Purchase Order_Create Purchase Order Item" target="hid_12"/>
+      <arc id="135194760716880" source="splace_in_Update Order Confirmation_Update Order Confirmation" target="Update Order Confirmation"/>
+      <arc id="135194760708688" source="hid_273" target="pre_Vendor creates debit memo"/>
+      <arc id="135194762072656" source="splace_in_Record Invoice Receipt_Record Goods Receipt" target="hid_42"/>
+      <arc id="135194760485456" source="splace_in_Record Subsequent Invoice_Record Invoice Receipt" target="hid_78"/>
+      <arc id="135194760669776" source="source0" target="hid_112"/>
+      <arc id="135194760825424" source="hid_245" target="pre_Delete Purchase Order Item"/>
+      <arc id="135194760833040" source="hid_181" target="pre_Delete Purchase Order Item"/>
+      <arc id="135194760612432" source="splace_in_Change Delivery Indicator_Cancel Goods Receipt" target="hid_59"/>
+      <arc id="135194760544848" source="pre_SRM: Change was Transmitted" target="SRM: Change was Transmitted"/>
+      <arc id="135194760915408" source="intplace_Create Purchase Order Item" target="hid_265"/>
+      <arc id="135194760577552" source="intplace_Change Price" target="hid_145"/>
+      <arc id="135194760803472" source="intplace_Record Subsequent Invoice" target="hid_213"/>
+      <arc id="135194760455440" source="hid_204" target="splace_in_Cancel Invoice Receipt_Vendor creates debit memo"/>
+      <arc id="135194760914192" source="SRM: In Transfer to Execution Syst." target="intplace_SRM: In Transfer to Execution Syst."/>
+      <arc id="135194760838480" source="hid_149" target="pre_Change Storage Location"/>
+      <arc id="135194760797776" source="intplace_Clear Invoice" target="hid_216"/>
+      <arc id="135194760757072" source="intplace_Change Storage Location" target="hid_246"/>
+      <arc id="135194760802256" source="intplace_Vendor creates invoice" target="hid_221"/>
+      <arc id="135194760374928" source="pre_Cancel Invoice Receipt" target="Cancel Invoice Receipt"/>
+      <arc id="135194760835728" source="hid_235" target="pre_Vendor creates invoice"/>
+      <arc id="135194760518288" source="pre_Delete Purchase Order Item" target="Delete Purchase Order Item"/>
+      <arc id="135194760831632" source="hid_178" target="pre_Change Quantity"/>
+      <arc id="135194760829584" source="hid_206" target="pre_Vendor creates invoice"/>
+      <arc id="135194760551056" source="pre_Create Purchase Order Item" target="Create Purchase Order Item"/>
+      <arc id="135194760585296" source="pre_SRM: Held" target="SRM: Held"/>
+      <arc id="135194760716368" source="intplace_Record Invoice Receipt" target="hid_103"/>
+      <arc id="135194760694800" source="intplace_Cancel Goods Receipt" target="hid_179"/>
+      <arc id="135194760906064" source="intplace_Update Order Confirmation" target="hid_249"/>
+      <arc id="135194760799824" source="intplace_Record Service Entry Sheet" target="hid_210"/>
+      <arc id="135194760804304" source="hid_213" target="sink0"/>
+      <arc id="135194760661712" source="splace_in_Remove Payment Block_Vendor creates debit memo" target="hid_107"/>
+      <arc id="135194760514256" source="hid_1" target="pre_Block Purchase Order Item"/>
+      <arc id="135194760710864" source="intplace_Create Purchase Order Item" target="hid_1"/>
+      <arc id="135194760831696" source="hid_159" target="pre_Change Delivery Indicator"/>
+      <arc id="135194760372944" source="hid_58" target="pre_Change Delivery Indicator"/>
+      <arc id="135194760827600" source="SRM: Document Completed" target="pre_SRM: In Transfer to Execution Syst."/>
+      <arc id="135194760667856" source="hid_115" target="pre_Change Storage Location"/>
+      <arc id="135194760456272" source="intplace_Change Delivery Indicator" target="hid_195"/>
+      <arc id="135194760853968" source="intplace_Create Purchase Order Item" target="hid_274"/>
+      <arc id="135194760581648" source="intplace_Change Approval for Purchase Order" target="hid_144"/>
+      <arc id="135194760450576" source="intplace_Change Delivery Indicator" target="hid_190"/>
+      <arc id="135194760455056" source="intplace_Vendor creates debit memo" target="hid_205"/>
+      <arc id="135194760742928" source="intplace_Vendor creates invoice" target="hid_230"/>
+      <arc id="135194760847056" source="hid_278" target="sink0"/>
+      <arc id="135194760370960" source="splace_in_Cancel Invoice Receipt_Record Goods Receipt" target="hid_54"/>
+      <arc id="135194760553232" source="hid_123" target="pre_Create Purchase Order Item"/>
+      <arc id="135194760831760" source="hid_136" target="pre_Change Price"/>
+      <arc id="135194760342288" source="splace_in_Change Price_Change Price" target="hid_17"/>
+      <arc id="135194760833808" source="hid_138" target="pre_Change Quantity"/>
+      <arc id="135194760715024" source="intplace_Change Price" target="hid_50"/>
+      <arc id="135194760704016" source="intplace_Record Invoice Receipt" target="hid_176"/>
+      <arc id="135194760825488" source="hid_191" target="pre_Clear Invoice"/>
+      <arc id="135194760446928" source="intplace_Cancel Invoice Receipt" target="hid_188"/>
+      <arc id="135194760461584" source="hid_203" target="splace_in_Remove Payment Block_Vendor creates debit memo"/>
+      <arc id="135194760748560" source="intplace_Remove Payment Block" target="hid_234"/>
+      <arc id="135194760238928" source="intplace_Change Price" target="hid_150"/>
+      <arc id="135194760819536" source="hid_103" target="pre_Cancel Subsequent Invoice"/>
+      <arc id="135194760514384" source="splace_in_Block Purchase Order Item_Record Goods Receipt" target="hid_1"/>
+      <arc id="135194760829776" source="hid_199" target="pre_Change Price"/>
+      <arc id="135194760719184" source="intplace_Create Purchase Order Item" target="hid_17"/>
+      <arc id="135194760450192" source="hid_202" target="sink0"/>
+      <arc id="135194760545040" source="pre_SRM: Document Completed" target="SRM: Document Completed"/>
+      <arc id="135194760741648" source="intplace_Release Purchase Order" target="hid_239"/>
+      <arc id="135194760797008" source="intplace_Clear Invoice" target="hid_215"/>
+      <arc id="135194760801488" source="intplace_Clear Invoice" target="hid_217"/>
+      <arc id="135194760912208" source="intplace_SRM: Created" target="hid_253"/>
+      <arc id="135194760663952" source="hid_114" target="pre_Change Currency"/>
+      <arc id="135194760825744" source="hid_231" target="pre_Clear Invoice"/>
+      <arc id="135194760244112" source="intplace_Change Price" target="hid_154"/>
+      <arc id="135194760235280" source="hid_165" target="splace_in_Remove Payment Block_Record Invoice Receipt"/>
+      <arc id="135194760452240" source="intplace_Change Delivery Indicator" target="hid_191"/>
+      <arc id="135194760790096" source="intplace_Change Final Invoice Indicator" target="hid_220"/>
+      <arc id="135194760749392" source="Receive Order Confirmation" target="intplace_Receive Order Confirmation"/>
+      <arc id="135194760910992" source="intplace_Set Payment Block" target="hid_252"/>
+      <arc id="135194760481552" source="splace_in_Clear Invoice_Vendor creates debit memo" target="hid_89"/>
+      <arc id="135194760461200" source="intplace_Vendor creates debit memo" target="hid_207"/>
+      <arc id="135194760909776" source="hid_264" target="splace_in_Change Approval for Purchase Order_Create Purchase Order Item"/>
+      <arc id="135194760918736" source="intplace_SRM: In Transfer to Execution Syst." target="hid_258"/>
+      <arc id="135194760580880" source="Change Approval for Purchase Order" target="intplace_Change Approval for Purchase Order"/>
+      <arc id="135194760449808" source="hid_204" target="splace_in_Remove Payment Block_Vendor creates debit memo"/>
+      <arc id="135194760822672" source="splace_in_Cancel Subsequent Invoice_Vendor creates debit memo" target="hid_103"/>
+      <arc id="135194760717264" source="intplace_SRM: In Transfer to Execution Syst." target="SRM: Deleted"/>
+      <arc id="135194760809424" source="pre_Vendor creates invoice" target="Vendor creates invoice"/>
+      <arc id="135194760336336" source="splace_in_Record Goods Receipt_Change Approval for Purchase Order" target="hid_27"/>
+      <arc id="135194760516560" source="splace_in_Block Purchase Order Item_Record Goods Receipt" target="hid_2"/>
+      <arc id="135194760713168" source="intplace_Vendor creates invoice" target="hid_42"/>
+      <arc id="135194760709072" source="hid_222" target="pre_Change Delivery Indicator"/>
+      <arc id="135194760696784" source="intplace_Record Invoice Receipt" target="hid_170"/>
+      <arc id="135194760706256" source="hid_177" target="sink0"/>
+      <arc id="135194760847504" source="intplace_SRM: Deleted" target="hid_278"/>
+      <arc id="135194760619152" source="hid_63" target="pre_Change Quantity"/>
+      <arc id="135194760850768" source="intplace_Create Purchase Requisition Item" target="hid_279"/>
+      <arc id="135194760754704" source="intplace_Receive Order Confirmation" target="hid_238"/>
+      <arc id="135194760910608" source="hid_252" target="sink0"/>
+      <arc id="135194760245072" source="Record Goods Receipt" target="intplace_Record Goods Receipt"/>
+      <arc id="135194760825872" source="hid_259" target="pre_Record Goods Receipt"/>
+      <arc id="135194760836112" source="hid_170" target="pre_Change Delivery Indicator"/>
+      <arc id="135194760832016" source="hid_239" target="pre_Change Approval for Purchase Order"/>
+      <arc id="135194760588304" source="intplace_Block Purchase Order Item" target="hid_130"/>
+      <arc id="135194760586256" source="hid_135" target="sink0"/>
+      <arc id="135194760240144" source="intplace_Record Goods Receipt" target="hid_160"/>
+      <arc id="135194760919568" source="hid_258" target="sink0"/>
+      <arc id="135194760909392" source="hid_260" target="sink0"/>
+      <arc id="135194760243856" source="hid_165" target="splace_in_Record Invoice Receipt_Record Invoice Receipt"/>
+      <arc id="135194760702608" source="hid_174" target="splace_in_Record Subsequent Invoice_Record Invoice Receipt"/>
+      <arc id="135194760823504" source="hid_166" target="pre_Clear Invoice"/>
+      <arc id="135194760242640" source="intplace_Change Price" target="hid_153"/>
+      <arc id="135194760751056" source="hid_243" target="splace_in_Change Storage Location_Change Storage Location"/>
+      <arc id="135194760815696" source="hid_102" target="pre_Vendor creates invoice"/>
+      <arc id="135194760823888" source="hid_130" target="pre_Reactivate Purchase Order Item"/>
+      <arc id="135194760832080" source="hid_130" target="pre_Delete Purchase Order Item"/>
+      <arc id="135194760709200" source="hid_253" target="pre_SRM: Complete"/>
+      <arc id="135194760831248" source="hid_272" target="pre_Release Purchase Order"/>
+      <arc id="135194760849424" source="Create Purchase Requisition Item" target="intplace_Create Purchase Requisition Item"/>
+      <arc id="135194760694480" source="intplace_Record Invoice Receipt" target="hid_168"/>
+      <arc id="135194760749840" source="intplace_Release Purchase Order" target="hid_240"/>
+      <arc id="135194760744144" source="intplace_Cancel Subsequent Invoice" target="hid_231"/>
+      <arc id="135194760517008" source="hid_2" target="pre_Block Purchase Order Item"/>
+      <arc id="135194760707920" source="hid_178" target="splace_in_Change Delivery Indicator_Cancel Goods Receipt"/>
+      <arc id="135194760819856" source="pre_Remove Payment Block" target="Remove Payment Block"/>
+      <arc id="135194760832144" source="hid_250" target="pre_Change Approval for Purchase Order"/>
+      <arc id="135194760483984" source="pre_Record Subsequent Invoice" target="Record Subsequent Invoice"/>
+      <arc id="135194760828048" source="SRM: Document Completed" target="pre_SRM: Ordered"/>
+      <arc id="135194760546320" source="pre_SRM: Ordered" target="SRM: Ordered"/>
+      <arc id="135194760823120" source="hid_279" target="pre_Create Purchase Order Item"/>
+      <arc id="135194760585808" source="Block Purchase Order Item" target="intplace_Block Purchase Order Item"/>
+      <arc id="135194760454736" source="hid_203" target="splace_in_Clear Invoice_Vendor creates debit memo"/>
+      <arc id="135194760746192" source="intplace_Cancel Subsequent Invoice" target="hid_232"/>
+      <arc id="135194760705488" source="intplace_Record Invoice Receipt" target="hid_177"/>
+      <arc id="135194760236560" source="intplace_Record Goods Receipt" target="hid_163"/>
+      <arc id="135194760447824" source="Change Quantity" target="intplace_Change Quantity"/>
+      <arc id="135194760365264" source="splace_in_Cancel Goods Receipt_Create Purchase Order Item" target="hid_51"/>
+      <arc id="135194760545488" source="hid_120" target="pre_SRM: Created"/>
+      <arc id="135194760613072" source="source0" target="hid_74"/>
+      <arc id="135194760836304" source="hid_163" target="pre_Vendor creates invoice"/>
+      <arc id="135194760711376" source="intplace_SRM: Created" target="SRM: Incomplete"/>
+      <arc id="135194760514768" source="splace_in_Block Purchase Order Item_Change Approval for Purchase Order" target="hid_1"/>
+      <arc id="135194760338640" source="pre_Record Goods Receipt" target="Record Goods Receipt"/>
+      <arc id="135194762081488" source="hid_42" target="pre_Record Invoice Receipt"/>
+      <arc id="135194760375504" source="hid_54" target="pre_Cancel Invoice Receipt"/>
+      <arc id="135194760854480" source="hid_274" target="sink0"/>
+      <arc id="135194760234128" source="hid_158" target="splace_in_Cancel Invoice Receipt_Record Goods Receipt"/>
+      <arc id="135194760748240" source="intplace_Change Currency" target="hid_241"/>
+      <arc id="135194760248784" source="intplace_Record Goods Receipt" target="hid_157"/>
+      <arc id="135194760828432" source="hid_284" target="pre_Record Goods Receipt"/>
+      <arc id="135194760701840" source="intplace_Record Invoice Receipt" target="hid_174"/>
+      <arc id="135194760832912" source="hid_136" target="pre_Record Invoice Receipt"/>
+      <arc id="135194760666384" source="pre_Change Storage Location" target="Change Storage Location"/>
+      <arc id="135194760670480" source="pre_Change Currency" target="Change Currency"/>
+      <arc id="135194760834320" source="hid_235" target="pre_Record Goods Receipt"/>
+      <arc id="135194760830224" source="hid_145" target="pre_Remove Payment Block"/>
+      <arc id="135194760715536" source="intplace_Create Purchase Order Item" target="hid_115"/>
+      <arc id="135194760828176" source="hid_277" target="pre_Delete Purchase Order Item"/>
+      <arc id="135194760585424" source="intplace_Delete Purchase Order Item" target="hid_135"/>
+      <arc id="135194760237392" source="intplace_Record Invoice Receipt" target="hid_165"/>
+      <arc id="135194760716496" source="intplace_Vendor creates invoice" target="hid_78"/>
+      <arc id="135194760745808" source="hid_232" target="sink0"/>
+      <arc id="135194760801168" source="Record Subsequent Invoice" target="intplace_Record Subsequent Invoice"/>
+      <arc id="135194760911888" source="SRM: Created" target="intplace_SRM: Created"/>
+      <arc id="135194760447440" source="hid_188" target="sink0"/>
+      <arc id="135194760709584" source="hid_147" target="pre_Change Currency"/>
+      <arc id="135194760245136" source="intplace_Record Invoice Receipt" target="hid_166"/>
+      <arc id="135194760830288" source="hid_216" target="pre_Record Subsequent Invoice"/>
+      <arc id="135194760336720" source="hid_27" target="pre_Record Goods Receipt"/>
+      <arc id="135194760516944" source="pre_Change Approval for Purchase Order" target="Change Approval for Purchase Order"/>
+      <arc id="135194760338768" source="pre_Change Price" target="Change Price"/>
+      <arc id="135194760836432" source="hid_173" target="pre_Change Storage Location"/>
+      <arc id="135194760834384" source="hid_261" target="pre_Record Goods Receipt"/>
+      <arc id="135194760590672" source="Delete Purchase Order Item" target="intplace_Delete Purchase Order Item"/>
+      <arc id="135194760584528" source="Change Price" target="intplace_Change Price"/>
+      <arc id="135194760824144" source="hid_193" target="pre_Record Invoice Receipt"/>
+      <arc id="135194760804432" source="Clear Invoice" target="intplace_Clear Invoice"/>
+      <arc id="135194760698192" source="intplace_Record Invoice Receipt" target="hid_171"/>
+      <arc id="135194760692496" source="hid_166" target="splace_in_Record Invoice Receipt_Record Invoice Receipt"/>
+      <arc id="135194760449488" source="intplace_Change Quantity" target="hid_202"/>
+      <arc id="135194760791824" source="intplace_Vendor creates invoice" target="hid_225"/>
+      <arc id="135194760585040" source="hid_139" target="splace_in_Record Goods Receipt_Change Approval for Purchase Order"/>
+      <arc id="135194760912720" source="intplace_Create Purchase Order Item" target="hid_261"/>
+      <arc id="135194760837008" source="hid_143" target="pre_Vendor creates invoice"/>
+      <arc id="135194760662416" source="pre_Receive Order Confirmation" target="Receive Order Confirmation"/>
+      <arc id="135194760336784" source="source0" target="hid_16"/>
+      <arc id="135194760830352" source="hid_171" target="pre_Change Price"/>
+      <arc id="135194760713616" source="intplace_SRM: Ordered" target="SRM: Deleted"/>
+      <arc id="135194760838544" source="hid_138" target="pre_Change Price"/>
+      <arc id="135194760340880" source="hid_17" target="pre_Change Price"/>
+      <arc id="135194760589520" source="intplace_Reactivate Purchase Order Item" target="hid_136"/>
+      <arc id="135194760579344" source="intplace_Change Approval for Purchase Order" target="hid_143"/>
+      <arc id="135194760718288" source="intplace_Receive Order Confirmation" target="Update Order Confirmation"/>
+      <arc id="135194760800784" source="hid_211" target="sink0"/>
+      <arc id="135194760841296" source="intplace_SRM: Deleted" target="hid_277"/>
+      <arc id="135194760790608" source="Vendor creates invoice" target="intplace_Vendor creates invoice"/>
+      <arc id="135194760452752" source="intplace_Change Delivery Indicator" target="hid_192"/>
+      <arc id="135194760704720" source="intplace_Cancel Invoice Receipt" target="hid_186"/>
+      <arc id="135194760492240" source="pre_Clear Invoice" target="Clear Invoice"/>
+      <arc id="135194760582608" source="intplace_Change Approval for Purchase Order" target="hid_138"/>
+      <arc id="135194760824400" source="hid_251" target="pre_Clear Invoice"/>
+      <arc id="135194760456016" source="intplace_Record Service Entry Sheet" target="hid_208"/>
+      <arc id="135194760717776" source="intplace_SRM: In Transfer to Execution Syst." target="hid_123"/>
+      <arc id="135194760826320" source="hid_139" target="pre_Receive Order Confirmation"/>
+      <arc id="135194760521168" source="splace_in_Change Approval for Purchase Order_Create Purchase Order Item" target="hid_11"/>
+      <arc id="135194760836560" source="hid_172" target="pre_Change Quantity"/>
+      <arc id="135194760581392" source="intplace_Change Approval for Purchase Order" target="hid_139"/>
+      <arc id="135194760747472" source="intplace_Remove Payment Block" target="hid_233"/>
+      <arc id="135194760906832" source="hid_249" target="sink0"/>
+      <arc id="135194760706768" source="intplace_Cancel Goods Receipt" target="hid_178"/>
+      <arc id="135194760827664" source="hid_179" target="pre_Vendor creates debit memo"/>
+      <arc id="135194760797136" source="Record Service Entry Sheet" target="intplace_Record Service Entry Sheet"/>
+      <arc id="135194760907856" source="intplace_Change payment term" target="hid_259"/>
+      <arc id="135194760820240" source="hid_105" target="pre_Remove Payment Block"/>
+      <arc id="135194760713744" source="intplace_Cancel Goods Receipt" target="hid_51"/>
+      <arc id="135194760832528" source="hid_136" target="pre_Record Goods Receipt"/>
+      <arc id="135194760824336" source="hid_261" target="pre_Vendor creates invoice"/>
+      <arc id="135194760826384" source="hid_229" target="pre_Vendor creates debit memo"/>
+      <arc id="135194760517136" source="splace_in_Block Purchase Order Item_Change Approval for Purchase Order" target="hid_2"/>
+      <arc id="135194760379920" source="pre_Cancel Goods Receipt" target="Cancel Goods Receipt"/>
+      <arc id="135194760836624" source="hid_284" target="pre_Vendor creates invoice"/>
+      <arc id="135194760848912" source="intplace_Create Purchase Requisition Item" target="Release Purchase Requisition"/>
+      <arc id="135194760245584" source="intplace_Record Goods Receipt" target="hid_155"/>
+      <arc id="135194760749520" source="intplace_Change Storage Location" target="hid_245"/>
+      <arc id="135194760743824" source="Cancel Subsequent Invoice" target="intplace_Cancel Subsequent Invoice"/>
+      <arc id="135194760800272" source="intplace_Record Service Entry Sheet" target="hid_211"/>
+      <arc id="135194760824016" source="hid_192" target="pre_Record Goods Receipt"/>
+      <arc id="135194760455632" source="intplace_Vendor creates debit memo" target="hid_204"/>
+      <arc id="135194760697424" source="hid_179" target="splace_in_Cancel Invoice Receipt_Cancel Goods Receipt"/>
+      <arc id="135194760843152" source="intplace_Create Purchase Order Item" target="hid_271"/>
+      <arc id="135194760832592" source="hid_209" target="pre_Record Goods Receipt"/>
+      <arc id="135194760838736" source="hid_176" target="pre_Vendor creates debit memo"/>
+      <arc id="135194760818256" source="pre_Cancel Subsequent Invoice" target="Cancel Subsequent Invoice"/>
+      <arc id="135194760828496" source="hid_142" target="pre_Release Purchase Order"/>
+      <arc id="135194760836688" source="hid_276" target="pre_Change Final Invoice Indicator"/>
+      <arc id="135194760545872" source="source0" target="hid_120"/>
+      <arc id="135194760711760" source="intplace_Cancel Invoice Receipt" target="hid_79"/>
+      <arc id="135194760578640" source="hid_144" target="sink0"/>
+      <arc id="135194760747088" source="hid_246" target="sink0"/>
+      <arc id="135194760247632" source="Record Invoice Receipt" target="intplace_Record Invoice Receipt"/>
+      <arc id="135194760554960" source="pre_SRM: Awaiting Approval" target="SRM: Awaiting Approval"/>
+      <arc id="135194760589968" source="intplace_Block Purchase Order Item" target="hid_131"/>
+      <arc id="135194760457680" source="intplace_Change Delivery Indicator" target="hid_196"/>
+      <arc id="135194760451984" source="hid_207" target="sink0"/>
+      <arc id="135194760670864" source="pre_SRM: Created" target="SRM: Created"/>
+      <arc id="135194760720016" source="intplace_Create Purchase Order Item" target="Change payment term"/>
+      <arc id="135194760674960" source="pre_Release Purchase Order" target="Release Purchase Order"/>
+      <arc id="135194760611472" source="pre_Record Service Entry Sheet" target="Record Service Entry Sheet"/>
+      <arc id="135194760244880" source="hid_154" target="sink0"/>
+      <arc id="135194760701584" source="Cancel Invoice Receipt" target="intplace_Cancel Invoice Receipt"/>
+      <arc id="135194760715920" source="intplace_Change Delivery Indicator" target="hid_58"/>
+      <arc id="135194760803984" source="hid_218" target="sink0"/>
+      <arc id="135194760826512" source="hid_221" target="pre_Change Approval for Purchase Order"/>
+      <arc id="135194760752784" source="Update Order Confirmation" target="intplace_Update Order Confirmation"/>
+      <arc id="135194760839504" source="intplace_SRM: Change was Transmitted" target="hid_284"/>
+      <arc id="135194760743440" source="hid_230" target="sink0"/>
+      <arc id="135194760909520" source="intplace_Set Payment Block" target="hid_251"/>
+      <arc id="135194760793104" source="intplace_Vendor creates invoice" target="hid_222"/>
+      <arc id="135194760848464" source="SRM: Incomplete" target="pre_SRM: Held"/>
+      <arc id="135194760707216" source="Cancel Goods Receipt" target="intplace_Cancel Goods Receipt"/>
+      <arc id="135194760908304" source="intplace_Change payment term" target="hid_260"/>
+      <arc id="135194760611536" source="hid_59" target="pre_Change Delivery Indicator"/>
+      <arc id="135194760488656" source="splace_in_Record Subsequent Invoice_Record Invoice Receipt" target="hid_79"/>
+      <arc id="135194762082000" source="splace_in_Record Invoice Receipt_Record Invoice Receipt" target="hid_42"/>
+      <arc id="135194760236752" source="intplace_Change Price" target="hid_148"/>
+      <arc id="135194760457936" source="intplace_Vendor creates debit memo" target="hid_206"/>
+      <arc id="135194760711888" source="intplace_Record Invoice Receipt" target="Set Payment Block"/>
+      <arc id="135194760589584" source="hid_131" target="sink0"/>
+      <arc id="135194760448336" source="Change Delivery Indicator" target="intplace_Change Delivery Indicator"/>
+      <arc id="135194760457296" source="hid_196" target="sink0"/>
+      <arc id="135194760910352" source="Create Purchase Order Item" target="intplace_Create Purchase Order Item"/>
+      <arc id="135194760844816" source="hid_285" target="sink0"/>
+      <arc id="135194760244816" source="hid_164" target="sink0"/>
+      <arc id="135194760824464" source="hid_210" target="pre_Record Service Entry Sheet"/>
+      <arc id="135194760587152" source="Reactivate Purchase Order Item" target="intplace_Reactivate Purchase Order Item"/>
+      <arc id="135194760708048" source="intplace_Cancel Goods Receipt" target="hid_183"/>
+      <arc id="135194760369936" source="hid_55" target="pre_Cancel Invoice Receipt"/>
+      <arc id="135194760664848" source="source0" target="hid_114"/>
+      <arc id="135194760830736" source="hid_133" target="pre_Reactivate Purchase Order Item"/>
+      <arc id="135194760554256" source="splace_in_Create Purchase Order Item_SRM: Ordered" target="hid_123"/>
+      <arc id="135194760376080" source="splace_in_Cancel Goods Receipt_Create Purchase Order Item" target="hid_50"/>
+      <arc id="135194760834832" source="hid_208" target="pre_Cancel Goods Receipt"/>
+      <arc id="135194760838928" source="hid_212" target="pre_Clear Invoice"/>
+      <arc id="135194760832784" source="hid_275" target="pre_Change Price"/>
+      <arc id="135194760828944" source="hid_271" target="pre_Receive Order Confirmation"/>
+      <arc id="135194760843600" source="intplace_SRM: Ordered" target="hid_282"/>
+      <arc id="135194760833424" source="hid_201" target="pre_Vendor creates invoice"/>
+      <arc id="135194760823248" source="hid_190" target="pre_Change Final Invoice Indicator"/>
+      <arc id="135194760919056" source="intplace_Create Purchase Order Item" target="hid_263"/>
+      <arc id="135194760852560" source="intplace_SRM: Deleted" target="hid_276"/>
+      <arc id="135194760580240" source="hid_137" target="sink0"/>
+      <arc id="135194760246864" source="hid_155" target="splace_in_Record Invoice Receipt_Record Goods Receipt"/>
+      <arc id="135194760851344" source="SRM: Awaiting Approval" target="pre_SRM: Document Completed"/>
+      <arc id="135194760380240" source="hid_50" target="pre_Cancel Goods Receipt"/>
+      <arc id="135194760822608" source="splace_in_Remove Payment Block_Record Invoice Receipt" target="hid_105"/>
+      <arc id="135194760718160" source="intplace_Change Quantity" target="hid_58"/>
+      <arc id="135194760814416" source="source0" target="hid_102"/>
+      <arc id="135194760826704" source="hid_248" target="pre_Delete Purchase Order Item"/>
+      <arc id="135194760578896" source="intplace_Reactivate Purchase Order Item" target="hid_137"/>
+      <arc id="135194760709968" source="hid_214" target="pre_Cancel Invoice Receipt"/>
+      <arc id="135194760845648" source="hid_282" target="pre_SRM: Change was Transmitted"/>
+      <arc id="135194760825296" source="hid_151" target="pre_Record Invoice Receipt"/>
+      <arc id="135194760804944" source="intplace_Clear Invoice" target="hid_218"/>
+      <arc id="135194760719056" source="intplace_SRM: In Transfer to Execution Syst." target="SRM: Transfer Failed (E.Sys.)"/>
+      <arc id="135194760461392" source="intplace_Change Quantity" target="hid_201"/>
+      <arc id="135194760920144" source="hid_265" target="splace_in_Change Delivery Indicator_Create Purchase Order Item"/>
+      <arc id="135194760844432" source="intplace_Create Purchase Order Item" target="hid_272"/>
+      <arc id="135194760828560" source="hid_153" target="pre_Vendor creates invoice"/>
+      <arc id="135194760714128" source="intplace_Record Goods Receipt" target="hid_105"/>
+      <arc id="135194760826768" source="hid_243" target="pre_Record Goods Receipt"/>
+      <arc id="135194760523664" source="hid_11" target="pre_Change Approval for Purchase Order"/>
+      <arc id="135194760830864" source="hid_185" target="pre_Clear Invoice"/>
+      <arc id="135194760521616" source="hid_3" target="pre_Delete Purchase Order Item"/>
+      <arc id="135194760494992" source="hid_89" target="pre_Clear Invoice"/>
+      <arc id="135194760747152" source="Remove Payment Block" target="intplace_Remove Payment Block"/>
+      <arc id="135194760847696" source="SRM: Transfer Failed (E.Sys.)" target="sink0"/>
+      <arc id="135194760700752" source="intplace_Cancel Goods Receipt" target="hid_181"/>
+      <arc id="135194760756112" source="Change Storage Location" target="intplace_Change Storage Location"/>
+      <arc id="135194760801296" source="hid_220" target="sink0"/>
+      <arc id="135194760791120" source="intplace_Vendor creates invoice" target="hid_228"/>
+      <arc id="135194760715408" source="intplace_Delete Purchase Order Item" target="hid_11"/>
+      <arc id="135194760912016" source="intplace_Create Purchase Order Item" target="hid_264"/>
+      <arc id="135194760462224" source="intplace_Change Quantity" target="hid_199"/>
+      <arc id="135194760855440" source="SRM: Deleted" target="intplace_SRM: Deleted"/>
+      <arc id="135194760837072" source="hid_194" target="pre_Vendor creates debit memo"/>
+      <arc id="135194760824784" source="hid_183" target="pre_Record Service Entry Sheet"/>
+      <arc id="135194760832976" source="hid_160" target="pre_Change Price"/>
+      <arc id="135194760828880" source="hid_215" target="pre_Cancel Subsequent Invoice"/>
+      <arc id="135194760591312" source="hid_138" target="splace_in_Record Goods Receipt_Change Approval for Purchase Order"/>
+      <arc id="135194760247248" source="intplace_Record Goods Receipt" target="hid_156"/>
+      <arc id="135194760235088" source="intplace_Record Goods Receipt" target="hid_158"/>
+      <arc id="135194760824912" source="hid_161" target="pre_Record Service Entry Sheet"/>
+      <arc id="135194760798864" source="Change Final Invoice Indicator" target="intplace_Change Final Invoice Indicator"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="sink0">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>
